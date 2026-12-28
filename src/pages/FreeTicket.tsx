@@ -37,7 +37,7 @@ const Step: React.FC<{ number: number; title: string; body: string; children: Re
   </li>
 );
 
-/** Ticket raffle: steps to enter. Not linked from the site: the link is sent to people directly. */
+/** Ticket raffle: steps to enter. Linked from the event page until the raffle closes. */
 export default function FreeTicket() {
   const { i18n } = useTranslation();
   const lang = (i18n.resolvedLanguage ?? 'en') as SupportedLanguage;

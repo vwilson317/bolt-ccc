@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MapPin, Calendar, Clock, Ticket, Copy, CheckCircle2, MessageCircle, Users, Umbrella, ExternalLink } from 'lucide-react';
+import { MapPin, Calendar, Clock, Gift, Ticket, Copy, CheckCircle2, MessageCircle, Users, Umbrella, ExternalLink } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { trackEvent, trackCTAClick } from '../services/posthogAnalyticsService';
 import { buildPixCode } from '../utils/pixUtils';
 import { copyText } from '../lib/clipboard';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick, openExternalLink } from '../lib/alva';
-import { CONTACT_WHATSAPP, EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_SHARE_IMAGE, EVENT_START, PRICES, getTicketTier, type TicketTier } from '../lib/reveillon';
+import { CONTACT_WHATSAPP, EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_SHARE_IMAGE, EVENT_START, FREE_TICKET_PATH, PRICES, RAFFLE_END, getTicketTier, type TicketTier } from '../lib/reveillon';
 import SEOHead from '../components/SEOHead';
 import { LOCALES, type SupportedLanguage } from '../i18n/landing';
 import FaqContent from '../components/FaqContent';
@@ -38,6 +38,7 @@ const COPY = {
     time: 'A partir das 9h',
     place: 'Posto 9, Ipanema',
     cta: 'Garantir minha vaga',
+    raffle: 'Concorra a um ingresso grátis',
     ticketTitle: 'Garanta sua vaga',
     perPerson: 'por pessoa',
     priceNote: { early_bird: 'Preço antecipado até 30 de dezembro. No dia 31: R$100.', event_day: 'Preço do dia 31.' },
@@ -85,6 +86,7 @@ const COPY = {
     time: 'Starts at 9 AM',
     place: 'Posto 9, Ipanema',
     cta: 'Get your ticket',
+    raffle: 'Enter to win a free ticket',
     ticketTitle: 'Secure your spot',
     perPerson: 'per person',
     priceNote: { early_bird: 'Early bird price until December 30. On the 31st: R$100.', event_day: 'Price on the 31st.' },
@@ -132,6 +134,7 @@ const COPY = {
     time: 'Desde las 9 h',
     place: 'Posto 9, Ipanema',
     cta: 'Reservar mi lugar',
+    raffle: 'Participa por una entrada gratis',
     ticketTitle: 'Reserva tu lugar',
     perPerson: 'por persona',
     priceNote: { early_bird: 'Precio anticipado hasta el 30 de diciembre. El 31: R$100.', event_day: 'Precio del día 31.' },
@@ -179,6 +182,7 @@ const COPY = {
     time: 'À partir de 9 h',
     place: 'Posto 9, Ipanema',
     cta: 'Réserver ma place',
+    raffle: 'Tentez de gagner un billet',
     ticketTitle: 'Réservez votre place',
     perPerson: 'par personne',
     priceNote: { early_bird: 'Prix prévente jusqu’au 30 décembre. Le 31 : R$100.', event_day: 'Prix du 31.' },
@@ -263,6 +267,7 @@ export default function ReveillonSingles() {
   const [pixCopied, setPixCopied] = useState(false);
 
   const [tier, setTier] = useState<TicketTier>(() => getTicketTier(Date.now()));
+  const [raffleIsOpen, setRaffleIsOpen] = useState(() => Date.now() < RAFFLE_END);
   const price = PRICES[tier];
   const withPrice = (text: string) => text.replace('PRICE', String(price));
 
@@ -273,7 +278,10 @@ export default function ReveillonSingles() {
 
   // Switch to the event-day price at midnight even if the page was left open
   useEffect(() => {
-    const id = setInterval(() => setTier(getTicketTier(Date.now())), 1000);
+    const id = setInterval(() => {
+      setTier(getTicketTier(Date.now()));
+      setRaffleIsOpen(Date.now() < RAFFLE_END);
+    }, 1000);
     return () => clearInterval(id);
   }, []);
 
@@ -423,6 +431,18 @@ export default function ReveillonSingles() {
                 <Ticket className="w-5 h-5" />
                 {t.cta} · R${price}
               </a>
+              {raffleIsOpen && (
+                <div className="mt-3">
+                  <Link
+                    to={FREE_TICKET_PATH}
+                    onClick={() => trackCTAClick('raffle_link', 'Raffle', EVENT_PATH)}
+                    className="inline-flex items-center gap-2 rounded-2xl border-2 border-yellow-300 px-6 py-3 font-bold text-yellow-300 transition-colors hover:bg-yellow-300 hover:text-slate-950"
+                  >
+                    <Gift className="w-5 h-5 flex-shrink-0" />
+                    {t.raffle}
+                  </Link>
+                </div>
+              )}
               <a
                 href="#faq"
                 onClick={() => trackCTAClick('faq_link', 'FAQ', EVENT_PATH)}
