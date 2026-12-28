@@ -9,6 +9,7 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick, openExte
 import { CONTACT_WHATSAPP, EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_SHARE_IMAGE, EVENT_START, PRICES, getTicketTier, type TicketTier } from '../lib/reveillon';
 import SEOHead from '../components/SEOHead';
 import { LOCALES, type SupportedLanguage } from '../i18n/landing';
+import FaqContent from '../components/FaqContent';
 import LanguageSelect from '../components/LanguageSelect';
 import SiteHeader from '../components/alva/SiteHeader';
 
@@ -293,9 +294,9 @@ export default function ReveillonSingles() {
     return () => clearInterval(id);
   }, []);
 
-  // Links such as /reveillon-solteiros#ingresso: the browser can't scroll before this page has loaded
+  // Links such as /#faq and /reveillon-solteiros#ingresso: the browser can't scroll before this page has loaded
   useEffect(() => {
-    if (window.location.hash === '#ingresso') document.getElementById('ingresso')?.scrollIntoView();
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }, []);
 
   useEffect(() => {
@@ -439,6 +440,13 @@ export default function ReveillonSingles() {
                 <Ticket className="w-5 h-5" />
                 {t.cta} · R${price}
               </a>
+              <a
+                href="#faq"
+                onClick={() => trackCTAClick('faq_link', 'FAQ', EVENT_PATH)}
+                className="mt-3 block py-3 font-semibold text-white/80 underline underline-offset-4 hover:text-white"
+              >
+                {t.community.faq}
+              </a>
             </div>
           </div>
         </section>
@@ -553,7 +561,14 @@ export default function ReveillonSingles() {
           </div>
         </section>
 
-        <section className="py-14 px-4 bg-white">
+        <section id="faq" className="py-14 px-4 bg-white">
+          <div className="max-w-2xl mx-auto">
+            <h2 className="font-display font-black text-3xl text-center mb-8">{t.community.faq}</h2>
+            <FaqContent page={EVENT_PATH} />
+          </div>
+        </section>
+
+        <section className="py-14 px-4 bg-gray-50">
           <div className="max-w-xl mx-auto text-center">
             <h2 className="font-display font-black text-3xl mb-4">{t.community.title}</h2>
             <p className="text-lg leading-relaxed text-gray-600 mb-6">{t.community.body}</p>
@@ -582,18 +597,12 @@ export default function ReveillonSingles() {
               <MessageCircle className="w-5 h-5 flex-shrink-0" />{t.community.whatsapp}
             </button>
             <p className="mt-2 text-sm text-gray-500">{t.community.whatsappNote}</p>
-            <Link
-              to="/faq"
-              onClick={() => trackCTAClick('faq_link', 'FAQ', EVENT_PATH)}
-              className="mt-6 inline-block px-4 py-3 font-semibold text-pink-700 underline underline-offset-4"
-            >
-              {t.community.faq}
-            </Link>
           </div>
         </section>
 
         <footer className="py-10 px-4 text-center text-xs text-gray-500">
-          © 2026 Carioca Coastal Club · Rio de Janeiro
+          <Link to="/faq" className="inline-block px-3 py-2 text-sm underline underline-offset-4">{t.community.faq}</Link>
+          <p className="mt-2">© 2026 Carioca Coastal Club · Rio de Janeiro</p>
         </footer>
       </div>
     </>
