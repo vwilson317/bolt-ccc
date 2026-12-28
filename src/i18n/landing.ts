@@ -25,6 +25,9 @@ i18n
       fr: { translation: fr },
     },
     supportedLngs: SUPPORTED_LANGUAGES as unknown as string[],
+    // Match regional codes such as pt-BR (the default on Brazilian phones) to 'pt'.
+    nonExplicitSupportedLngs: true,
+    load: 'languageOnly',
     fallbackLng: 'en',
     debug: false,
     interpolation: {
