@@ -11,7 +11,7 @@ import { LOCALES, type SupportedLanguage } from '../i18n/landing';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick } from '../lib/alva';
 import { copyText } from '../lib/clipboard';
 import {
-  CONTACT_WHATSAPP, EVENT_END, EVENT_PATH, EVENT_SHARE_IMAGE, EVENT_STORY_IMAGE, FREE_TICKET_PATH,
+  CONTACT_WHATSAPP, EVENT_END, EVENT_PATH, EVENT_SHARE_IMAGE, EVENT_STORY_IMAGE, FREE_TICKET_PATH, RAFFLE_END,
 } from '../lib/reveillon';
 import { trackCTAClick } from '../services/posthogAnalyticsService';
 
@@ -37,12 +37,13 @@ const Step: React.FC<{ number: number; title: string; body: string; children: Re
   </li>
 );
 
-/** Steps to get a free ticket. Not linked from the site: the link is sent to people directly. */
+/** Ticket raffle: steps to enter. Not linked from the site: the link is sent to people directly. */
 export default function FreeTicket() {
   const { i18n } = useTranslation();
   const lang = (i18n.resolvedLanguage ?? 'en') as SupportedLanguage;
   const t = FREE_TICKET_COPY[lang];
   const [eventIsOver] = useState(() => Date.now() >= EVENT_END);
+  const [isClosed, setIsClosed] = useState(() => Date.now() >= RAFFLE_END);
   const [flyer, setFlyer] = useState<File | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -73,11 +74,16 @@ export default function FreeTicket() {
 
   const claim = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (Date.now() >= RAFFLE_END) {
+      setIsClosed(true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     const form = new FormData(e.currentTarget);
     const user = `@${String(form.get('instagram')).trim().replace(/^@+/, '')}`;
     const friend = String(form.get('friend')).trim();
     const message = t.claim.message.replace('USER', () => user).replace('FRIEND', () => friend);
-    handleCTAClick('free_ticket_claim', 'Claim ticket', FREE_TICKET_PATH, whatsappLink(message, CONTACT_WHATSAPP));
+    handleCTAClick('free_ticket_claim', 'Enter raffle', FREE_TICKET_PATH, whatsappLink(message, CONTACT_WHATSAPP));
   };
 
   return (
@@ -95,11 +101,19 @@ export default function FreeTicket() {
         <div className="mx-auto max-w-2xl px-4 pt-4 pb-12">
           <h1 className="mb-3 font-display font-black text-4xl sm:text-5xl">{t.title}</h1>
           <p className="text-lg text-white/80">{t.intro}</p>
-          <p className="mt-4 font-bold text-yellow-300">{t.eventInfo}</p>
+          <p className="mt-4 font-bold text-yellow-300">{t.winners}</p>
+          <p className="mt-1 text-white/80">{t.eventInfo}</p>
         </div>
       </div>
 
       <main className="mx-auto max-w-2xl px-4 pt-12 pb-28">
+        {isClosed ? (
+          <section>
+            <h2 className="mb-2 font-display font-black text-2xl">{t.closed.title}</h2>
+            <p className="text-gray-700">{t.closed.body}</p>
+          </section>
+        ) : (
+        <>
         <ol className="space-y-12">
           <Step number={1} title={t.follow.title} body={t.follow.body}>
             <button onClick={() => handleCTAClick('free_ticket_follow', 'Follow', FREE_TICKET_PATH, INSTAGRAM_URL)} className={PRIMARY}>
@@ -158,6 +172,8 @@ export default function FreeTicket() {
             {t.rules.map((rule) => <li key={rule}>{rule}</li>)}
           </ul>
         </section>
+        </>
+        )}
         <Link
           to={`${EVENT_PATH}#ingresso`}
           onClick={() => trackCTAClick('free_ticket_buy', 'Buy instead', FREE_TICKET_PATH)}

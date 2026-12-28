@@ -105,8 +105,8 @@ writeHtml(
 writeHtml(
   `${siteOrigin}/ingresso-gratis/`,
   path.join(distDir, 'ingresso-gratis', 'index.html'),
-  'Ingresso grátis: Réveillon de Solteiros em Ipanema | Carioca Coastal Club',
-  'Siga, compartilhe o flyer no story e convide uma pessoa para o grupo. Veja como ganhar seu ingresso grátis.',
+  'Sorteio de ingressos: Réveillon de Solteiros em Ipanema | Carioca Coastal Club',
+  'Siga, compartilhe o flyer no story e convide uma pessoa para o grupo para participar do sorteio. Resultado na quarta, 30/12, às 17h55.',
   '<meta name="robots" content="noindex" />\n'
 );
 console.log('✅ Generated static SEO HTML for /, /reveillon-solteiros, /faq and /ingresso-gratis');
