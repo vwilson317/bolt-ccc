@@ -74,7 +74,7 @@ const eventData = {
     '@type': 'Organization',
     name: 'Carioca Coastal Club',
     url: `${siteOrigin}/`,
-    sameAs: ['https://instagram.com/Carioca_Coastal_Club'],
+    sameAs: ['https://www.instagram.com/cariocacoastalclub/'],
   },
   offers: [
     { name: 'Early bird', price: '70', validFrom: '2026-12-28T00:00:00-03:00', validThrough: '2026-12-30T23:59:59-03:00' },
@@ -106,7 +106,7 @@ writeHtml(
   `${siteOrigin}/ingresso-gratis/`,
   path.join(distDir, 'ingresso-gratis', 'index.html'),
   'Sorteio de ingressos: Réveillon de Solteiros em Ipanema | Carioca Coastal Club',
-  'Siga, compartilhe o flyer no story e convide uma pessoa para o grupo para participar do sorteio. Resultado na quarta, 30/12, às 17h55.',
+  'Siga, compartilhe nosso post no story e convide uma pessoa para o grupo para participar do sorteio. Resultado na quarta, 30/12, às 17h55.',
   '<meta name="robots" content="noindex" />\n'
 );
 console.log('✅ Generated static SEO HTML for /, /reveillon-solteiros, /faq and /ingresso-gratis');

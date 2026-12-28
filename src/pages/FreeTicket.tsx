@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, Copy, ExternalLink, MessageCircle, Share2 } from 'lucide-react';
+import { Check, Copy, ExternalLink, MessageCircle } from 'lucide-react';
 import LanguageSelect from '../components/LanguageSelect';
 import SEOHead from '../components/SEOHead';
 import SiteHeader from '../components/alva/SiteHeader';
@@ -11,7 +11,7 @@ import { LOCALES, type SupportedLanguage } from '../i18n/landing';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick } from '../lib/alva';
 import { copyText } from '../lib/clipboard';
 import {
-  CONTACT_WHATSAPP, EVENT_END, EVENT_PATH, EVENT_SHARE_IMAGE, EVENT_STORY_IMAGE, FREE_TICKET_PATH, RAFFLE_END,
+  CONTACT_WHATSAPP, EVENT_END, EVENT_PATH, EVENT_SHARE_IMAGE, EVENT_INSTAGRAM_POST, FREE_TICKET_PATH, RAFFLE_END,
 } from '../lib/reveillon';
 import { trackCTAClick } from '../services/posthogAnalyticsService';
 
@@ -44,28 +44,13 @@ export default function FreeTicket() {
   const t = FREE_TICKET_COPY[lang];
   const [eventIsOver] = useState(() => Date.now() >= EVENT_END);
   const [isClosed, setIsClosed] = useState(() => Date.now() >= RAFFLE_END);
-  const [flyer, setFlyer] = useState<File | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // Loaded early because phones only allow sharing right after the tap
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    fetch(EVENT_STORY_IMAGE)
-      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(String(res.status)))))
-      .then((blob) => {
-        const file = new File([blob], 'reveillon-solteiros.jpg', { type: 'image/jpeg' });
-        if (navigator.canShare?.({ files: [file] })) setFlyer(file);
-      })
-      .catch(() => { /* The image on the page can still be saved */ });
   }, []);
 
   if (eventIsOver) return <Navigate to="/" replace />;
-
-  const shareFlyer = async () => {
-    if (!flyer) return;
-    trackCTAClick('free_ticket_flyer', 'Share flyer', FREE_TICKET_PATH);
-    await navigator.share({ files: [flyer] }).catch(() => { /* The visitor closed the share menu */ });
-  };
 
   const copyHandle = async () => {
     trackCTAClick('free_ticket_copy_handle', 'Copy handle', FREE_TICKET_PATH);
@@ -123,14 +108,10 @@ export default function FreeTicket() {
           </Step>
 
           <Step number={2} title={t.story.title} body={t.story.body}>
-            <img src={EVENT_STORY_IMAGE} alt={t.story.imageAlt} width={1080} height={1920} className="mx-auto h-auto w-56 rounded-2xl" />
-            <p className="text-center text-sm text-gray-600">{t.story.saveHint}</p>
-            {flyer && (
-              <button onClick={shareFlyer} className={PRIMARY}>
-                <Share2 className="w-5 h-5" />
-                {t.story.share}
-              </button>
-            )}
+            <button onClick={() => handleCTAClick('free_ticket_post', 'Open post', FREE_TICKET_PATH, EVENT_INSTAGRAM_POST)} className={PRIMARY}>
+              <ExternalLink className="w-5 h-5 flex-shrink-0" />
+              {t.story.button}
+            </button>
             <button onClick={copyHandle} className={SECONDARY}>
               {copied ? <Check className="w-5 h-5 flex-shrink-0" /> : <Copy className="w-5 h-5 flex-shrink-0" />}
               <span className="min-w-0 break-words">{copied ? t.story.copied : withHandle(t.story.copy)}</span>

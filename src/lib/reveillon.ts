@@ -5,8 +5,8 @@ export const EVENT_PATH = '/reveillon-solteiros';
 export const EVENT_FLYER = '/reveillon-solteiros.jpg';
 /** Wide version of the flyer for link previews. */
 export const EVENT_SHARE_IMAGE = '/reveillon-share.jpg';
-/** 1080x1920 flyer with the date and place, for Instagram stories. */
-export const EVENT_STORY_IMAGE = '/reveillon-story.jpg';
+/** Instagram post with the flyer, which raffle entrants reshare to their story. */
+export const EVENT_INSTAGRAM_POST = 'https://www.instagram.com/p/DhfaKidp2xU/';
 export const FREE_TICKET_PATH = '/ingresso-gratis';
 /** Raffle entries close and winners are announced (Wednesday, Rio time). */
 export const RAFFLE_END = new Date('2026-12-30T17:55:00-03:00').getTime();
