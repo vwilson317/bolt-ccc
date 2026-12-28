@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { MessageCircle, Sun, Coffee, Armchair } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import SiteHeader from '../components/alva/SiteHeader';
+import ReveillonPrompt from '../components/alva/ReveillonPrompt';
 import WaveDivider from '../components/alva/WaveDivider';
 import { trackCTAClick } from '../services/posthogAnalyticsService';
 import { BRAND_NAME, PARENT_BRAND_NAME, WHATSAPP_URL, INSTAGRAM_URL, INSTAGRAM_HANDLE, handleCTAClick } from '../lib/alva';
@@ -43,6 +44,8 @@ const LandingPage: React.FC = () => {
         />
 
         <SiteHeader variant="minimal" />
+
+        <ReveillonPrompt />
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center px-6 pb-28 pt-8 text-center sm:pb-36">
           <h1 className="font-display text-6xl font-extrabold tracking-tight text-beach-600 drop-shadow-sm sm:text-7xl">

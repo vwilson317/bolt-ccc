@@ -9,6 +9,7 @@ import './i18n/landing';
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
+const ReveillonSingles = lazy(() => import('./pages/ReveillonSingles'));
 
 // FLOW. community project — self-contained mini-app, ships its own header/footer/favicons.
 // Hidden from all navigation on the main site; only reachable by direct URL.
@@ -56,6 +57,7 @@ function AppContent() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/blog" element={<BlogIndex />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/reveillon-solteiros" element={<ReveillonSingles />} />
             {/* FLOW. community project — self-contained mini-app, ships its own header/footer */}
             <Route path="/projects/flow" element={<FlowHome />} />
             <Route path="/projects/flow/cities" element={<FlowCitySelection />} />

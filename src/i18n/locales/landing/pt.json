@@ -2,6 +2,11 @@
   "badge": "Rio de Janeiro",
   "tagline": "Nascer do sol, café e recuperação na areia",
   "cta": "Fale com a gente no WhatsApp",
+  "reveillon": {
+    "title": "Encontro de Solteiros",
+    "details": "31 de dezembro, 8h · Posto 9, Ipanema · R$70",
+    "cta": "Garantir minha vaga"
+  },
   "whatItIs": {
     "heading": "O que é",
     "body": "A Alva é uma estrutura matinal na praia para quem pratica esporte e stand-up paddle ao nascer do sol. Termine o treino e sente numa cadeira gratuita na areia — sem reserva, sem pressa. Vamos ter café e coco gelado esperando por você para recuperar as energias antes da cidade acordar.",
