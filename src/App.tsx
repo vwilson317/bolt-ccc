@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import ErrorBoundary from './components/ErrorBoundary';
+import FeedbackButton from './components/FeedbackButton';
 import LoadingPage from './components/LoadingPage';
 import { usePostHogAnalytics } from './hooks/usePostHogAnalytics';
 import { EVENT_END } from './lib/reveillon';
@@ -11,6 +12,7 @@ const LandingPage = lazy(() => import('./pages/LandingPage'));
 const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Faq = lazy(() => import('./pages/Faq'));
+const FeedbackInbox = lazy(() => import('./pages/FeedbackInbox'));
 const ReveillonSingles = lazy(() => import('./pages/ReveillonSingles'));
 
 // FLOW. community project — self-contained mini-app, ships its own header/footer/favicons.
@@ -64,6 +66,8 @@ function AppContent() {
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/reveillon-solteiros" element={<ReveillonSingles />} />
+            {/* Private (admin key) and not linked anywhere */}
+            <Route path="/feedback-inbox" element={<FeedbackInbox />} />
             {/* FLOW. community project — self-contained mini-app, ships its own header/footer */}
             <Route path="/projects/flow" element={<FlowHome />} />
             <Route path="/projects/flow/cities" element={<FlowCitySelection />} />
@@ -72,6 +76,7 @@ function AppContent() {
           </Routes>
         </Suspense>
       </main>
+      {!isFlowRoute && location.pathname !== '/feedback-inbox' && <FeedbackButton />}
     </div>
   );
 }
