@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MapPin, Calendar, Clock, Ticket, Copy, CheckCircle2, MessageCircle, Users, Umbrella, ExternalLink } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { trackEvent, trackCTAClick } from '../services/posthogAnalyticsService';
 import { buildPixCode } from '../utils/pixUtils';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick, openExternalLink } from '../lib/alva';
-import { EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_START, PRICES, getTicketTier, type TicketTier } from '../lib/reveillon';
+import { CONTACT_WHATSAPP, EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_START, PRICES, getTicketTier, type TicketTier } from '../lib/reveillon';
 import SEOHead from '../components/SEOHead';
 import SiteHeader from '../components/alva/SiteHeader';
 
@@ -18,7 +19,6 @@ const PIX_CODES: Record<TicketTier, string> = {
     '00020126580014BR.GOV.BCB.PIX01368926079f-493f-4ded-903a-f6b830622493520400005303986540570.005802BR5920Vincent Jevon Wilson6009SAO PAULO61080540900062250521l6xexOW4AMgw3Xc27ru1m63045C39',
   event_day: buildPixCode('8926079f-493f-4ded-903a-f6b830622493', PRICES.event_day, PIX_RECIPIENT, 'SAO PAULO'),
 };
-const WA_NUMBER = '5521990532728';
 
 const MAPS_URL = 'https://maps.google.com/?q=Posto+9+Ipanema+Rio+de+Janeiro';
 
@@ -64,6 +64,8 @@ const COPY = {
       meetups: 'Encontros em barracas diferentes, com anfitriões da própria comunidade',
       instagram: 'Veja como são nossos encontros no Instagram',
       whatsapp: 'Entrar no grupo do WhatsApp',
+      whatsappNote: 'O grupo só abre para mensagens antes dos eventos, para evitar spam e excesso de notificações.',
+      faq: 'Perguntas frequentes',
     },
     receiptMessage: 'Oi! Acabei de pagar R$PRICE via PIX para o Réveillon Encontro de Solteiros (31 de dezembro). Segue o comprovante 👇',
     shareMessage: '🎆 Réveillon Encontro de Solteiros! 31 de dezembro, 8h, Posto 9, Ipanema. R$PRICE:',
@@ -109,6 +111,8 @@ const COPY = {
       meetups: 'Meetups at different barracas, hosted by people from the community',
       instagram: 'See what our meetups look like on Instagram',
       whatsapp: 'Join us on WhatsApp',
+      whatsappNote: 'The group only opens for messages before events, to prevent spam and too many notifications.',
+      faq: 'Frequently asked questions',
     },
     receiptMessage: "Hi! I just paid R$PRICE by PIX for the New Year's Eve Singles Meetup (December 31). Here is my receipt 👇",
     shareMessage: "🎆 New Year's Eve Singles Meetup! December 31, 8 AM, Posto 9, Ipanema. R$PRICE:",
@@ -193,6 +197,11 @@ export default function ReveillonSingles() {
     return () => clearInterval(id);
   }, []);
 
+  // Links such as /reveillon-solteiros#ingresso: the browser can't scroll before this page has loaded
+  useEffect(() => {
+    if (window.location.hash === '#ingresso') document.getElementById('ingresso')?.scrollIntoView();
+  }, []);
+
   useEffect(() => {
     const current = getTicketTier(Date.now());
     track('event_landing_page_viewed', { event_date: '2026-12-31', ticket_tier: current, price: PRICES[current] });
@@ -236,12 +245,12 @@ export default function ReveillonSingles() {
 
   const handleContact = () => {
     track('payment_help_clicked');
-    openExternalLink(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.contactMessage)}`);
+    openExternalLink(`https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(t.contactMessage)}`);
   };
 
   const handleReceipt = () => {
     track('whatsapp_receipt_clicked', { payment_method: 'pix', ...ticketProps });
-    openExternalLink(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(withPrice(t.receiptMessage))}`);
+    openExternalLink(`https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(withPrice(t.receiptMessage))}`);
   };
 
   const handleShare = () => {
@@ -480,6 +489,14 @@ export default function ReveillonSingles() {
             >
               <MessageCircle className="w-5 h-5 flex-shrink-0" />{t.community.whatsapp}
             </button>
+            <p className="mt-2 text-sm text-gray-500">{t.community.whatsappNote}</p>
+            <Link
+              to="/faq"
+              onClick={() => trackCTAClick('faq_link', 'FAQ', EVENT_PATH)}
+              className="mt-6 inline-block px-4 py-3 font-semibold text-pink-700 underline underline-offset-4"
+            >
+              {t.community.faq}
+            </Link>
           </div>
         </section>
 

@@ -15,7 +15,7 @@ const title = 'Réveillon Encontro de Solteiros · 31 de dezembro · Ipanema';
 const description =
   'Encontro de solteiros no Posto 9, Ipanema, dia 31 de dezembro às 8h. R$70 antecipado ou R$100 no dia, com drink de boas-vindas e cadeira para o dia todo.';
 
-const metaTags = (url) => ({
+const metaTags = (url, title, description) => ({
   'name="description"': description,
   'property="og:title"': title,
   'property="og:description"': description,
@@ -41,16 +41,22 @@ function replaceTag(html, regex, replacement) {
   return html.replace(regex, () => replacement);
 }
 
-function writeEventHtml(url, outPath) {
-  let html = replaceTag(baseHtml, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
+function writeHtml(url, outPath, pageTitle = title, pageDescription = description) {
+  let html = replaceTag(baseHtml, /<title>[^<]*<\/title>/, `<title>${pageTitle}</title>`);
   html = replaceTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
-  for (const [attr, content] of Object.entries(metaTags(url))) {
+  for (const [attr, content] of Object.entries(metaTags(url, pageTitle, pageDescription))) {
     html = replaceTag(html, new RegExp(`<meta ${attr}\\s+content="[^"]*" \\/>`), `<meta ${attr} content="${content}" />`);
   }
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, html);
 }
 
-writeEventHtml(siteOrigin, indexPath);
-writeEventHtml(`${siteOrigin}/reveillon-solteiros`, path.join(distDir, 'reveillon-solteiros', 'index.html'));
-console.log('✅ Generated static SEO HTML for / and /reveillon-solteiros');
+writeHtml(siteOrigin, indexPath);
+writeHtml(`${siteOrigin}/reveillon-solteiros`, path.join(distDir, 'reveillon-solteiros', 'index.html'));
+writeHtml(
+  `${siteOrigin}/faq`,
+  path.join(distDir, 'faq', 'index.html'),
+  'Perguntas frequentes · Carioca Coastal Club',
+  'Tudo sobre o Réveillon Encontro de Solteiros em Ipanema e a comunidade Carioca Coastal Club.'
+);
+console.log('✅ Generated static SEO HTML for /, /reveillon-solteiros and /faq');

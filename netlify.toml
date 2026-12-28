@@ -49,6 +49,11 @@
   to = "/reveillon-solteiros/index.html"
   status = 200
 
+[[redirects]]
+  from = "/faq"
+  to = "/faq/index.html"
+  status = 200
+
 # Blog routes get real static HTML (post content baked in, not just meta
 # tags) from scripts/generate-blog-static-html.mjs, so crawlers can index
 # post content without executing JS. Must come before the SPA catch-all.
