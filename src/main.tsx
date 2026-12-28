@@ -11,7 +11,7 @@ initSentry();
 // through react-helmet-async, so drop the static ones to avoid duplicates.
 document.head
   .querySelectorAll(
-    'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]'
+    'meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]'
   )
   .forEach((tag) => tag.remove());
 

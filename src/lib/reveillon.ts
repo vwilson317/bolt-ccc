@@ -5,6 +5,11 @@ export const EVENT_PATH = '/reveillon-solteiros';
 export const EVENT_FLYER = '/reveillon-solteiros.jpg';
 /** Wide version of the flyer for link previews. */
 export const EVENT_SHARE_IMAGE = '/reveillon-share.jpg';
+/** 1080x1920 flyer with the date and place, for Instagram stories. */
+export const EVENT_STORY_IMAGE = '/reveillon-story.jpg';
+export const FREE_TICKET_PATH = '/ingresso-gratis';
+/** Raffle entries close and winners are announced (Wednesday, Rio time). */
+export const RAFFLE_END = new Date('2026-12-30T17:55:00-03:00').getTime();
 export const EVENT_START = new Date('2026-12-31T09:00:00-03:00').getTime();
 /** The homepage goes back to the Alva page at this moment (midnight in Rio). */
 export const EVENT_END = new Date('2027-01-01T00:00:00-03:00').getTime();

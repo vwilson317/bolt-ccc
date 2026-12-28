@@ -50,6 +50,11 @@
   status = 200
 
 [[redirects]]
+  from = "/ingresso-gratis"
+  to = "/ingresso-gratis/index.html"
+  status = 200
+
+[[redirects]]
   from = "/faq"
   to = "/faq/index.html"
   status = 200
