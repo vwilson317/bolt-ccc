@@ -56,7 +56,7 @@ export const handler: Handler = async (event) => {
             product_data: {
               name: 'Réveillon Encontro de Solteiros',
               description:
-                'Inclui drink de boas-vindas e cadeira para o dia todo · 31 de dezembro de 2026, 8h · Posto 9, Ipanema, Rio de Janeiro',
+                'Inclui drink de boas-vindas e cadeira para o dia todo · 31 de dezembro de 2026, 9h · Posto 9, Ipanema, Rio de Janeiro',
             },
             unit_amount: PRICES[tier] * 100,
           },

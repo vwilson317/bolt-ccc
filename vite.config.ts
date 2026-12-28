@@ -17,25 +17,8 @@ export default defineConfig({
     react(), 
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'white_circle_360x360.png'],
-      manifest: {
-        name: 'Carioca Coastal Club',
-        short_name: 'CCC',
-        description: 'Discover the best beach vendors (barracas) in Rio de Janeiro',
-        theme_color: '#0EA5E9',
-        background_color: '#ffffff',
-        display: 'standalone',
-        orientation: 'portrait',
-        scope: '/',
-        start_url: '/',
-        icons: [
-          {
-            src: 'white_circle_360x360.png',
-            sizes: '360x360',
-            type: 'image/png'
-          }
-        ]
-      },
+      // public/manifest.json is the only manifest; don't generate a second one
+      manifest: false,
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
         // Archived party-era flyer, unused by the live app, exceeds workbox's

@@ -171,8 +171,10 @@ function jsonLdScript(post, url) {
 function generateSitemap() {
   const urls = [
     { loc: `${siteOrigin}/`, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${siteOrigin}/faq/`, changefreq: 'weekly', priority: '0.8' },
     { loc: `${siteOrigin}/blog`, changefreq: 'weekly', priority: '0.8' },
-    ...posts.map((post) => ({
+    // Unfinished template posts stay out of search
+    ...posts.filter((post) => !post.title.includes('[TODO')).map((post) => ({
       loc: `${siteOrigin}/blog/${post.slug}`,
       changefreq: 'monthly',
       priority: '0.6',

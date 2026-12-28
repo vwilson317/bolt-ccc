@@ -14,6 +14,9 @@ import fr from './locales/landing/fr.json';
 export const SUPPORTED_LANGUAGES = ['en', 'pt', 'es', 'fr'] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
+/** Open Graph / <html lang> codes. */
+export const LOCALES: Record<SupportedLanguage, string> = { en: 'en_US', pt: 'pt_BR', es: 'es_ES', fr: 'fr_FR' };
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -29,6 +32,8 @@ i18n
     nonExplicitSupportedLngs: true,
     load: 'languageOnly',
     fallbackLng: 'en',
+    // New storage key: 'i18nextLng' may hold an English value saved by an old bug, not by the visitor
+    detection: { lookupLocalStorage: 'ccc_language' },
     debug: false,
     interpolation: {
       escapeValue: false,

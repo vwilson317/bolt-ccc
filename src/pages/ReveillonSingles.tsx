@@ -6,8 +6,11 @@ import { QRCodeSVG } from 'qrcode.react';
 import { trackEvent, trackCTAClick } from '../services/posthogAnalyticsService';
 import { buildPixCode } from '../utils/pixUtils';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick, openExternalLink } from '../lib/alva';
-import { CONTACT_WHATSAPP, EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_START, PRICES, getTicketTier, type TicketTier } from '../lib/reveillon';
+import { CONTACT_WHATSAPP, EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_SHARE_IMAGE, EVENT_START, PRICES, getTicketTier, type TicketTier } from '../lib/reveillon';
 import SEOHead from '../components/SEOHead';
+import { LOCALES, type SupportedLanguage } from '../i18n/landing';
+import FaqContent from '../components/FaqContent';
+import LanguageSelect from '../components/LanguageSelect';
 import SiteHeader from '../components/alva/SiteHeader';
 
 const CHECKOUT_URL = '/.netlify/functions/create-reveillon-checkout';
@@ -24,14 +27,14 @@ const MAPS_URL = 'https://maps.google.com/?q=Posto+9+Ipanema+Rio+de+Janeiro';
 
 const COPY = {
   pt: {
-    seoTitle: 'Réveillon Encontro de Solteiros · 31 de dezembro · Ipanema',
-    seoDescription: 'Encontro de solteiros no Posto 9, Ipanema, dia 31 de dezembro às 8h. R$70 antecipado ou R$100 no dia, com drink de boas-vindas e cadeira para o dia todo.',
+    seoTitle: 'Réveillon de Solteiros em Ipanema, Rio 2026 | Carioca Coastal Club',
+    seoDescription: 'Encontro de solteiros no Posto 9, Ipanema, dia 31 de dezembro às 9h. R$70 antecipado ou R$100 no dia, com drink de boas-vindas e cadeira para o dia todo.',
     flyerAlt: 'Flyer do Réveillon Encontro de Solteiros',
     title: 'Encontro de Solteiros',
     intro: 'Solteiro(a) no Réveillon? Venha passar o último dia do ano na praia e conhecer gente nova.',
     units: ['Dias', 'Horas', 'Min', 'Seg'],
     date: 'Quinta, 31 de dezembro',
-    time: 'A partir das 8h',
+    time: 'A partir das 9h',
     place: 'Posto 9, Ipanema',
     cta: 'Garantir minha vaga',
     ticketTitle: 'Garanta sua vaga',
@@ -49,7 +52,7 @@ const COPY = {
     secure: 'Pagamento seguro via Stripe',
     checkoutError: 'Não foi possível abrir o pagamento. Tente novamente ou use o PIX.',
     paid: '🎉 Vaga garantida!',
-    paidSub: 'Nos vemos no Posto 9, dia 31 às 8h.',
+    paidSub: 'Nos vemos no Posto 9, dia 31 às 9h.',
     checking: 'Confirmando seu pagamento…',
     unverified: 'Ainda não conseguimos confirmar seu pagamento. Não pague de novo: fale com a gente no WhatsApp.',
     contact: 'Falar no WhatsApp',
@@ -68,17 +71,17 @@ const COPY = {
       faq: 'Perguntas frequentes',
     },
     receiptMessage: 'Oi! Acabei de pagar R$PRICE via PIX para o Réveillon Encontro de Solteiros (31 de dezembro). Segue o comprovante 👇',
-    shareMessage: '🎆 Réveillon Encontro de Solteiros! 31 de dezembro, 8h, Posto 9, Ipanema. R$PRICE:',
+    shareMessage: '🎆 Réveillon Encontro de Solteiros! 31 de dezembro, 9h, Posto 9, Ipanema. R$PRICE:',
   },
   en: {
-    seoTitle: "New Year's Eve Singles Meetup · December 31 · Ipanema",
-    seoDescription: 'Singles meetup at Posto 9, Ipanema, on December 31 at 8 AM. R$70 early bird or R$100 on the day, including a welcome drink and a chair for the day.',
+    seoTitle: "New Year's Eve Singles Meetup in Ipanema, Rio 2026 | Carioca Coastal Club",
+    seoDescription: 'Singles meetup at Posto 9, Ipanema, on December 31 at 9 AM. R$70 early bird or R$100 on the day, including a welcome drink and a chair for the day.',
     flyerAlt: "Flyer for the New Year's Eve singles meetup",
     title: 'Singles Meetup',
     intro: "Single this New Year's Eve? Spend the last day of the year on the beach and meet new people.",
     units: ['Days', 'Hours', 'Min', 'Sec'],
     date: 'Thursday, December 31',
-    time: 'Starts at 8 AM',
+    time: 'Starts at 9 AM',
     place: 'Posto 9, Ipanema',
     cta: 'Get your ticket',
     ticketTitle: 'Secure your spot',
@@ -96,7 +99,7 @@ const COPY = {
     secure: 'Secure checkout via Stripe',
     checkoutError: 'Could not open checkout. Please try again or use PIX.',
     paid: "🎉 You're in!",
-    paidSub: 'See you at Posto 9 on the 31st at 8 AM.',
+    paidSub: 'See you at Posto 9 on the 31st at 9 AM.',
     checking: 'Confirming your payment…',
     unverified: "We couldn't confirm your payment yet. Please don't pay again: message us on WhatsApp.",
     contact: 'Message us on WhatsApp',
@@ -115,7 +118,101 @@ const COPY = {
       faq: 'Frequently asked questions',
     },
     receiptMessage: "Hi! I just paid R$PRICE by PIX for the New Year's Eve Singles Meetup (December 31). Here is my receipt 👇",
-    shareMessage: "🎆 New Year's Eve Singles Meetup! December 31, 8 AM, Posto 9, Ipanema. R$PRICE:",
+    shareMessage: "🎆 New Year's Eve Singles Meetup! December 31, 9 AM, Posto 9, Ipanema. R$PRICE:",
+  },
+  es: {
+    seoTitle: 'Encuentro de Solteros de Fin de Año en Ipanema, Río 2026 | Carioca Coastal Club',
+    seoDescription: 'Encuentro de solteros en el Posto 9, Ipanema, el 31 de diciembre a las 9 h. R$70 anticipado o R$100 el mismo día, con trago de bienvenida y silla para todo el día.',
+    flyerAlt: 'Flyer del encuentro de solteros de Fin de Año',
+    title: 'Encuentro de Solteros',
+    intro: '¿Pasas el Fin de Año sin pareja? Ven a pasar el último día del año en la playa y a conocer gente nueva.',
+    units: ['Días', 'Horas', 'Min', 'Seg'],
+    date: 'Jueves, 31 de diciembre',
+    time: 'Desde las 9 h',
+    place: 'Posto 9, Ipanema',
+    cta: 'Reservar mi lugar',
+    ticketTitle: 'Reserva tu lugar',
+    perPerson: 'por persona',
+    priceNote: { early_bird: 'Precio anticipado hasta el 30 de diciembre. El 31: R$100.', event_day: 'Precio del día 31.' },
+    pixTo: 'Destinatario',
+    includes: ['🍹 Trago de bienvenida', '🏖️ Silla para todo el día'],
+    card: '💳 Tarjeta',
+    copyKey: 'Copiar código PIX',
+    copied: '¡Copiado!',
+    receipt: 'Enviar comprobante por WhatsApp',
+    pixHelp: 'Escanea el código QR o pega el código PIX en la app de tu banco y envía el comprobante con el botón de arriba.',
+    payCard: 'Pagar con tarjeta',
+    redirecting: 'Redirigiendo…',
+    secure: 'Pago seguro con Stripe',
+    checkoutError: 'No pudimos abrir el pago. Inténtalo de nuevo o usa PIX.',
+    paid: '🎉 ¡Lugar reservado!',
+    paidSub: 'Nos vemos en el Posto 9 el 31 a las 9 h.',
+    checking: 'Confirmando tu pago…',
+    unverified: 'Todavía no pudimos confirmar tu pago. No pagues de nuevo: escríbenos por WhatsApp.',
+    contact: 'Escribir por WhatsApp',
+    contactMessage: '¡Hola! Pagué con tarjeta el Encuentro de Solteros de Fin de Año y quiero confirmar mi lugar.',
+    cancelled: 'Pago cancelado. Puedes intentarlo de nuevo cuando quieras.',
+    share: 'Invitar a un amigo',
+    calendar: 'Guardar en el calendario',
+    community: {
+      title: 'Quiénes somos',
+      body: 'Carioca Coastal Club es una comunidad de playa en Río. Nos juntamos en la arena para disfrutar el día, hacer amigos y vivir la ciudad en buena compañía.',
+      members: 'Más de 700 miembros',
+      meetups: 'Encuentros en distintas barracas, con anfitriones de la propia comunidad',
+      instagram: 'Mira cómo son nuestros encuentros en Instagram',
+      whatsapp: 'Unirme al grupo de WhatsApp',
+      whatsappNote: 'El grupo solo se abre para mensajes antes de los eventos, para evitar spam y demasiadas notificaciones.',
+      faq: 'Preguntas frecuentes',
+    },
+    receiptMessage: '¡Hola! Acabo de pagar R$PRICE por PIX para el Encuentro de Solteros de Fin de Año (31 de diciembre). Aquí va el comprobante 👇',
+    shareMessage: '🎆 ¡Encuentro de Solteros de Fin de Año! 31 de diciembre, 9 h, Posto 9, Ipanema. R$PRICE:',
+  },
+  fr: {
+    seoTitle: 'Rencontre de célibataires du Nouvel An à Ipanema, Rio 2026 | Carioca Coastal Club',
+    seoDescription: 'Rencontre de célibataires au Posto 9, Ipanema, le 31 décembre à 9 h. R$70 en prévente ou R$100 le jour même, avec une boisson de bienvenue et une chaise pour la journée.',
+    flyerAlt: 'Flyer de la rencontre de célibataires du Nouvel An',
+    title: 'Rencontre de célibataires',
+    intro: 'Célibataire pour le Nouvel An ? Venez passer le dernier jour de l’année à la plage et faire de nouvelles rencontres.',
+    units: ['Jours', 'Heures', 'Min', 'Sec'],
+    date: 'Jeudi 31 décembre',
+    time: 'À partir de 9 h',
+    place: 'Posto 9, Ipanema',
+    cta: 'Réserver ma place',
+    ticketTitle: 'Réservez votre place',
+    perPerson: 'par personne',
+    priceNote: { early_bird: 'Prix prévente jusqu’au 30 décembre. Le 31 : R$100.', event_day: 'Prix du 31.' },
+    pixTo: 'Bénéficiaire',
+    includes: ['🍹 Boisson de bienvenue', '🏖️ Chaise pour la journée'],
+    card: '💳 Carte',
+    copyKey: 'Copier le code PIX',
+    copied: 'Copié !',
+    receipt: 'Envoyer le reçu sur WhatsApp',
+    pixHelp: 'Scannez le QR code ou collez le code PIX dans l’application de votre banque, puis envoyez le reçu avec le bouton ci-dessus.',
+    payCard: 'Payer par carte',
+    redirecting: 'Redirection…',
+    secure: 'Paiement sécurisé par Stripe',
+    checkoutError: 'Impossible d’ouvrir le paiement. Réessayez ou utilisez PIX.',
+    paid: '🎉 Place réservée !',
+    paidSub: 'Rendez-vous au Posto 9 le 31 à 9 h.',
+    checking: 'Confirmation de votre paiement…',
+    unverified: 'Nous n’avons pas encore pu confirmer votre paiement. Ne payez pas une deuxième fois : écrivez-nous sur WhatsApp.',
+    contact: 'Nous écrire sur WhatsApp',
+    contactMessage: 'Bonjour ! J’ai payé par carte la rencontre de célibataires du Nouvel An et je voudrais confirmer ma place.',
+    cancelled: 'Paiement annulé. Vous pouvez réessayer quand vous voulez.',
+    share: 'Inviter un ami',
+    calendar: 'Ajouter au calendrier',
+    community: {
+      title: 'Qui sommes-nous',
+      body: 'Carioca Coastal Club est une communauté de plage à Rio. On se retrouve sur le sable pour profiter de la journée, se faire des amis et vivre la ville en bonne compagnie.',
+      members: 'Plus de 700 membres',
+      meetups: 'Des rencontres dans différentes barracas, organisées par des membres de la communauté',
+      instagram: 'Découvrez nos rencontres sur Instagram',
+      whatsapp: 'Rejoindre le groupe WhatsApp',
+      whatsappNote: 'Le groupe n’est ouvert aux messages qu’avant les événements, pour éviter le spam et trop de notifications.',
+      faq: 'Questions fréquentes',
+    },
+    receiptMessage: 'Bonjour ! Je viens de payer R$PRICE par PIX pour la rencontre de célibataires du Nouvel An (31 décembre). Voici le reçu 👇',
+    shareMessage: '🎆 Rencontre de célibataires du Nouvel An ! 31 décembre, 9 h, Posto 9, Ipanema. R$PRICE :',
   },
 };
 
@@ -174,8 +271,8 @@ const Countdown: React.FC<{ units: string[] }> = ({ units }) => {
 
 export default function ReveillonSingles() {
   const { i18n } = useTranslation();
-  const isPt = Boolean(i18n.language?.startsWith('pt'));
-  const t = isPt ? COPY.pt : COPY.en;
+  const lang = (i18n.resolvedLanguage ?? 'en') as SupportedLanguage;
+  const t = COPY[lang];
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -197,9 +294,9 @@ export default function ReveillonSingles() {
     return () => clearInterval(id);
   }, []);
 
-  // Links such as /reveillon-solteiros#ingresso: the browser can't scroll before this page has loaded
+  // Links such as /#faq and /reveillon-solteiros#ingresso: the browser can't scroll before this page has loaded
   useEffect(() => {
-    if (window.location.hash === '#ingresso') document.getElementById('ingresso')?.scrollIntoView();
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }, []);
 
   useEffect(() => {
@@ -264,7 +361,7 @@ export default function ReveillonSingles() {
     const query = new URLSearchParams({
       action: 'TEMPLATE',
       text: 'Réveillon Encontro de Solteiros',
-      dates: '20261231T110000Z/20261231T210000Z', // 8:00 to 18:00 in Rio
+      dates: '20261231T120000Z/20261231T210000Z', // 9:00 to 18:00 in Rio
       details: `${t.seoDescription} ${window.location.origin}${EVENT_PATH}`,
       location: 'Posto 9, Ipanema, Rio de Janeiro',
     });
@@ -294,22 +391,18 @@ export default function ReveillonSingles() {
       <SEOHead
         title={t.seoTitle}
         description={t.seoDescription}
-        image={EVENT_FLYER}
-        imageWidth={1080}
-        imageHeight={1440}
+        image={EVENT_SHARE_IMAGE}
+        imageWidth={1200}
+        imageHeight={630}
+        url="https://cariocacoastalclub.com/"
+        locale={LOCALES[lang]}
       />
 
       <div className="min-h-screen bg-white text-gray-900">
         <section className="bg-slate-950 text-white">
           <div className="relative mx-auto max-w-5xl">
             <SiteHeader variant="minimal" />
-            <button
-              type="button"
-              onClick={() => i18n.changeLanguage(isPt ? 'en' : 'pt')}
-              className="absolute right-4 top-1/2 z-20 -translate-y-1/2 px-3 py-2 text-sm font-semibold text-white/80 hover:text-white"
-            >
-              {isPt ? 'English' : 'Português'}
-            </button>
+            <LanguageSelect />
           </div>
           <div className="max-w-5xl mx-auto lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center lg:px-6 lg:pt-4 lg:pb-12">
             <img
@@ -346,6 +439,13 @@ export default function ReveillonSingles() {
               >
                 <Ticket className="w-5 h-5" />
                 {t.cta} · R${price}
+              </a>
+              <a
+                href="#faq"
+                onClick={() => trackCTAClick('faq_link', 'FAQ', EVENT_PATH)}
+                className="mt-3 block py-3 font-semibold text-white/80 underline underline-offset-4 hover:text-white"
+              >
+                {t.community.faq}
               </a>
             </div>
           </div>
@@ -461,7 +561,14 @@ export default function ReveillonSingles() {
           </div>
         </section>
 
-        <section className="py-14 px-4 bg-white">
+        <section id="faq" className="py-14 px-4 bg-white">
+          <div className="max-w-2xl mx-auto">
+            <h2 className="font-display font-black text-3xl text-center mb-8">{t.community.faq}</h2>
+            <FaqContent page={EVENT_PATH} />
+          </div>
+        </section>
+
+        <section className="py-14 px-4 bg-gray-50">
           <div className="max-w-xl mx-auto text-center">
             <h2 className="font-display font-black text-3xl mb-4">{t.community.title}</h2>
             <p className="text-lg leading-relaxed text-gray-600 mb-6">{t.community.body}</p>
@@ -490,18 +597,12 @@ export default function ReveillonSingles() {
               <MessageCircle className="w-5 h-5 flex-shrink-0" />{t.community.whatsapp}
             </button>
             <p className="mt-2 text-sm text-gray-500">{t.community.whatsappNote}</p>
-            <Link
-              to="/faq"
-              onClick={() => trackCTAClick('faq_link', 'FAQ', EVENT_PATH)}
-              className="mt-6 inline-block px-4 py-3 font-semibold text-pink-700 underline underline-offset-4"
-            >
-              {t.community.faq}
-            </Link>
           </div>
         </section>
 
         <footer className="py-10 px-4 text-center text-xs text-gray-500">
-          © 2026 Carioca Coastal Club · Rio de Janeiro
+          <Link to="/faq" className="inline-block px-3 py-2 text-sm underline underline-offset-4">{t.community.faq}</Link>
+          <p className="mt-2">© 2026 Carioca Coastal Club · Rio de Janeiro</p>
         </footer>
       </div>
     </>

@@ -54,14 +54,14 @@ function buildFlowHtml(baseHtml, route) {
   // Helmet swap in App.tsx applies once React hydrates.
   html = replaceTag(
     html,
-    /<link rel="icon" type="image\/png" href="\/logo-icon-color\.png" \/>/,
+    /<link rel="icon" type="image\/png" href="\/icon-192\.png" \/>/,
     '<link rel="icon" type="image/x-icon" href="/flow/favicon.ico" />\n  ' +
       '<link rel="icon" type="image/png" sizes="32x32" href="/flow/favicon-32x32.png" />\n  ' +
       '<link rel="icon" type="image/png" sizes="16x16" href="/flow/favicon-16x16.png" />'
   );
   html = replaceTag(
     html,
-    /<link rel="apple-touch-icon" href="\/logo_320x320\.png" \/>/,
+    /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png" \/>/,
     '<link rel="apple-touch-icon" href="/flow/apple-touch-icon.png" />'
   );
   html = replaceTag(

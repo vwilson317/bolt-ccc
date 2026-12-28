@@ -285,3 +285,11 @@ Clicks on the hero ticket button, Instagram and WhatsApp group are `cta_clicked`
 Suggested insights: funnel `event_landing_page_viewed` -> `ticket_purchase_started` -> `ticket_purchase_success`;
 funnel `event_landing_page_viewed` -> `pix_code_copied` -> `whatsapp_receipt_clicked`; sum of `revenue` on
 `ticket_purchase_success`. PIX payments are not confirmed automatically, so check them in the bank app.
+
+## Feedback button
+
+- `feedback_opened`: the form was opened. Properties: `page`.
+- `feedback_submitted`: feedback was saved. Properties: `type` (`bug` | `feature` | `other`), `page`.
+- `feedback_failed`: saving failed. Properties: `type`, `page`, `reason`.
+
+The message and contact details are never sent to PostHog. They are stored in Netlify Blobs and shown at `/feedback-inbox`.
