@@ -80,8 +80,9 @@ class PostHogAnalyticsService {
     }
   }
 
-  // Track custom events
-  trackEvent(eventName: string, properties?: Record<string, any>) {
+  // Track custom events. PostHog batches events for a few seconds; pass immediate
+  // when the click leaves the page, otherwise the event is lost.
+  trackEvent(eventName: string, properties?: Record<string, any>, immediate = false) {
     if (!this.isInitialized) return;
 
     try {
@@ -90,7 +91,7 @@ class PostHogAnalyticsService {
         timestamp: new Date().toISOString(),
         url: window.location.href,
         user_agent: navigator.userAgent
-      });
+      }, immediate ? { send_instantly: true, transport: 'sendBeacon' } : undefined);
       console.log(`📊 Event tracked: ${eventName}`, properties);
     } catch (error) {
       console.error('❌ Failed to track event:', error);
@@ -247,7 +248,7 @@ class PostHogAnalyticsService {
       cta_text: ctaText,
       page: page,
       category: 'CTA'
-    });
+    }, true);
   }
 
   // Track photo gallery interactions
@@ -483,9 +484,9 @@ export const trackPageView = (path: string, title?: string) => {
   }
 };
 
-export const trackEvent = (eventName: string, properties?: Record<string, any>) => {
+export const trackEvent = (eventName: string, properties?: Record<string, any>, immediate = false) => {
   try {
-    return posthogAnalytics?.trackEvent?.(eventName, properties);
+    return posthogAnalytics?.trackEvent?.(eventName, properties, immediate);
   } catch (error) {
     console.warn('⚠️ Event tracking failed:', error);
   }

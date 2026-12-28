@@ -134,7 +134,7 @@ const copyText = async (text: string): Promise<boolean> => {
 };
 
 const track = (name: string, extra = {}) =>
-  trackEvent(name, { event_name: EVENT_ID, category: 'Event', ...extra });
+  trackEvent(name, { event_name: EVENT_ID, category: 'Event', ...extra }, true);
 
 const Countdown: React.FC<{ units: string[] }> = ({ units }) => {
   const [now, setNow] = useState(() => Date.now());
