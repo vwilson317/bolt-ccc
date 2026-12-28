@@ -1,5 +1,7 @@
 // Link-preview crawlers (WhatsApp, Instagram) don't execute JS, so the event
-// page needs its own static <head> tags for the flyer to show when shared.
+// page and the homepage it has taken over need static <head> tags for the
+// flyer to show when shared. Must run last: the other generators use
+// dist/index.html as their template. Remove once the event is over.
 // Same approach as generate-flow-static-html.mjs; runs after `vite build`.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,14 +10,12 @@ import { fileURLToPath } from 'node:url';
 const distDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const siteOrigin = 'https://cariocacoastalclub.com';
 
-const urlPath = '/reveillon-solteiros';
-const url = `${siteOrigin}${urlPath}`;
 const image = `${siteOrigin}/reveillon-solteiros.jpg`;
 const title = 'Réveillon Encontro de Solteiros · 31 de dezembro · Ipanema';
 const description =
   'Encontro de solteiros no Posto 9, Ipanema, dia 31 de dezembro às 8h. R$70 com drink de boas-vindas e cadeira para o dia todo.';
 
-const metaTags = {
+const metaTags = (url) => ({
   'name="description"': description,
   'property="og:title"': title,
   'property="og:description"': description,
@@ -28,25 +28,29 @@ const metaTags = {
   'name="twitter:title"': title,
   'name="twitter:description"': description,
   'name="twitter:image"': image,
-};
+});
 
-let html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+const indexPath = path.join(distDir, 'index.html');
+const baseHtml = fs.readFileSync(indexPath, 'utf8');
 
 // Replacements are functions because "R$70" would otherwise be read as a $7 group reference.
-function replaceTag(regex, replacement) {
+function replaceTag(html, regex, replacement) {
   if (!regex.test(html)) {
     throw new Error(`generate-event-static-html: expected to find ${regex} in dist/index.html`);
   }
-  html = html.replace(regex, () => replacement);
+  return html.replace(regex, () => replacement);
 }
 
-replaceTag(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
-replaceTag(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
-for (const [attr, content] of Object.entries(metaTags)) {
-  replaceTag(new RegExp(`<meta ${attr}\\s+content="[^"]*" \\/>`), `<meta ${attr} content="${content}" />`);
+function writeEventHtml(url, outPath) {
+  let html = replaceTag(baseHtml, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  html = replaceTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
+  for (const [attr, content] of Object.entries(metaTags(url))) {
+    html = replaceTag(html, new RegExp(`<meta ${attr}\\s+content="[^"]*" \\/>`), `<meta ${attr} content="${content}" />`);
+  }
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, html);
 }
 
-const outDir = path.join(distDir, urlPath.slice(1));
-fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'index.html'), html);
-console.log(`✅ Generated static SEO HTML for ${urlPath}`);
+writeEventHtml(siteOrigin, indexPath);
+writeEventHtml(`${siteOrigin}/reveillon-solteiros`, path.join(distDir, 'reveillon-solteiros', 'index.html'));
+console.log('✅ Generated static SEO HTML for / and /reveillon-solteiros');

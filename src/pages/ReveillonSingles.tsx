@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MapPin, Calendar, Clock, Ticket, Copy, CheckCircle2, MessageCircle } from 'lucide-react';
+import { MapPin, Calendar, Clock, Ticket, Copy, CheckCircle2, MessageCircle, Users, Umbrella, ExternalLink } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { trackEvent, trackCTAClick } from '../services/posthogAnalyticsService';
 import { buildPixCode } from '../utils/pixUtils';
-import { openExternalLink } from '../lib/alva';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick, openExternalLink } from '../lib/alva';
 import { EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_START } from '../lib/reveillon';
 import SEOHead from '../components/SEOHead';
 import SiteHeader from '../components/alva/SiteHeader';
@@ -47,6 +47,14 @@ const COPY = {
     cancelled: 'Pagamento cancelado. Você pode tentar de novo quando quiser.',
     share: 'Chamar um amigo',
     calendar: 'Salvar na agenda',
+    community: {
+      title: 'Quem somos',
+      body: 'O Carioca Coastal Club é uma comunidade de praia no Rio. A gente se encontra na areia para curtir o dia, fazer amigos e viver a cidade em boa companhia.',
+      members: 'Mais de 250 membros',
+      meetups: 'Encontros em barracas diferentes, com anfitriões da própria comunidade',
+      instagram: 'Veja como são nossos encontros no Instagram',
+      whatsapp: 'Entrar no grupo do WhatsApp',
+    },
     receiptMessage: 'Oi! Acabei de pagar R$70 via PIX para o Réveillon Encontro de Solteiros (31 de dezembro). Segue o comprovante 👇',
     shareMessage: '🎆 Réveillon Encontro de Solteiros! 31 de dezembro, 8h, Posto 9, Ipanema. R$70:',
   },
@@ -78,6 +86,14 @@ const COPY = {
     cancelled: "Payment cancelled. Try again whenever you're ready.",
     share: 'Tell a friend',
     calendar: 'Add to calendar',
+    community: {
+      title: 'Who we are',
+      body: 'Carioca Coastal Club is a beach community in Rio. We get together on the sand to enjoy the day, make friends and share the city in good company.',
+      members: 'More than 250 members',
+      meetups: 'Meetups at different barracas, hosted by people from the community',
+      instagram: 'See what our meetups look like on Instagram',
+      whatsapp: 'Join us on WhatsApp',
+    },
     receiptMessage: "Hi! I just paid R$70 by PIX for the New Year's Eve Singles Meetup (December 31). Here is my receipt 👇",
     shareMessage: "🎆 New Year's Eve Singles Meetup! December 31, 8 AM, Posto 9, Ipanema. R$70:",
   },
@@ -361,6 +377,37 @@ export default function ReveillonSingles() {
                 <Calendar className="w-4 h-4" /> {t.calendar}
               </button>
             </div>
+          </div>
+        </section>
+
+        <section className="py-14 px-4 bg-white">
+          <div className="max-w-xl mx-auto text-center">
+            <h2 className="font-display font-black text-3xl mb-4">{t.community.title}</h2>
+            <p className="text-lg leading-relaxed text-gray-600 mb-6">{t.community.body}</p>
+            <ul className="inline-block text-left space-y-3 mb-8 font-semibold text-gray-800">
+              <li className="flex items-start gap-3">
+                <Users className="w-5 h-5 mt-0.5 flex-shrink-0 text-pink-600" />{t.community.members}
+              </li>
+              <li className="flex items-start gap-3">
+                <Umbrella className="w-5 h-5 mt-0.5 flex-shrink-0 text-pink-600" />{t.community.meetups}
+              </li>
+            </ul>
+            <button
+              onClick={() => handleCTAClick('community_instagram', 'Instagram', EVENT_PATH, INSTAGRAM_URL)}
+              className="w-full flex items-center justify-between gap-3 text-left p-5 rounded-2xl bg-slate-950 text-white hover:bg-slate-800 transition-colors"
+            >
+              <span>
+                <span className="block font-display font-black text-lg">{INSTAGRAM_HANDLE}</span>
+                <span className="block text-sm text-white/80 mt-0.5">{t.community.instagram}</span>
+              </span>
+              <ExternalLink className="w-5 h-5 flex-shrink-0 text-pink-400" />
+            </button>
+            <button
+              onClick={() => handleCTAClick('community_whatsapp', 'WhatsApp group', EVENT_PATH, WHATSAPP_URL)}
+              className="w-full mt-3 py-3.5 px-3 rounded-2xl font-semibold border border-green-200 text-green-800 bg-green-50 hover:bg-green-100 flex items-center justify-center gap-2 transition-colors"
+            >
+              <MessageCircle className="w-5 h-5 flex-shrink-0" />{t.community.whatsapp}
+            </button>
           </div>
         </section>
 

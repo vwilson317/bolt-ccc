@@ -4,6 +4,7 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
 import ErrorBoundary from './components/ErrorBoundary';
 import LoadingPage from './components/LoadingPage';
 import { usePostHogAnalytics } from './hooks/usePostHogAnalytics';
+import { EVENT_END } from './lib/reveillon';
 import './i18n/landing';
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
@@ -16,6 +17,9 @@ const ReveillonSingles = lazy(() => import('./pages/ReveillonSingles'));
 const FlowHome = lazy(() => import('./pages/flow/FlowHome'));
 const FlowCitySelection = lazy(() => import('./pages/flow/FlowCitySelection'));
 const FlowEventsCalendar = lazy(() => import('./pages/flow/FlowEventsCalendar'));
+
+// The event takes over the homepage until it ends, then the Alva page returns.
+const isEventLive = Date.now() < EVENT_END;
 
 function AppContent() {
   const location = useLocation();
@@ -54,7 +58,7 @@ function AppContent() {
       <main>
         <Suspense fallback={<LoadingPage />}>
           <Routes>
-            <Route path="/" element={<LandingPage />} />
+            <Route path="/" element={isEventLive ? <ReveillonSingles /> : <LandingPage />} />
             <Route path="/blog" element={<BlogIndex />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/reveillon-solteiros" element={<ReveillonSingles />} />
