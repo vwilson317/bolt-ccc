@@ -276,6 +276,7 @@ All events carry `event_name = reveillon_singles_2026`. Payment events also carr
 | `ticket_purchase_started` | Card buyer sent to Stripe |
 | `ticket_purchase_success` | Stripe confirmed the payment. Has `revenue` and `currency` |
 | `ticket_purchase_cancelled` / `ticket_checkout_failed` / `ticket_purchase_unverified` | Card problems |
+| `faq_opened` | FAQ answer opened, with `question` (no `event_name`) |
 | `event_shared` / `add_to_calendar_clicked` | Share and calendar buttons |
 
 Clicks on the hero ticket button, Instagram and WhatsApp group are `cta_clicked` with `cta_type`
