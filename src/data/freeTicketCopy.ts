@@ -9,7 +9,7 @@ interface FreeTicketCopy {
   winners: string;
   closed: { title: string; body: string };
   follow: { title: string; body: string; button: string };
-  story: { title: string; body: string; imageAlt: string; share: string; saveHint: string; copy: string; copied: string };
+  story: { title: string; body: string; button: string; copy: string; copied: string };
   invite: { title: string; body: string; button: string; message: string };
   claim: { title: string; body: string; instagram: string; friend: string; button: string; attach: string; message: string };
   rulesTitle: string;
@@ -21,7 +21,7 @@ interface FreeTicketCopy {
 export const FREE_TICKET_COPY: Record<SupportedLanguage, FreeTicketCopy> = {
   pt: {
     seoTitle: 'Sorteio de ingressos: Réveillon de Solteiros em Ipanema | Carioca Coastal Club',
-    seoDescription: 'Siga, compartilhe o flyer no story e convide uma pessoa para o grupo para participar do sorteio. Resultado na quarta, 30/12, às 17h55.',
+    seoDescription: 'Siga, compartilhe nosso post no story e convide uma pessoa para o grupo para participar do sorteio. Resultado na quarta, 30/12, às 17h55.',
     title: 'Sorteio de ingressos',
     intro: 'Complete os 4 passos e concorra a um ingresso grátis para o Réveillon Encontro de Solteiros. Enquanto durarem os ingressos.',
     eventInfo: '31 de dezembro, a partir das 9h · Posto 9, Ipanema',
@@ -29,11 +29,9 @@ export const FREE_TICKET_COPY: Record<SupportedLanguage, FreeTicketCopy> = {
     closed: { title: 'Inscrições encerradas', body: 'Quem ganhou recebe uma mensagem no WhatsApp. Não ganhou? Você ainda pode comprar seu ingresso.' },
     follow: { title: 'Siga a gente no Instagram', body: 'Siga HANDLE.', button: 'Abrir Instagram' },
     story: {
-      title: 'Poste o flyer no seu story',
-      body: 'Marque HANDLE usando a figurinha de menção e tire um print do story.',
-      imageAlt: 'Flyer do Réveillon Encontro de Solteiros para postar no story',
-      share: 'Compartilhar flyer',
-      saveHint: 'Segure a imagem para salvar.',
+      title: 'Compartilhe nosso post no seu story',
+      body: 'Abra o post, toque no aviãozinho de papel e escolha “Adicionar ao story”. Marque HANDLE com a figurinha de menção, publique e tire um print.',
+      button: 'Abrir post no Instagram',
       copy: 'Copiar HANDLE',
       copied: 'Copiado!',
     },
@@ -66,7 +64,7 @@ export const FREE_TICKET_COPY: Record<SupportedLanguage, FreeTicketCopy> = {
   },
   en: {
     seoTitle: "Ticket raffle: New Year's Eve Singles Meetup in Ipanema | Carioca Coastal Club",
-    seoDescription: 'Follow us, share the flyer in your story and invite one person to the group to enter. Winners announced Wednesday, December 30 at 5:55 PM.',
+    seoDescription: 'Follow us, share our post to your story and invite one person to the group to enter. Winners announced Wednesday, December 30 at 5:55 PM.',
     title: 'Ticket raffle',
     intro: "Complete the 4 steps for a chance to win a free ticket to the New Year's Eve Singles Meetup. While supplies last.",
     eventInfo: 'December 31, from 9 AM · Posto 9, Ipanema',
@@ -74,11 +72,9 @@ export const FREE_TICKET_COPY: Record<SupportedLanguage, FreeTicketCopy> = {
     closed: { title: 'Entries are closed', body: "Winners get a message on WhatsApp. Didn't win? You can still buy a ticket." },
     follow: { title: 'Follow us on Instagram', body: 'Follow HANDLE.', button: 'Open Instagram' },
     story: {
-      title: 'Post the flyer in your story',
-      body: 'Tag HANDLE with the mention sticker and take a screenshot of your story.',
-      imageAlt: "New Year's Eve Singles Meetup flyer to post in your story",
-      share: 'Share flyer',
-      saveHint: 'Press and hold the image to save it.',
+      title: 'Share our post to your story',
+      body: 'Open the post, tap the paper plane and choose “Add to story”. Tag HANDLE with the mention sticker, publish it and take a screenshot.',
+      button: 'Open post on Instagram',
       copy: 'Copy HANDLE',
       copied: 'Copied!',
     },
@@ -111,7 +107,7 @@ export const FREE_TICKET_COPY: Record<SupportedLanguage, FreeTicketCopy> = {
   },
   es: {
     seoTitle: 'Sorteo de entradas: Encuentro de Solteros en Ipanema | Carioca Coastal Club',
-    seoDescription: 'Síguenos, comparte el flyer en tu historia e invita a una persona al grupo para participar. Resultado el miércoles 30 de diciembre a las 17:55.',
+    seoDescription: 'Síguenos, comparte nuestra publicación en tu historia e invita a una persona al grupo para participar. Resultado el miércoles 30 de diciembre a las 17:55.',
     title: 'Sorteo de entradas',
     intro: 'Completa los 4 pasos y participa por una entrada gratis para el Encuentro de Solteros de Fin de Año. Hasta agotar entradas.',
     eventInfo: '31 de diciembre, desde las 9 h · Posto 9, Ipanema',
@@ -119,11 +115,9 @@ export const FREE_TICKET_COPY: Record<SupportedLanguage, FreeTicketCopy> = {
     closed: { title: 'Inscripciones cerradas', body: 'Quienes ganaron reciben un mensaje por WhatsApp. ¿No ganaste? Todavía puedes comprar tu entrada.' },
     follow: { title: 'Síguenos en Instagram', body: 'Sigue a HANDLE.', button: 'Abrir Instagram' },
     story: {
-      title: 'Publica el flyer en tu historia',
-      body: 'Etiqueta a HANDLE con el sticker de mención y haz una captura de tu historia.',
-      imageAlt: 'Flyer del Encuentro de Solteros de Fin de Año para publicar en tu historia',
-      share: 'Compartir flyer',
-      saveHint: 'Mantén presionada la imagen para guardarla.',
+      title: 'Comparte nuestra publicación en tu historia',
+      body: 'Abre la publicación, toca el avión de papel y elige “Agregar a historia”. Etiqueta a HANDLE con el sticker de mención, publícala y haz una captura.',
+      button: 'Abrir publicación en Instagram',
       copy: 'Copiar HANDLE',
       copied: '¡Copiado!',
     },
@@ -156,7 +150,7 @@ export const FREE_TICKET_COPY: Record<SupportedLanguage, FreeTicketCopy> = {
   },
   fr: {
     seoTitle: 'Tirage au sort de billets : rencontre de célibataires à Ipanema | Carioca Coastal Club',
-    seoDescription: 'Suivez-nous, partagez le flyer en story et invitez une personne dans le groupe pour participer. Résultat le mercredi 30 décembre à 17 h 55.',
+    seoDescription: 'Suivez-nous, partagez notre publication en story et invitez une personne dans le groupe pour participer. Résultat le mercredi 30 décembre à 17 h 55.',
     title: 'Tirage au sort de billets',
     intro: 'Suivez les 4 étapes et tentez de gagner un billet gratuit pour la rencontre de célibataires du Nouvel An. Dans la limite des billets disponibles.',
     eventInfo: '31 décembre, à partir de 9 h · Posto 9, Ipanema',
@@ -164,11 +158,9 @@ export const FREE_TICKET_COPY: Record<SupportedLanguage, FreeTicketCopy> = {
     closed: { title: 'Les participations sont closes', body: 'Les gagnants reçoivent un message sur WhatsApp. Pas gagné ? Vous pouvez encore acheter un billet.' },
     follow: { title: 'Suivez-nous sur Instagram', body: 'Suivez HANDLE.', button: 'Ouvrir Instagram' },
     story: {
-      title: 'Publiez le flyer en story',
-      body: 'Identifiez HANDLE avec le sticker de mention et faites une capture de votre story.',
-      imageAlt: 'Flyer de la rencontre de célibataires du Nouvel An à publier en story',
-      share: 'Partager le flyer',
-      saveHint: 'Appuyez longuement sur l’image pour l’enregistrer.',
+      title: 'Partagez notre publication en story',
+      body: 'Ouvrez la publication, touchez l’avion en papier et choisissez « Ajouter à la story ». Identifiez HANDLE avec le sticker de mention, publiez et faites une capture.',
+      button: 'Ouvrir la publication Instagram',
       copy: 'Copier HANDLE',
       copied: 'Copié !',
     },
