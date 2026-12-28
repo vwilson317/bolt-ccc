@@ -101,7 +101,7 @@ writeHtml(
   'Perguntas frequentes: Réveillon e comunidade | Carioca Coastal Club',
   'Tudo sobre o Réveillon Encontro de Solteiros em Ipanema e a comunidade Carioca Coastal Club.'
 );
-// Shared by direct link only, so it has a preview but stays out of search
+// Short-lived raffle page: it has a link preview but stays out of search
 writeHtml(
   `${siteOrigin}/ingresso-gratis/`,
   path.join(distDir, 'ingresso-gratis', 'index.html'),

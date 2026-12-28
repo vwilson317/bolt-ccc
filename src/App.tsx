@@ -67,7 +67,7 @@ function AppContent() {
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/reveillon-solteiros" element={<ReveillonSingles />} />
-            {/* Not linked from the site: shared directly */}
+            {/* Ticket raffle, linked from the event page until it closes */}
             <Route path={FREE_TICKET_PATH} element={<FreeTicket />} />
             {/* Private (admin key) and not linked anywhere */}
             <Route path="/feedback-inbox" element={<FeedbackInbox />} />
