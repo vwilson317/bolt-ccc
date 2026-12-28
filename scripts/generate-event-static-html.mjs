@@ -13,7 +13,7 @@ const siteOrigin = 'https://cariocacoastalclub.com';
 const image = `${siteOrigin}/reveillon-solteiros.jpg`;
 const title = 'Réveillon Encontro de Solteiros · 31 de dezembro · Ipanema';
 const description =
-  'Encontro de solteiros no Posto 9, Ipanema, dia 31 de dezembro às 8h. R$70 com drink de boas-vindas e cadeira para o dia todo.';
+  'Encontro de solteiros no Posto 9, Ipanema, dia 31 de dezembro às 8h. R$70 antecipado ou R$100 no dia, com drink de boas-vindas e cadeira para o dia todo.';
 
 const metaTags = (url) => ({
   'name="description"': description,

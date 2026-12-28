@@ -5,15 +5,19 @@ import { QRCodeSVG } from 'qrcode.react';
 import { trackEvent, trackCTAClick } from '../services/posthogAnalyticsService';
 import { buildPixCode } from '../utils/pixUtils';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick, openExternalLink } from '../lib/alva';
-import { EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_START } from '../lib/reveillon';
+import { EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_START, PRICES, getTicketTier, type TicketTier } from '../lib/reveillon';
 import SEOHead from '../components/SEOHead';
 import SiteHeader from '../components/alva/SiteHeader';
 
-const PRICE = 70;
+const CHECKOUT_URL = '/.netlify/functions/create-reveillon-checkout';
 
-const PIX_KEY = '+5521990532728';
-const PIX_DISPLAY = '(21) 99053-2728';
-const PIX_CODE = buildPixCode(PIX_KEY, PRICE, 'Carioca Coastal Club', 'Rio de Janeiro');
+// PIX "copia e cola" codes with the amount built in, both to the same PIX key.
+const PIX_RECIPIENT = 'Vincent Jevon Wilson';
+const PIX_CODES: Record<TicketTier, string> = {
+  early_bird:
+    '00020126580014BR.GOV.BCB.PIX01368926079f-493f-4ded-903a-f6b830622493520400005303986540570.005802BR5920Vincent Jevon Wilson6009SAO PAULO61080540900062250521l6xexOW4AMgw3Xc27ru1m63045C39',
+  event_day: buildPixCode('8926079f-493f-4ded-903a-f6b830622493', PRICES.event_day, PIX_RECIPIENT, 'SAO PAULO'),
+};
 const WA_NUMBER = '5521990532728';
 
 const MAPS_URL = 'https://maps.google.com/?q=Posto+9+Ipanema+Rio+de+Janeiro';
@@ -21,7 +25,7 @@ const MAPS_URL = 'https://maps.google.com/?q=Posto+9+Ipanema+Rio+de+Janeiro';
 const COPY = {
   pt: {
     seoTitle: 'Réveillon Encontro de Solteiros · 31 de dezembro · Ipanema',
-    seoDescription: 'Encontro de solteiros no Posto 9, Ipanema, dia 31 de dezembro às 8h. R$70 com drink de boas-vindas e cadeira para o dia todo.',
+    seoDescription: 'Encontro de solteiros no Posto 9, Ipanema, dia 31 de dezembro às 8h. R$70 antecipado ou R$100 no dia, com drink de boas-vindas e cadeira para o dia todo.',
     flyerAlt: 'Flyer do Réveillon Encontro de Solteiros',
     title: 'Encontro de Solteiros',
     intro: 'Solteiro(a) no Réveillon? Venha passar o último dia do ano na praia e conhecer gente nova.',
@@ -29,38 +33,44 @@ const COPY = {
     date: 'Quinta, 31 de dezembro',
     time: 'A partir das 8h',
     place: 'Posto 9, Ipanema',
-    cta: 'Garantir minha vaga · R$70',
+    cta: 'Garantir minha vaga',
     ticketTitle: 'Garanta sua vaga',
     perPerson: 'por pessoa',
+    priceNote: { early_bird: 'Preço antecipado até 30 de dezembro. No dia 31: R$100.', event_day: 'Preço do dia 31.' },
+    pixTo: 'Recebedor',
     includes: ['🍹 Drink de boas-vindas', '🏖️ Cadeira para o dia todo'],
     card: '💳 Cartão',
-    copyKey: 'Copiar chave',
+    copyKey: 'Copiar código PIX',
     copied: 'Copiado!',
     receipt: 'Enviar comprovante no WhatsApp',
-    pixHelp: 'Pague R$70 no PIX e envie o comprovante pelo botão acima.',
-    payCard: 'Pagar R$70 no cartão',
+    pixHelp: 'Pague com o QR code ou o PIX copia e cola e envie o comprovante pelo botão acima.',
+    payCard: 'Pagar com cartão',
     redirecting: 'Redirecionando…',
     secure: 'Pagamento seguro via Stripe',
     checkoutError: 'Não foi possível abrir o pagamento. Tente novamente ou use o PIX.',
     paid: '🎉 Vaga garantida!',
     paidSub: 'Nos vemos no Posto 9, dia 31 às 8h.',
+    checking: 'Confirmando seu pagamento…',
+    unverified: 'Ainda não conseguimos confirmar seu pagamento. Não pague de novo: fale com a gente no WhatsApp.',
+    contact: 'Falar no WhatsApp',
+    contactMessage: 'Oi! Paguei com cartão o Réveillon Encontro de Solteiros e quero confirmar minha vaga.',
     cancelled: 'Pagamento cancelado. Você pode tentar de novo quando quiser.',
     share: 'Chamar um amigo',
     calendar: 'Salvar na agenda',
     community: {
       title: 'Quem somos',
       body: 'O Carioca Coastal Club é uma comunidade de praia no Rio. A gente se encontra na areia para curtir o dia, fazer amigos e viver a cidade em boa companhia.',
-      members: 'Mais de 250 membros',
+      members: 'Mais de 700 membros',
       meetups: 'Encontros em barracas diferentes, com anfitriões da própria comunidade',
       instagram: 'Veja como são nossos encontros no Instagram',
       whatsapp: 'Entrar no grupo do WhatsApp',
     },
-    receiptMessage: 'Oi! Acabei de pagar R$70 via PIX para o Réveillon Encontro de Solteiros (31 de dezembro). Segue o comprovante 👇',
-    shareMessage: '🎆 Réveillon Encontro de Solteiros! 31 de dezembro, 8h, Posto 9, Ipanema. R$70:',
+    receiptMessage: 'Oi! Acabei de pagar R$PRICE via PIX para o Réveillon Encontro de Solteiros (31 de dezembro). Segue o comprovante 👇',
+    shareMessage: '🎆 Réveillon Encontro de Solteiros! 31 de dezembro, 8h, Posto 9, Ipanema. R$PRICE:',
   },
   en: {
     seoTitle: "New Year's Eve Singles Meetup · December 31 · Ipanema",
-    seoDescription: 'Singles meetup at Posto 9, Ipanema, on December 31 at 8 AM. R$70 includes a welcome drink and a chair for the day.',
+    seoDescription: 'Singles meetup at Posto 9, Ipanema, on December 31 at 8 AM. R$70 early bird or R$100 on the day, including a welcome drink and a chair for the day.',
     flyerAlt: "Flyer for the New Year's Eve singles meetup",
     title: 'Singles Meetup',
     intro: "Single this New Year's Eve? Spend the last day of the year on the beach and meet new people.",
@@ -68,34 +78,40 @@ const COPY = {
     date: 'Thursday, December 31',
     time: 'Starts at 8 AM',
     place: 'Posto 9, Ipanema',
-    cta: 'Get your ticket · R$70',
+    cta: 'Get your ticket',
     ticketTitle: 'Secure your spot',
     perPerson: 'per person',
+    priceNote: { early_bird: 'Early bird price until December 30. On the 31st: R$100.', event_day: 'Price on the 31st.' },
+    pixTo: 'Recipient',
     includes: ['🍹 Welcome drink', '🏖️ Chair for the day'],
     card: '💳 Card',
-    copyKey: 'Copy key',
+    copyKey: 'Copy PIX code',
     copied: 'Copied!',
     receipt: 'Send receipt on WhatsApp',
-    pixHelp: 'Pay R$70 by PIX, then send your receipt with the button above.',
-    payCard: 'Pay R$70 by card',
+    pixHelp: 'Scan the QR code or paste the PIX code in your bank app, then send your receipt with the button above.',
+    payCard: 'Pay by card',
     redirecting: 'Redirecting…',
     secure: 'Secure checkout via Stripe',
     checkoutError: 'Could not open checkout. Please try again or use PIX.',
     paid: "🎉 You're in!",
     paidSub: 'See you at Posto 9 on the 31st at 8 AM.',
+    checking: 'Confirming your payment…',
+    unverified: "We couldn't confirm your payment yet. Please don't pay again: message us on WhatsApp.",
+    contact: 'Message us on WhatsApp',
+    contactMessage: "Hi! I paid by card for the New Year's Eve Singles Meetup and want to confirm my spot.",
     cancelled: "Payment cancelled. Try again whenever you're ready.",
     share: 'Tell a friend',
     calendar: 'Add to calendar',
     community: {
       title: 'Who we are',
       body: 'Carioca Coastal Club is a beach community in Rio. We get together on the sand to enjoy the day, make friends and share the city in good company.',
-      members: 'More than 250 members',
+      members: 'More than 700 members',
       meetups: 'Meetups at different barracas, hosted by people from the community',
       instagram: 'See what our meetups look like on Instagram',
       whatsapp: 'Join us on WhatsApp',
     },
-    receiptMessage: "Hi! I just paid R$70 by PIX for the New Year's Eve Singles Meetup (December 31). Here is my receipt 👇",
-    shareMessage: "🎆 New Year's Eve Singles Meetup! December 31, 8 AM, Posto 9, Ipanema. R$70:",
+    receiptMessage: "Hi! I just paid R$PRICE by PIX for the New Year's Eve Singles Meetup (December 31). Here is my receipt 👇",
+    shareMessage: "🎆 New Year's Eve Singles Meetup! December 31, 8 AM, Posto 9, Ipanema. R$PRICE:",
   },
 };
 
@@ -162,31 +178,75 @@ export default function ReveillonSingles() {
   const [payTab, setPayTab] = useState<'pix' | 'card'>('pix');
   const [pixCopied, setPixCopied] = useState(false);
 
-  const params = new URLSearchParams(window.location.search);
-  const success = params.get('success') === 'true';
+  const [tier, setTier] = useState<TicketTier>(() => getTicketTier(Date.now()));
+  const price = PRICES[tier];
+  const withPrice = (text: string) => text.replace('PRICE', String(price));
+
+  const [params] = useState(() => new URLSearchParams(window.location.search));
+  const returnedPaid = params.get('success') === 'true';
   const cancelled = params.get('cancelled') === 'true';
+  const [payment, setPayment] = useState<'none' | 'checking' | 'paid' | 'unverified'>(returnedPaid ? 'checking' : 'none');
+
+  // Switch to the event-day price at midnight even if the page was left open
+  useEffect(() => {
+    const id = setInterval(() => setTier(getTicketTier(Date.now())), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
-    track('event_landing_page_viewed', { event_date: '2026-12-31' });
-    if (success) track('ticket_purchase_success');
-    if (cancelled) track('ticket_purchase_cancelled');
-  }, [success, cancelled]);
+    const current = getTicketTier(Date.now());
+    track('event_landing_page_viewed', { event_date: '2026-12-31', ticket_tier: current, price: PRICES[current] });
+    if (cancelled) track('ticket_purchase_cancelled', { payment_method: 'card' });
+    if (!returnedPaid) return;
+
+    // Only count a sale once Stripe confirms it, and only once per checkout
+    const sessionId = params.get('session_id') || '';
+    fetch(`${CHECKOUT_URL}?session_id=${encodeURIComponent(sessionId)}`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`Status ${res.status}`))))
+      .then((data) => {
+        if (!data.paid) throw new Error('Checkout not paid');
+        setPayment('paid');
+        const seenKey = `ticket_tracked_${sessionId}`;
+        if (localStorage.getItem(seenKey)) return;
+        localStorage.setItem(seenKey, '1');
+        track('ticket_purchase_success', {
+          payment_method: 'card', ticket_tier: data.tier, revenue: data.amount, currency: 'BRL',
+        });
+      })
+      .catch((err) => {
+        console.error('Payment confirmation error:', err);
+        setPayment((state) => (state === 'paid' ? state : 'unverified'));
+        track('ticket_purchase_unverified', { payment_method: 'card' });
+      });
+  }, [params, returnedPaid, cancelled]);
+
+  const ticketProps = { ticket_tier: tier, price, currency: 'BRL' };
+
+  const selectPayTab = (tab: 'pix' | 'card') => {
+    setPayTab(tab);
+    track('payment_method_selected', { payment_method: tab, ...ticketProps });
+  };
 
   const handleCopyPix = async () => {
-    if (!(await copyText(PIX_KEY))) return;
+    if (!(await copyText(PIX_CODES[tier]))) return;
     setPixCopied(true);
     setTimeout(() => setPixCopied(false), 2000);
-    track('pix_key_copied');
+    track('pix_code_copied', { payment_method: 'pix', ...ticketProps });
+  };
+
+  const handleContact = () => {
+    track('payment_help_clicked');
+    openExternalLink(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.contactMessage)}`);
   };
 
   const handleReceipt = () => {
-    track('whatsapp_receipt_clicked');
-    openExternalLink(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.receiptMessage)}`);
+    track('whatsapp_receipt_clicked', { payment_method: 'pix', ...ticketProps });
+    openExternalLink(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(withPrice(t.receiptMessage))}`);
   };
 
   const handleShare = () => {
     track('event_shared', { method: 'whatsapp' });
-    const text = `${t.shareMessage} ${window.location.origin}${EVENT_PATH}`;
+    const text = `${withPrice(t.shareMessage)} ${window.location.origin}${EVENT_PATH}`;
     openExternalLink(`https://wa.me/?text=${encodeURIComponent(text)}`);
   };
 
@@ -207,13 +267,14 @@ export default function ReveillonSingles() {
     setError(false);
     trackCTAClick('ticket_purchase', 'Pay by Card', EVENT_PATH);
     try {
-      const res = await fetch('/.netlify/functions/create-reveillon-checkout', { method: 'POST' });
+      const res = await fetch(CHECKOUT_URL, { method: 'POST' });
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error(data.error || 'Could not start checkout');
-      track('ticket_purchase_started');
-      window.location.href = data.url;
+      track('ticket_purchase_started', { payment_method: 'card', ...ticketProps });
+      window.location.assign(data.url);
     } catch (err) {
       console.error('Checkout error:', err);
+      track('ticket_checkout_failed', { payment_method: 'card', ...ticketProps });
       setError(true);
       setLoading(false);
     }
@@ -275,7 +336,7 @@ export default function ReveillonSingles() {
                 className="inline-flex items-center gap-2 bg-pink-600 hover:bg-pink-700 text-white font-display font-black px-7 py-4 rounded-2xl text-lg transition-colors"
               >
                 <Ticket className="w-5 h-5" />
-                {t.cta}
+                {t.cta} · R${price}
               </a>
             </div>
           </div>
@@ -288,9 +349,10 @@ export default function ReveillonSingles() {
             <div className="bg-white rounded-3xl border border-gray-100 shadow-lg p-6 sm:p-8">
               <div className="text-center mb-6">
                 <p className="font-display font-black text-6xl leading-none">
-                  <span className="text-2xl text-gray-500 mr-1">R$</span>{PRICE}
+                  <span className="text-2xl text-gray-500 mr-1">R$</span>{price}
                 </p>
                 <p className="text-sm text-gray-500 mt-2">{t.perPerson}</p>
+                <p className="text-sm font-semibold text-pink-700 mt-2">{t.priceNote[tier]}</p>
               </div>
 
               <ul className="space-y-2 mb-6 pb-6 border-b border-gray-100 text-gray-700">
@@ -301,10 +363,22 @@ export default function ReveillonSingles() {
                 ))}
               </ul>
 
-              {success ? (
+              {payment === 'paid' ? (
                 <div className="py-4 px-3 rounded-2xl text-center bg-green-50 border border-green-200">
                   <p className="text-green-800 font-display font-bold text-lg">{t.paid}</p>
                   <p className="text-green-700 text-sm mt-1">{t.paidSub}</p>
+                </div>
+              ) : payment === 'checking' ? (
+                <p role="status" className="py-4 text-center font-semibold text-gray-700">{t.checking}</p>
+              ) : payment === 'unverified' ? (
+                <div className="text-center">
+                  <p role="alert" className="text-gray-700 mb-4">{t.unverified}</p>
+                  <button
+                    onClick={handleContact}
+                    className="w-full py-3.5 px-3 rounded-2xl font-bold text-white bg-green-700 hover:bg-green-800 transition-colors"
+                  >
+                    {t.contact}
+                  </button>
                 </div>
               ) : (
                 <>
@@ -312,7 +386,7 @@ export default function ReveillonSingles() {
                     {(['pix', 'card'] as const).map((tab) => (
                       <button
                         key={tab}
-                        onClick={() => setPayTab(tab)}
+                        onClick={() => selectPayTab(tab)}
                         aria-pressed={payTab === tab}
                         className={`flex-1 py-3 text-sm font-bold transition-colors ${payTab === tab ? 'bg-pink-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
                       >
@@ -324,17 +398,15 @@ export default function ReveillonSingles() {
                   {payTab === 'pix' ? (
                     <div className="space-y-3">
                       <div className="flex justify-center py-2">
-                        <QRCodeSVG value={PIX_CODE} size={192} level="M" />
+                        <QRCodeSVG value={PIX_CODES[tier]} size={192} level="M" />
                       </div>
+                      <p className="text-sm text-center text-gray-600">{t.pixTo}: {PIX_RECIPIENT}</p>
                       <button
                         onClick={handleCopyPix}
-                        className="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 hover:bg-pink-50 transition-colors text-sm"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl border border-pink-200 bg-pink-50 hover:bg-pink-100 font-bold text-pink-700 transition-colors"
                       >
-                        <span className="text-gray-700 whitespace-nowrap">{PIX_DISPLAY}</span>
-                        <span className="flex items-center gap-1.5 font-semibold text-pink-700 whitespace-nowrap">
-                          {pixCopied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                          {pixCopied ? t.copied : t.copyKey}
-                        </span>
+                        {pixCopied ? <CheckCircle2 className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
+                        {pixCopied ? t.copied : t.copyKey}
                       </button>
                       <button
                         onClick={handleReceipt}
@@ -352,7 +424,7 @@ export default function ReveillonSingles() {
                         disabled={loading}
                         className="w-full py-4 rounded-2xl font-display font-black text-lg text-white bg-pink-600 hover:bg-pink-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                       >
-                        {loading ? t.redirecting : t.payCard}
+                        {loading ? t.redirecting : `${t.payCard} · R$${price}`}
                       </button>
                       {error && <p role="alert" className="text-red-600 text-sm text-center">{t.checkoutError}</p>}
                       <p className="text-xs text-center text-gray-500">{t.secure}</p>
