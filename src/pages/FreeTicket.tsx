@@ -81,8 +81,8 @@ export default function FreeTicket() {
     }
     const form = new FormData(e.currentTarget);
     const user = `@${String(form.get('instagram')).trim().replace(/^@+/, '')}`;
-    const friend = String(form.get('friend')).trim();
-    const message = t.claim.message.replace('USER', () => user).replace('FRIEND', () => friend);
+    const friends = String(form.get('friends')).trim();
+    const message = t.claim.message.replace('USER', () => user).replace('FRIEND', () => friends);
     handleCTAClick('free_ticket_claim', 'Enter raffle', FREE_TICKET_PATH, whatsappLink(message, CONTACT_WHATSAPP));
   };
 
@@ -155,7 +155,7 @@ export default function FreeTicket() {
               </label>
               <label className="block text-sm font-semibold">
                 {t.claim.friend}
-                <input name="friend" required maxLength={80} pattern=".*\S.*" autoComplete="off" className={FIELD} />
+                <input name="friends" required maxLength={500} pattern=".*\S.*" autoComplete="off" className={FIELD} />
               </label>
               <p className="font-semibold">{t.claim.attach}</p>
               <button type="submit" className={WHATSAPP}>
