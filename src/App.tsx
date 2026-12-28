@@ -50,8 +50,8 @@ function AppContent() {
           </>
         ) : (
           <>
-            <link rel="icon" type="image/png" href="/logo-icon-color.png" />
-            <link rel="apple-touch-icon" href="/logo_320x320.png" />
+            <link rel="icon" type="image/png" href="/icon-192.png" />
+            <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
             <link rel="manifest" href="/manifest.json" />
           </>
         )}

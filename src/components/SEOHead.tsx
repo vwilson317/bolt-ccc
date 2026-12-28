@@ -17,7 +17,7 @@ export interface SEOProps {
 const SEOHead: React.FC<SEOProps> = ({
   title = 'Carioca Coastal Club - Beach Vendor Discovery',
   description = 'Discover the best beach vendors (barracas) in Rio de Janeiro. Real-time weather, status updates, and more.',
-  image = '/logo_320x320.png',
+  image = '/logo-sq.jpeg',
   imageWidth,
   imageHeight,
   url,
@@ -32,10 +32,11 @@ const SEOHead: React.FC<SEOProps> = ({
     : `${window.location.origin}${image}`;
 
   // Construct full page URL if not provided
-  const fullUrl = url || window.location.href;
+  // (production address without query strings, ending in the slash Netlify redirects to)
+  const fullUrl = url || `https://cariocacoastalclub.com${window.location.pathname.replace(/\/*$/, '/')}`;
 
   return (
-    <Helmet>
+    <Helmet htmlAttributes={{ lang: locale.replace('_', '-') }}>
       {/* Basic Meta Tags */}
       <title>{title}</title>
       <meta name="description" content={description} />
@@ -59,10 +60,6 @@ const SEOHead: React.FC<SEOProps> = ({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={fullImageUrl} />
-      
-      {/* Additional Meta Tags for better social sharing */}
-      <meta property="fb:app_id" content="" /> {/* Add your Facebook App ID if you have one */}
-      <meta name="twitter:site" content="" /> {/* Add your Twitter handle if you have one */}
       
       {/* Canonical URL */}
       <link rel="canonical" href={fullUrl} />
