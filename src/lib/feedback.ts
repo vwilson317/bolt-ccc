@@ -30,6 +30,7 @@ export interface FeedbackEntry extends FeedbackReport {
 const PAGE_SOURCES: [RegExp, string][] = [
   [/^\/$/, '`src/pages/ReveillonSingles.tsx` while the event is on, `src/pages/LandingPage.tsx` after it (see `src/App.tsx`)'],
   [/^\/reveillon-solteiros\/?$/, '`src/pages/ReveillonSingles.tsx`'],
+  [/^\/ingresso-gratis\/?$/, '`src/pages/FreeTicket.tsx`, with the text in `src/data/freeTicketCopy.ts`'],
   [/^\/faq\/?$/, '`src/pages/Faq.tsx`, with the questions in `src/data/faqCopy.ts`'],
   [/^\/blog\/?$/, '`src/pages/BlogIndex.tsx`'],
   [/^\/blog\/./, '`src/pages/BlogPost.tsx`'],

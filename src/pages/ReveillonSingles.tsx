@@ -5,6 +5,7 @@ import { MapPin, Calendar, Clock, Ticket, Copy, CheckCircle2, MessageCircle, Use
 import { QRCodeSVG } from 'qrcode.react';
 import { trackEvent, trackCTAClick } from '../services/posthogAnalyticsService';
 import { buildPixCode } from '../utils/pixUtils';
+import { copyText } from '../lib/clipboard';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick, openExternalLink } from '../lib/alva';
 import { CONTACT_WHATSAPP, EVENT_FLYER, EVENT_ID, EVENT_PATH, EVENT_SHARE_IMAGE, EVENT_START, PRICES, getTicketTier, type TicketTier } from '../lib/reveillon';
 import SEOHead from '../components/SEOHead';
@@ -214,24 +215,6 @@ const COPY = {
     receiptMessage: 'Bonjour ! Je viens de payer R$PRICE par PIX pour la rencontre de célibataires du Nouvel An (31 décembre). Voici le reçu 👇',
     shareMessage: '🎆 Rencontre de célibataires du Nouvel An ! 31 décembre, 9 h, Posto 9, Ipanema. R$PRICE :',
   },
-};
-
-// The async clipboard API can be missing or blocked in in-app browsers
-const copyText = async (text: string): Promise<boolean> => {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const input = document.createElement('textarea');
-    input.value = text;
-    input.style.position = 'fixed';
-    input.style.opacity = '0';
-    document.body.appendChild(input);
-    input.select();
-    const ok = document.execCommand('copy');
-    input.remove();
-    return ok;
-  }
 };
 
 const track = (name: string, extra = {}) =>

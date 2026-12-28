@@ -5,9 +5,10 @@ import ErrorBoundary from './components/ErrorBoundary';
 import FeedbackButton from './components/FeedbackButton';
 import LoadingPage from './components/LoadingPage';
 import { usePostHogAnalytics } from './hooks/usePostHogAnalytics';
-import { EVENT_END } from './lib/reveillon';
+import { EVENT_END, FREE_TICKET_PATH } from './lib/reveillon';
 import './i18n/landing';
 
+const FreeTicket = lazy(() => import('./pages/FreeTicket'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
@@ -66,6 +67,8 @@ function AppContent() {
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/reveillon-solteiros" element={<ReveillonSingles />} />
+            {/* Not linked from the site: shared directly */}
+            <Route path={FREE_TICKET_PATH} element={<FreeTicket />} />
             {/* Private (admin key) and not linked anywhere */}
             <Route path="/feedback-inbox" element={<FeedbackInbox />} />
             {/* FLOW. community project — self-contained mini-app, ships its own header/footer */}
