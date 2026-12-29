@@ -1,7 +1,13 @@
 import React from 'react';
 import { MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { SPOKEN_LANGUAGES, getRioTime } from '../../data/communityOptions';
+import {
+  MEETUP_NEIGHBORHOOD,
+  SPOKEN_LANGUAGES,
+  findNeighborhood,
+  getRioTime,
+  neighborhoodDistance,
+} from '../../data/communityOptions';
 import type { CommunityMember } from '../../services/communityService';
 
 export const MemberPhoto: React.FC<{ member: CommunityMember; className?: string }> = ({ member, className = '' }) =>
@@ -48,7 +54,35 @@ const RioBadge: React.FC<{ member: CommunityMember }> = ({ member }) => {
   );
 };
 
-const MemberDetails: React.FC<{ member: CommunityMember; orientation?: string }> = ({ member, orientation }) => {
+/** Neighborhood plus distance: from the viewer when `from` is given, otherwise from the meetups. */
+const Neighborhood: React.FC<{ member: CommunityMember; from?: string | null }> = ({ member, from }) => {
+  const { t } = useTranslation();
+  const place = findNeighborhood(member.neighborhood);
+  if (!place || getRioTime(member).kind === 'past') return null;
+
+  const origin = findNeighborhood(from ?? null) ? from! : MEETUP_NEIGHBORHOOD;
+  const km = neighborhoodDistance(origin, place.id);
+  const isYou = origin === from;
+  let distance = '';
+  if (origin === place.id) distance = t(isYou ? 'community.distance.sameAsYou' : 'community.distance.atMeetups');
+  else if (km !== null) {
+    distance = t(isYou ? 'community.distance.fromYou' : 'community.distance.fromMeetups', {
+      km: Math.max(1, Math.round(km)),
+      place: findNeighborhood(MEETUP_NEIGHBORHOOD)?.name,
+    });
+  }
+  return (
+    <p className="text-sm text-gray-600">
+      <span className="font-semibold text-gray-800">{place.name}</span> · {distance}
+    </p>
+  );
+};
+
+const MemberDetails: React.FC<{ member: CommunityMember; orientation?: string; distanceFrom?: string | null }> = ({
+  member,
+  orientation,
+  distanceFrom,
+}) => {
   const { t } = useTranslation();
   const facts = [
     member.relationship_status !== 'private' && t(`community.relationship.${member.relationship_status}`),
@@ -61,6 +95,7 @@ const MemberDetails: React.FC<{ member: CommunityMember; orientation?: string }>
         {member.name}, {member.age}
       </h3>
       <RioBadge member={member} />
+      <Neighborhood member={member} from={distanceFrom} />
       {facts.length > 0 && <p className="text-sm text-gray-600">{facts.join(' · ')}</p>}
       <ul className="flex flex-wrap gap-1.5">
         {SPOKEN_LANGUAGES.filter((l) => member.languages.includes(l.code)).map((l) => (

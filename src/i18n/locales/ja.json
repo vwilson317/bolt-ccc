@@ -522,7 +522,9 @@
       "gender": "性別",
       "interestedIn": "興味のある相手",
       "interestedInHint": "複数選択できます。お互いの希望が合う人だけが表示されます。",
-      "reveal": "Instagramを誰に公開しますか?"
+      "reveal": "Instagramを誰に公開しますか?",
+      "neighborhood": "滞在しているエリア",
+      "neighborhoodHint": "ミートアップはゾナ・スウで開催し、まずはイパネマから始めます。表示されるのはエリア名だけで、住所は表示されません。"
     },
     "dating": {
       "pass": "スキップ",
@@ -554,7 +556,8 @@
       "gone": "この方はもうデートに参加していません。",
       "gender": "性別を選択してください。",
       "interested_in": "興味のある相手を選択してください。",
-      "reveal": "Instagramを公開する相手を選択してください。"
+      "reveal": "Instagramを公開する相手を選択してください。",
+      "neighborhood": "エリアまたは「未定」を選択してください。"
     },
     "gender": {
       "woman": "女性",
@@ -569,6 +572,16 @@
     "reveal": {
       "instant": "自分を右スワイプした人全員",
       "match": "お互いにいいねした人だけ"
+    },
+    "neighborhood": {
+      "other": "その他の場所",
+      "undecided": "未定"
+    },
+    "distance": {
+      "fromMeetups": "{{place}}のミートアップから約{{km}}km",
+      "atMeetups": "ミートアップ会場のすぐ近く",
+      "fromYou": "あなたから約{{km}}km",
+      "sameAsYou": "あなたと同じエリア"
     }
   }
 }

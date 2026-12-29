@@ -39,8 +39,13 @@ const InstagramLink: React.FC<{ handle: string; className: string; children: Rea
   );
 };
 
-const SwipeCard: React.FC<{ profile: DatingProfile; onSwipe: (direction: 'left' | 'right') => void }> = ({
+const SwipeCard: React.FC<{
+  profile: DatingProfile;
+  myNeighborhood: string | null;
+  onSwipe: (direction: 'left' | 'right') => void;
+}> = ({
   profile,
+  myNeighborhood,
   onSwipe,
 }) => {
   const { t } = useTranslation();
@@ -96,7 +101,7 @@ const SwipeCard: React.FC<{ profile: DatingProfile; onSwipe: (direction: 'left' 
             {dx > 0 ? <Heart className="h-8 w-8 fill-current" /> : <X className="h-8 w-8" />}
           </div>
         )}
-        <MemberDetails member={profile} orientation={profile.sexual_orientation} />
+        <MemberDetails member={profile} orientation={profile.sexual_orientation} distanceFrom={myNeighborhood} />
       </div>
       {/* Sits over the photo so it's visible without scrolling and clear of the feedback button */}
       <div className="absolute inset-x-0 top-0 flex h-[38vh] min-h-52 items-end justify-center gap-6 pb-4 pointer-events-none">
@@ -121,7 +126,7 @@ const SwipeCard: React.FC<{ profile: DatingProfile; onSwipe: (direction: 'left' 
   );
 };
 
-const DatingDeck: React.FC = () => {
+const DatingDeck: React.FC<{ myNeighborhood: string | null }> = ({ myNeighborhood }) => {
   const { t } = useTranslation();
   const [deck, setDeck] = useState<DatingProfile[] | null>(null);
   const [unlocked, setUnlocked] = useState<UnlockedProfile[]>([]);
@@ -191,7 +196,12 @@ const DatingDeck: React.FC = () => {
       ) : saving ? (
         <Loader2 className="mx-auto my-20 h-8 w-8 animate-spin text-beach-500" />
       ) : deck.length ? (
-        <SwipeCard key={deck[0].id} profile={deck[0]} onSwipe={(direction) => handleSwipe(deck[0], direction)} />
+        <SwipeCard
+          key={deck[0].id}
+          profile={deck[0]}
+          myNeighborhood={myNeighborhood}
+          onSwipe={(direction) => handleSwipe(deck[0], direction)}
+        />
       ) : (
         <p className="py-12 text-center text-gray-600">{t('community.dating.empty')}</p>
       )}

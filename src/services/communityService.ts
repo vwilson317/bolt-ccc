@@ -14,6 +14,7 @@ export interface CommunityMember {
   rio_status: 'lives' | 'visiting';
   visit_start: string | null;
   visit_end: string | null;
+  neighborhood: string | null;
 }
 
 export interface DatingProfile extends CommunityMember {
@@ -28,6 +29,7 @@ export interface Me {
   name: string;
   status: 'pending' | 'approved';
   dating_opt_in: boolean;
+  neighborhood: string | null;
 }
 
 export interface IntroInput {
@@ -43,6 +45,7 @@ export interface IntroInput {
   rioStatus: 'lives' | 'visiting';
   visitStart: string;
   visitEnd: string;
+  neighborhood: string;
   datingOptIn: boolean;
   gender: string;
   interestedIn: string[];

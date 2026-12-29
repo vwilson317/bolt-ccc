@@ -942,7 +942,9 @@
       "gender": "I am",
       "interestedIn": "I'm interested in",
       "interestedInHint": "Pick one or more. You'll only see people who are also looking for you.",
-      "reveal": "Who gets your Instagram?"
+      "reveal": "Who gets your Instagram?",
+      "neighborhood": "Neighborhood you're staying in",
+      "neighborhoodHint": "Our meetups are in Zona Sul, starting in Ipanema. We only show the neighborhood, never an address."
     },
     "dating": {
       "pass": "Pass",
@@ -974,7 +976,8 @@
       "gone": "This person is no longer in Dating.",
       "gender": "Please choose your gender.",
       "interested_in": "Choose who you're interested in.",
-      "reveal": "Choose who gets your Instagram."
+      "reveal": "Choose who gets your Instagram.",
+      "neighborhood": "Please choose a neighborhood, or “Not sure yet”."
     },
     "gender": {
       "woman": "Woman",
@@ -989,6 +992,16 @@
     "reveal": {
       "instant": "Anyone who swipes right on me",
       "match": "Only people I like back"
+    },
+    "neighborhood": {
+      "other": "Somewhere else",
+      "undecided": "Not sure yet"
+    },
+    "distance": {
+      "fromMeetups": "~{{km}} km from {{place}} meetups",
+      "atMeetups": "right by our meetups",
+      "fromYou": "~{{km}} km from you",
+      "sameAsYou": "same neighborhood as you"
     }
   }
 }

@@ -8,6 +8,8 @@ import {
   MAX_FUN_FACT,
   MAX_NAME,
   MIN_AGE,
+  NEIGHBORHOODS,
+  NEIGHBORHOOD_FALLBACKS,
   ORIENTATIONS,
   RELATIONSHIP_STATUSES,
   SPOKEN_LANGUAGES,
@@ -37,6 +39,7 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
     instagram: '',
     visitStart: '',
     visitEnd: '',
+    neighborhood: '',
     website: '',
   });
   const [languages, setLanguages] = useState<string[]>([]);
@@ -197,6 +200,20 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
           </div>
         )}
       </fieldset>
+
+      <div>
+        <label htmlFor="intro-neighborhood" className={labelClass}>{t('community.form.neighborhood')}</label>
+        <select {...field('neighborhood')} required className={inputClass}>
+          <option value="" disabled>{t('community.form.choose')}</option>
+          {NEIGHBORHOODS.map((n) => (
+            <option key={n.id} value={n.id}>{n.name}</option>
+          ))}
+          {NEIGHBORHOOD_FALLBACKS.map((value) => (
+            <option key={value} value={value}>{t(`community.neighborhood.${value}`)}</option>
+          ))}
+        </select>
+        <p className="mt-1 text-xs text-gray-500">{t('community.form.neighborhoodHint')}</p>
+      </div>
 
       <div>
         <label htmlFor="intro-funFact" className={labelClass}>{t('community.form.funFact')}</label>

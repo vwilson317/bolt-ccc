@@ -46,6 +46,55 @@ export const SPOKEN_LANGUAGES = [
   { code: 'ko', flag: '🇰🇷', name: '한국어' },
 ] as const;
 
+/** Approximate centre points. Distances are neighborhood to neighborhood, never a person's real location. */
+export const NEIGHBORHOODS = [
+  { id: 'ipanema', name: 'Ipanema', lat: -22.984, lng: -43.205 },
+  { id: 'arpoador', name: 'Arpoador', lat: -22.988, lng: -43.193 },
+  { id: 'leblon', name: 'Leblon', lat: -22.984, lng: -43.224 },
+  { id: 'copacabana', name: 'Copacabana', lat: -22.971, lng: -43.186 },
+  { id: 'leme', name: 'Leme', lat: -22.963, lng: -43.17 },
+  { id: 'lagoa', name: 'Lagoa', lat: -22.97, lng: -43.205 },
+  { id: 'jardim-botanico', name: 'Jardim Botânico', lat: -22.967, lng: -43.225 },
+  { id: 'gavea', name: 'Gávea', lat: -22.979, lng: -43.233 },
+  { id: 'vidigal', name: 'Vidigal', lat: -22.994, lng: -43.24 },
+  { id: 'rocinha', name: 'Rocinha', lat: -22.989, lng: -43.248 },
+  { id: 'sao-conrado', name: 'São Conrado', lat: -22.999, lng: -43.264 },
+  { id: 'humaita', name: 'Humaitá', lat: -22.955, lng: -43.2 },
+  { id: 'botafogo', name: 'Botafogo', lat: -22.951, lng: -43.184 },
+  { id: 'urca', name: 'Urca', lat: -22.949, lng: -43.165 },
+  { id: 'flamengo', name: 'Flamengo', lat: -22.933, lng: -43.175 },
+  { id: 'laranjeiras', name: 'Laranjeiras', lat: -22.935, lng: -43.187 },
+  { id: 'cosme-velho', name: 'Cosme Velho', lat: -22.941, lng: -43.199 },
+  { id: 'catete', name: 'Catete', lat: -22.926, lng: -43.177 },
+  { id: 'gloria', name: 'Glória', lat: -22.92, lng: -43.176 },
+  { id: 'santa-teresa', name: 'Santa Teresa', lat: -22.921, lng: -43.188 },
+  { id: 'lapa', name: 'Lapa', lat: -22.913, lng: -43.18 },
+  { id: 'centro', name: 'Centro', lat: -22.904, lng: -43.178 },
+  { id: 'tijuca', name: 'Tijuca', lat: -22.925, lng: -43.233 },
+  { id: 'barra', name: 'Barra da Tijuca', lat: -23.0, lng: -43.35 },
+  { id: 'recreio', name: 'Recreio', lat: -23.02, lng: -43.465 },
+] as const;
+
+/** Choices without a location, so no distance is shown for them. */
+export const NEIGHBORHOOD_FALLBACKS = ['other', 'undecided'] as const;
+
+/** Where meetups happen. Change this when they move. */
+export const MEETUP_NEIGHBORHOOD = 'ipanema';
+
+export const findNeighborhood = (id: string | null) => NEIGHBORHOODS.find((n) => n.id === id);
+
+/** Straight-line distance in km between two neighborhoods, or null if either has no location. */
+export const neighborhoodDistance = (from: string | null, to: string | null): number | null => {
+  const a = findNeighborhood(from);
+  const b = findNeighborhood(to);
+  if (!a || !b) return null;
+  // Flat-earth approximation: plenty accurate across one city.
+  const kmPerDegree = 111.2;
+  const dLat = (a.lat - b.lat) * kmPerDegree;
+  const dLng = (a.lng - b.lng) * kmPerDegree * Math.cos((a.lat * Math.PI) / 180);
+  return Math.hypot(dLat, dLng);
+};
+
 export const MIN_AGE = 18;
 export const MAX_AGE = 99;
 export const MAX_NAME = 60;

@@ -946,7 +946,9 @@
       "gender": "Je suis",
       "interestedIn": "Je m'intéresse à",
       "interestedInHint": "Un ou plusieurs choix. Vous ne verrez que les personnes qui cherchent aussi quelqu'un comme vous.",
-      "reveal": "Qui reçoit votre Instagram ?"
+      "reveal": "Qui reçoit votre Instagram ?",
+      "neighborhood": "Quartier où vous logez",
+      "neighborhoodHint": "Nos rencontres ont lieu dans la Zona Sul, en commençant par Ipanema. Seul le quartier est affiché, jamais l'adresse."
     },
     "dating": {
       "pass": "Passer",
@@ -978,7 +980,8 @@
       "gone": "Cette personne ne participe plus aux Rencontres.",
       "gender": "Choisissez votre genre.",
       "interested_in": "Choisissez qui vous intéresse.",
-      "reveal": "Choisissez qui reçoit votre Instagram."
+      "reveal": "Choisissez qui reçoit votre Instagram.",
+      "neighborhood": "Choisissez un quartier ou « Pas encore décidé »."
     },
     "gender": {
       "woman": "Une femme",
@@ -993,6 +996,16 @@
     "reveal": {
       "instant": "Toute personne qui me like",
       "match": "Seulement si le like est réciproque"
+    },
+    "neighborhood": {
+      "other": "Ailleurs",
+      "undecided": "Pas encore décidé"
+    },
+    "distance": {
+      "fromMeetups": "~{{km}} km des rencontres à {{place}}",
+      "atMeetups": "tout près de nos rencontres",
+      "fromYou": "~{{km}} km de vous",
+      "sameAsYou": "même quartier que vous"
     }
   }
 }

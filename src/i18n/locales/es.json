@@ -935,7 +935,9 @@
       "gender": "Soy",
       "interestedIn": "Me interesan",
       "interestedInHint": "Elige una o más opciones. Solo verás a quienes también buscan a alguien como tú.",
-      "reveal": "¿Quién recibe tu Instagram?"
+      "reveal": "¿Quién recibe tu Instagram?",
+      "neighborhood": "Barrio donde te quedas",
+      "neighborhoodHint": "Nuestros encuentros son en la Zona Sul, empezando por Ipanema. Solo mostramos el barrio, nunca la dirección."
     },
     "dating": {
       "pass": "Pasar",
@@ -967,7 +969,8 @@
       "gone": "Esta persona ya no está en Citas.",
       "gender": "Elige tu género.",
       "interested_in": "Elige quién te interesa.",
-      "reveal": "Elige quién recibe tu Instagram."
+      "reveal": "Elige quién recibe tu Instagram.",
+      "neighborhood": "Elige un barrio o “Aún no lo sé”."
     },
     "gender": {
       "woman": "Mujer",
@@ -982,6 +985,16 @@
     "reveal": {
       "instant": "Cualquiera que me dé like",
       "match": "Solo quien me guste también"
+    },
+    "neighborhood": {
+      "other": "Otro lugar",
+      "undecided": "Aún no lo sé"
+    },
+    "distance": {
+      "fromMeetups": "~{{km}} km de los encuentros en {{place}}",
+      "atMeetups": "al lado de nuestros encuentros",
+      "fromYou": "~{{km}} km de ti",
+      "sameAsYou": "mismo barrio que tú"
     }
   }
 }

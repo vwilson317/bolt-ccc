@@ -82,7 +82,7 @@ const CommunityMembers: React.FC = () => {
     if (!me) return <Notice action={joinButton}>{t('community.errors.no_intro')}</Notice>;
     if (me.status === 'pending') return <Notice>{t('community.errors.pending')}</Notice>;
     if (!me.dating_opt_in) return <Notice action={joinButton}>{t('community.errors.not_dating')}</Notice>;
-    return <DatingDeck />;
+    return <DatingDeck myNeighborhood={me.neighborhood} />;
   };
 
   const renderDirectory = () =>

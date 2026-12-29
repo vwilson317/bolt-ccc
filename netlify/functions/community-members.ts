@@ -26,9 +26,12 @@ import {
   MAX_FUN_FACT,
   MAX_NAME,
   MIN_AGE,
+  NEIGHBORHOODS,
+  NEIGHBORHOOD_FALLBACKS,
   ORIENTATIONS,
   RELATIONSHIP_STATUSES,
   SPOKEN_LANGUAGES,
+  neighborhoodDistance,
   normalizeInstagram,
   todayInRio,
 } from '../../src/data/communityOptions';
@@ -39,7 +42,7 @@ const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 // Columns that are safe for anyone to see.
 const PUBLIC_COLUMNS =
-  'id, name, age, relationship_status, languages, fun_fact, photo_key, rio_status, visit_start, visit_end';
+  'id, name, age, relationship_status, languages, fun_fact, photo_key, rio_status, visit_start, visit_end, neighborhood';
 
 /** An error whose code is safe to show; the client translates it. */
 class ApiError extends Error {
@@ -104,6 +107,7 @@ interface Me {
   photo_key: string | null;
   gender: string | null;
   interested_in: string[] | null;
+  neighborhood: string | null;
 }
 
 type Preferences = Pick<Me, 'gender' | 'interested_in'>;
@@ -116,7 +120,7 @@ const getMe = async (db: SupabaseClient, event: HandlerEvent): Promise<Me | null
   if (!token) return null;
   const { data, error } = await db
     .from('community_members')
-    .select('id, name, status, dating_opt_in, photo_key, gender, interested_in')
+    .select('id, name, status, dating_opt_in, photo_key, gender, interested_in, neighborhood')
     .eq('token_hash', hashToken(token))
     .in('status', ['pending', 'approved'])
     .maybeSingle();
@@ -170,6 +174,9 @@ const validateIntro = (body: Record<string, unknown>) => {
     throw new ApiError(400, 'dates');
   }
 
+  const neighborhoods = [...NEIGHBORHOODS.map((n) => n.id), ...NEIGHBORHOOD_FALLBACKS];
+  if (!includes(neighborhoods, body.neighborhood)) throw new ApiError(400, 'neighborhood');
+
   // Dating preferences are only asked for, and only stored, when joining Dating.
   const dating = body.datingOptIn === true;
   const interestedIn = Array.isArray(body.interestedIn) ? [...new Set(body.interestedIn)] : [];
@@ -192,6 +199,7 @@ const validateIntro = (body: Record<string, unknown>) => {
     rio_status: rioStatus,
     visit_start: visiting ? visitStart : null,
     visit_end: visiting ? visitEnd : null,
+    neighborhood: body.neighborhood,
     dating_opt_in: dating,
     gender: dating ? body.gender : null,
     interested_in: dating ? interestedIn : null,
@@ -304,6 +312,10 @@ const getDating = async (db: SupabaseClient, event: HandlerEvent) => {
     else if (direction === 'right' && (instagram_reveal === 'instant' || likedMe.has(person.id)))
       unlocked.push({ ...withPhotoUrl(person), instagram });
   }
+  // Nearest first; people without a known neighborhood go last.
+  const distance = (person: { neighborhood: string | null }) =>
+    neighborhoodDistance(me.neighborhood, person.neighborhood) ?? Number.MAX_VALUE;
+  deck.sort((a, b) => distance(a) - distance(b));
   return respond(200, { deck, unlocked });
 };
 
@@ -319,7 +331,7 @@ const getDirectory = async (db: SupabaseClient, event: HandlerEvent) => {
   if (members.error) throw members.error;
   return respond(200, {
     members: members.data.map(withPhotoUrl),
-    me: me && { name: me.name, status: me.status, dating_opt_in: me.dating_opt_in },
+    me: me && { name: me.name, status: me.status, dating_opt_in: me.dating_opt_in, neighborhood: me.neighborhood },
   });
 };
 
