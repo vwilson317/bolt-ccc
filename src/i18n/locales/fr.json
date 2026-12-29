@@ -1,5 +1,6 @@
 {
   "nav": {
+    "members": "Membres",
     "home": "Accueil",
     "discover": "Trouver des Barracas",
     "jobs": "Offres",
@@ -871,5 +872,105 @@
       "saoConrado": "São Conrado"
     },
     "critical": "CRITIQUE"
+  },
+  "community": {
+    "title": "Membres de la communauté",
+    "subtitle": "Rencontrez le club : qui vit à Rio, qui est en ville et qui arrive bientôt.",
+    "join": "Se présenter",
+    "tabs": {
+      "members": "Membres",
+      "dating": "Rencontres"
+    },
+    "empty": "Aucune présentation pour l'instant. Lancez-vous !",
+    "submitted": "Merci ! Nous relirons votre présentation avant de la publier.",
+    "signedInAs": "Vous êtes ici en tant que {{name}}.",
+    "delete": "Supprimer ma présentation",
+    "deleteConfirm": "Supprimer votre présentation, votre photo et vos likes ? Cette action est définitive.",
+    "deleted": "Votre présentation a été supprimée.",
+    "retry": "Réessayer",
+    "rio": {
+      "lives": "Vit à Rio",
+      "here_one": "À Rio · encore 1 jour",
+      "here_other": "À Rio · encore {{count}} jours",
+      "lastDay": "À Rio · dernier jour",
+      "upcoming_one": "Arrive dans 1 jour",
+      "upcoming_other": "Arrive dans {{count}} jours",
+      "past": "A visité Rio",
+      "here_many": "À Rio · encore {{count}} jours",
+      "upcoming_many": "Arrive dans {{count}} jours"
+    },
+    "relationship": {
+      "single": "Célibataire",
+      "relationship": "En couple",
+      "open": "Relation libre",
+      "married": "En mariage",
+      "complicated": "C'est compliqué",
+      "private": "Je préfère ne pas le dire"
+    },
+    "orientation": {
+      "straight": "Hétéro",
+      "gay": "Gay",
+      "lesbian": "Lesbienne",
+      "bisexual": "Bi",
+      "pansexual": "Pan",
+      "asexual": "Asexuel·le",
+      "queer": "Queer",
+      "private": "Je préfère ne pas le dire"
+    },
+    "form": {
+      "title": "Présentez-vous",
+      "subtitle": "Dites à la communauté qui vous êtes.",
+      "optional": "facultatif",
+      "name": "Prénom",
+      "age": "Âge",
+      "relationship": "Situation amoureuse",
+      "orientation": "Orientation sexuelle",
+      "orientationHint": "Visible uniquement dans Rencontres.",
+      "choose": "Choisir…",
+      "languages": "Langues parlées",
+      "rio": "Votre séjour à Rio",
+      "lives": "J'habite ici",
+      "visiting": "Je suis en visite",
+      "start": "Arrivée",
+      "end": "Départ",
+      "funFact": "Anecdote",
+      "instagramHint": "Absent de la liste des membres. Révélé uniquement dans Rencontres, si vous participez.",
+      "photo": "Photo",
+      "addPhoto": "Ajouter une photo",
+      "changePhoto": "Changer la photo",
+      "removePhoto": "Retirer",
+      "dating": "Participer aux Rencontres",
+      "datingHint": "Les participants verront votre profil, y compris votre orientation. Toute personne qui vous swipe à droite obtient votre Instagram.",
+      "consent": "J'ai 18 ans ou plus, cet Instagram est le mien et j'accepte que ma présentation figure sur cette page publique.",
+      "submit": "Envoyer ma présentation"
+    },
+    "dating": {
+      "pass": "Passer",
+      "like": "J'aime",
+      "unlocked": "Vous avez débloqué l'Instagram de {{name}}",
+      "open": "Ouvrir Instagram",
+      "keepSwiping": "Continuer",
+      "empty": "C'est tout pour l'instant. Revenez bientôt.",
+      "yourLikes": "Instagrams débloqués"
+    },
+    "errors": {
+      "server": "Une erreur est survenue. Réessayez.",
+      "invalid": "Une erreur est survenue. Réessayez.",
+      "name": "Indiquez votre prénom.",
+      "age": "Il faut avoir 18 ans ou plus pour participer.",
+      "relationship": "Choisissez une situation amoureuse.",
+      "orientation": "Choisissez une orientation ou « Je préfère ne pas le dire ».",
+      "languages": "Choisissez au moins une langue.",
+      "fun_fact": "Ajoutez une anecdote.",
+      "instagram": "Cela ne ressemble pas à un identifiant Instagram.",
+      "rio": "Dites-nous si vous vivez à Rio ou si vous êtes en visite.",
+      "dates": "Vérifiez les dates : le départ doit suivre l'arrivée et ne pas être passé.",
+      "photo": "Impossible d'utiliser cette photo. Essayez-en une autre.",
+      "consent": "Confirmez la déclaration au-dessus du bouton.",
+      "no_intro": "Présentez-vous et participez aux Rencontres pour commencer.",
+      "pending": "Votre présentation est en cours de relecture. Elle apparaîtra ici une fois approuvée.",
+      "not_dating": "Votre présentation n'inclut pas les Rencontres. Envoyez-en une nouvelle avec cette option pour commencer.",
+      "gone": "Cette personne ne participe plus aux Rencontres."
+    }
   }
 }

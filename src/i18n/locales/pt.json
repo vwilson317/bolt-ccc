@@ -1,5 +1,6 @@
 {
   "nav": {
+    "members": "Membros",
     "home": "Início",
     "discover": "Encontrar Barracas",
     "jobs": "Vagas",
@@ -872,5 +873,105 @@
       "saoConrado": "São Conrado"
     },
     "critical": "CRÍTICO"
+  },
+  "community": {
+    "title": "Membros da comunidade",
+    "subtitle": "Conheça a galera do clube: quem mora no Rio, quem está na cidade e quem está chegando.",
+    "join": "Apresente-se",
+    "tabs": {
+      "members": "Membros",
+      "dating": "Paquera"
+    },
+    "empty": "Ainda não há apresentações. Seja a primeira pessoa a dar um oi.",
+    "submitted": "Valeu! Vamos revisar sua apresentação antes de publicar.",
+    "signedInAs": "Você está aqui como {{name}}.",
+    "delete": "Apagar minha apresentação",
+    "deleteConfirm": "Apagar sua apresentação, foto e curtidas? Não dá para desfazer.",
+    "deleted": "Sua apresentação foi apagada.",
+    "retry": "Tentar de novo",
+    "rio": {
+      "lives": "Mora no Rio",
+      "here_one": "No Rio agora · falta 1 dia",
+      "here_other": "No Rio agora · faltam {{count}} dias",
+      "lastDay": "No Rio agora · último dia",
+      "upcoming_one": "Chega em 1 dia",
+      "upcoming_other": "Chega em {{count}} dias",
+      "past": "Já visitou o Rio",
+      "here_many": "No Rio agora · faltam {{count}} dias",
+      "upcoming_many": "Chega em {{count}} dias"
+    },
+    "relationship": {
+      "single": "Na pista",
+      "relationship": "Namorando",
+      "open": "Relacionamento aberto",
+      "married": "Em um casamento",
+      "complicated": "É complicado",
+      "private": "Prefiro não dizer"
+    },
+    "orientation": {
+      "straight": "Hétero",
+      "gay": "Gay",
+      "lesbian": "Lésbica",
+      "bisexual": "Bissexual",
+      "pansexual": "Pansexual",
+      "asexual": "Assexual",
+      "queer": "Queer",
+      "private": "Prefiro não dizer"
+    },
+    "form": {
+      "title": "Apresente-se",
+      "subtitle": "Conte para a comunidade quem você é.",
+      "optional": "opcional",
+      "name": "Nome",
+      "age": "Idade",
+      "relationship": "Status de relacionamento",
+      "orientation": "Orientação sexual",
+      "orientationHint": "Aparece só na Paquera.",
+      "choose": "Escolha…",
+      "languages": "Idiomas que você fala",
+      "rio": "Seu tempo no Rio",
+      "lives": "Moro aqui",
+      "visiting": "Estou visitando",
+      "start": "Chegada",
+      "end": "Partida",
+      "funFact": "Curiosidade sobre você",
+      "instagramHint": "Não aparece na lista de membros. Só é revelado na Paquera, se você participar.",
+      "photo": "Foto",
+      "addPhoto": "Adicionar foto",
+      "changePhoto": "Trocar foto",
+      "removePhoto": "Remover",
+      "dating": "Participar da Paquera",
+      "datingHint": "Quem participa da Paquera verá seu perfil, incluindo sua orientação. Quem deslizar para a direita em você recebe seu Instagram.",
+      "consent": "Tenho 18 anos ou mais, este Instagram é meu e aceito que minha apresentação apareça nesta página pública.",
+      "submit": "Enviar apresentação"
+    },
+    "dating": {
+      "pass": "Passar",
+      "like": "Curtir",
+      "unlocked": "Você desbloqueou o Instagram de {{name}}",
+      "open": "Abrir Instagram",
+      "keepSwiping": "Continuar",
+      "empty": "Por enquanto é só. Volte em breve.",
+      "yourLikes": "Instagrams desbloqueados"
+    },
+    "errors": {
+      "server": "Algo deu errado. Tente de novo.",
+      "invalid": "Algo deu errado. Tente de novo.",
+      "name": "Digite seu nome.",
+      "age": "É preciso ter 18 anos ou mais para participar.",
+      "relationship": "Escolha um status de relacionamento.",
+      "orientation": "Escolha uma orientação ou “Prefiro não dizer”.",
+      "languages": "Escolha pelo menos um idioma.",
+      "fun_fact": "Conte uma curiosidade.",
+      "instagram": "Isso não parece um usuário do Instagram.",
+      "rio": "Diga se você mora no Rio ou está visitando.",
+      "dates": "Confira as datas: a partida deve ser depois da chegada e não pode estar no passado.",
+      "photo": "Não conseguimos usar essa foto. Tente outra.",
+      "consent": "Confirme a declaração acima do botão.",
+      "no_intro": "Apresente-se e participe da Paquera para começar.",
+      "pending": "Sua apresentação está em revisão. Ela aparecerá aqui quando for aprovada.",
+      "not_dating": "Sua apresentação não inclui a Paquera. Envie uma nova com a Paquera ativada para começar.",
+      "gone": "Essa pessoa não está mais na Paquera."
+    }
   }
 }

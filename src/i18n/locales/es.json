@@ -1,5 +1,6 @@
 {
   "nav": {
+    "members": "Miembros",
     "home": "Inicio",
     "discover": "Encontrar Barracas",
     "jobs": "Vacantes",
@@ -860,5 +861,105 @@
       "saoConrado": "São Conrado"
     },
     "critical": "CRÍTICO"
+  },
+  "community": {
+    "title": "Miembros de la comunidad",
+    "subtitle": "Conoce a la gente del club: quién vive en Río, quién está en la ciudad y quién está por llegar.",
+    "join": "Preséntate",
+    "tabs": {
+      "members": "Miembros",
+      "dating": "Citas"
+    },
+    "empty": "Aún no hay presentaciones. Sé la primera persona en saludar.",
+    "submitted": "¡Gracias! Revisaremos tu presentación antes de publicarla.",
+    "signedInAs": "Estás aquí como {{name}}.",
+    "delete": "Borrar mi presentación",
+    "deleteConfirm": "¿Borrar tu presentación, foto y likes? No se puede deshacer.",
+    "deleted": "Tu presentación fue borrada.",
+    "retry": "Reintentar",
+    "rio": {
+      "lives": "Vive en Río",
+      "here_one": "En Río ahora · queda 1 día",
+      "here_other": "En Río ahora · quedan {{count}} días",
+      "lastDay": "En Río ahora · último día",
+      "upcoming_one": "Llega en 1 día",
+      "upcoming_other": "Llega en {{count}} días",
+      "past": "Visitó Río",
+      "here_many": "En Río ahora · quedan {{count}} días",
+      "upcoming_many": "Llega en {{count}} días"
+    },
+    "relationship": {
+      "single": "Sin pareja",
+      "relationship": "En una relación",
+      "open": "Relación abierta",
+      "married": "En un matrimonio",
+      "complicated": "Es complicado",
+      "private": "Prefiero no decirlo"
+    },
+    "orientation": {
+      "straight": "Heterosexual",
+      "gay": "Gay",
+      "lesbian": "Lesbiana",
+      "bisexual": "Bisexual",
+      "pansexual": "Pansexual",
+      "asexual": "Asexual",
+      "queer": "Queer",
+      "private": "Prefiero no decirlo"
+    },
+    "form": {
+      "title": "Preséntate",
+      "subtitle": "Cuéntale a la comunidad quién eres.",
+      "optional": "opcional",
+      "name": "Nombre",
+      "age": "Edad",
+      "relationship": "Situación sentimental",
+      "orientation": "Orientación sexual",
+      "orientationHint": "Solo se muestra en Citas.",
+      "choose": "Elige…",
+      "languages": "Idiomas que hablas",
+      "rio": "Tu tiempo en Río",
+      "lives": "Vivo aquí",
+      "visiting": "Estoy de visita",
+      "start": "Llegada",
+      "end": "Salida",
+      "funFact": "Dato curioso",
+      "instagramHint": "No aparece en la lista de miembros. Solo se revela en Citas, si participas.",
+      "photo": "Foto",
+      "addPhoto": "Añadir foto",
+      "changePhoto": "Cambiar foto",
+      "removePhoto": "Quitar",
+      "dating": "Participar en Citas",
+      "datingHint": "Quienes participan en Citas verán tu perfil, incluida tu orientación. Quien deslice a la derecha en tu perfil recibe tu Instagram.",
+      "consent": "Tengo 18 años o más, este Instagram es mío y acepto que mi presentación aparezca en esta página pública.",
+      "submit": "Enviar presentación"
+    },
+    "dating": {
+      "pass": "Pasar",
+      "like": "Me gusta",
+      "unlocked": "Desbloqueaste el Instagram de {{name}}",
+      "open": "Abrir Instagram",
+      "keepSwiping": "Seguir",
+      "empty": "Eso es todo por ahora. Vuelve pronto.",
+      "yourLikes": "Instagrams desbloqueados"
+    },
+    "errors": {
+      "server": "Algo salió mal. Inténtalo de nuevo.",
+      "invalid": "Algo salió mal. Inténtalo de nuevo.",
+      "name": "Escribe tu nombre.",
+      "age": "Debes tener 18 años o más para participar.",
+      "relationship": "Elige una situación sentimental.",
+      "orientation": "Elige una orientación o “Prefiero no decirlo”.",
+      "languages": "Elige al menos un idioma.",
+      "fun_fact": "Añade un dato curioso.",
+      "instagram": "Eso no parece un usuario de Instagram.",
+      "rio": "Dinos si vives en Río o estás de visita.",
+      "dates": "Revisa las fechas: la salida debe ser posterior a la llegada y no puede estar en el pasado.",
+      "photo": "No pudimos usar esa foto. Prueba con otra.",
+      "consent": "Confirma la declaración sobre el botón.",
+      "no_intro": "Preséntate y participa en Citas para empezar.",
+      "pending": "Tu presentación está en revisión. Aparecerá aquí cuando se apruebe.",
+      "not_dating": "Tu presentación no incluye Citas. Envía una nueva con Citas activado para empezar.",
+      "gone": "Esta persona ya no está en Citas."
+    }
   }
 }

@@ -1,5 +1,6 @@
 {
   "nav": {
+    "members": "メンバー",
     "home": "ホーム",
     "discover": "バラッカを探す",
     "jobs": "求人",
@@ -449,5 +450,103 @@
     "realTime": "リアルタイムカウンター",
     "activeNow": "現在アクティブ",
     "fromGA4": "Google Analyticsより"
+  },
+  "community": {
+    "title": "コミュニティメンバー",
+    "subtitle": "リオに住んでいる人、滞在中の人、これから来る人に出会おう。",
+    "join": "自己紹介する",
+    "tabs": {
+      "members": "メンバー",
+      "dating": "デート"
+    },
+    "empty": "まだ自己紹介がありません。最初のひとりになりましょう。",
+    "submitted": "ありがとうございます!確認後に公開します。",
+    "signedInAs": "{{name}}として参加中。",
+    "delete": "自己紹介を削除",
+    "deleteConfirm": "自己紹介、写真、スワイプ履歴を削除しますか?元に戻せません。",
+    "deleted": "自己紹介を削除しました。",
+    "retry": "再試行",
+    "rio": {
+      "lives": "リオ在住",
+      "here_one": "リオ滞在中 · 残り1日",
+      "here_other": "リオ滞在中 · 残り{{count}}日",
+      "lastDay": "リオ滞在中 · 最終日",
+      "upcoming_one": "あと1日で到着",
+      "upcoming_other": "あと{{count}}日で到着",
+      "past": "リオ訪問済み"
+    },
+    "relationship": {
+      "single": "独身",
+      "relationship": "交際中",
+      "open": "オープンな関係",
+      "married": "既婚",
+      "complicated": "複雑な関係",
+      "private": "回答しない"
+    },
+    "orientation": {
+      "straight": "ストレート",
+      "gay": "ゲイ",
+      "lesbian": "レズビアン",
+      "bisexual": "バイセクシュアル",
+      "pansexual": "パンセクシュアル",
+      "asexual": "アセクシュアル",
+      "queer": "クィア",
+      "private": "回答しない"
+    },
+    "form": {
+      "title": "自己紹介",
+      "subtitle": "あなたのことをコミュニティに教えてください。",
+      "optional": "任意",
+      "name": "名前",
+      "age": "年齢",
+      "relationship": "交際ステータス",
+      "orientation": "性的指向",
+      "orientationHint": "デートでのみ表示されます。",
+      "choose": "選択…",
+      "languages": "話せる言語",
+      "rio": "リオでの滞在",
+      "lives": "住んでいる",
+      "visiting": "訪問中・予定",
+      "start": "到着日",
+      "end": "出発日",
+      "funFact": "ちょっとした豆知識",
+      "instagramHint": "メンバー一覧には表示されません。デートに参加した場合のみ公開されます。",
+      "photo": "写真",
+      "addPhoto": "写真を追加",
+      "changePhoto": "写真を変更",
+      "removePhoto": "削除",
+      "dating": "デートに参加する",
+      "datingHint": "デート参加者に、性的指向を含むプロフィールが表示されます。あなたを右スワイプした人にInstagramが公開されます。",
+      "consent": "18歳以上で、このInstagramは自分のものであり、この公開ページに自己紹介が掲載されることに同意します。",
+      "submit": "送信する"
+    },
+    "dating": {
+      "pass": "スキップ",
+      "like": "いいね",
+      "unlocked": "{{name}}さんのInstagramが公開されました",
+      "open": "Instagramを開く",
+      "keepSwiping": "続ける",
+      "empty": "今のところ以上です。また見に来てください。",
+      "yourLikes": "公開されたInstagram"
+    },
+    "errors": {
+      "server": "エラーが発生しました。もう一度お試しください。",
+      "invalid": "エラーが発生しました。もう一度お試しください。",
+      "name": "名前を入力してください。",
+      "age": "参加できるのは18歳以上の方です。",
+      "relationship": "交際ステータスを選択してください。",
+      "orientation": "性的指向または「回答しない」を選択してください。",
+      "languages": "言語を1つ以上選択してください。",
+      "fun_fact": "豆知識を入力してください。",
+      "instagram": "Instagramのユーザー名ではないようです。",
+      "rio": "リオ在住か訪問かを選択してください。",
+      "dates": "日付を確認してください。出発日は到着日以降で、過去の日付は使えません。",
+      "photo": "この写真は使えません。別の写真をお試しください。",
+      "consent": "ボタンの上の内容に同意してください。",
+      "no_intro": "自己紹介をしてデートに参加すると、スワイプを始められます。",
+      "pending": "自己紹介は確認待ちです。承認されるとここに表示されます。",
+      "not_dating": "自己紹介でデートが選択されていません。デートをオンにして再送信してください。",
+      "gone": "この方はもうデートに参加していません。"
+    }
   }
 }

@@ -73,7 +73,7 @@ const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-4 xl:space-x-8">
             <Link
               to="/"
               className={`font-medium transition-colors duration-200 ${
@@ -101,6 +101,20 @@ const Header: React.FC = () => {
               }`}
             >
               {t('nav.discover')}
+            </Link>
+            <Link
+              to="/community"
+              className={`font-medium transition-colors duration-200 ${
+                location.pathname.startsWith('/community') 
+                  ? useSolidHeader
+                    ? 'text-teal-600 border-b-2 border-teal-500 pb-1'
+                    : 'text-white border-b-2 border-white pb-1'
+                  : useSolidHeader
+                    ? 'text-gray-700 hover:text-teal-600'
+                    : 'text-white/90 hover:text-white'
+              }`}
+            >
+              {t('nav.members')}
             </Link>
             <Link
               to="/jobs"
@@ -305,6 +319,17 @@ const Header: React.FC = () => {
                 }`}
               >
                 {t('nav.discover')}
+              </Link>
+              <Link
+                to="/community"
+                onClick={() => setIsMenuOpen(false)}
+                className={`font-medium transition-colors duration-200 ${
+                  location.pathname.startsWith('/community') 
+                    ? useSolidHeader ? 'text-teal-600' : 'text-white'
+                    : useSolidHeader ? 'text-gray-700' : 'text-white/90'
+                }`}
+              >
+                {t('nav.members')}
               </Link>
               <Link
                 to="/jobs"

@@ -31,6 +31,7 @@ const ActivePromosPage = lazy(() => import('./pages/ActivePromosPage'));
 const PhotographerShowcase = lazy(() => import('./pages/PhotographerShowcase'));
 const RyanFarewellParty = lazy(() => import('./pages/RyanFarewellParty'));
 const HostingGuidelines = lazy(() => import('./pages/HostingGuidelines'));
+const CommunityMembers = lazy(() => import('./pages/CommunityMembers'));
 const StatusUpdatePage = lazy(() => import('./pages/StatusUpdatePage'));
 
 // Lazy-load heavy overlay components that are not needed at initial paint
@@ -95,6 +96,7 @@ function AppContent() {
             <Route path="/content-professionals" element={<PhotographerShowcase />} />
             <Route path="/videography" element={<Navigate to="/content-professionals" replace />} />
             <Route path="/hosting-guidelines" element={<HostingGuidelines />} />
+            <Route path="/community/:view?" element={<CommunityMembers />} />
             <Route path="/status" element={<StatusUpdatePage />} />
             {/* <Route path="/translation-demo" element={<TranslationDemo />} /> */}
           </Routes>

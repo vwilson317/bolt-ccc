@@ -1,0 +1,326 @@
+/**
+ * community-members — intros, member directory and dating swipes
+ *
+ *  GET                    Public directory (approved members). Never includes
+ *                         Instagram, orientation or whether someone is dating.
+ *  GET ?view=dating       Swipe deck + Instagrams already unlocked. Requires an
+ *                         approved intro with dating switched on.
+ *  POST {action:'submit'} Create a pending intro. Returns the member's secret token.
+ *  POST {action:'swipe'}  Record a swipe. Swiping right returns the Instagram.
+ *  DELETE                 Remove your own intro, photo and swipes.
+ *
+ * Members authenticate with `Authorization: Bearer <token>`; only a hash is stored.
+ *
+ * Env: SUPABASE_URL (or VITE_SUPABASE_URL), SUPABASE_SERVICE_ROLE_KEY, and the
+ * VITE_CLOUDFLARE_* R2 variables that cloudflare-upload already uses (photos).
+ */
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import type { Handler, HandlerEvent } from '@netlify/functions';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import {
+  MAX_AGE,
+  MAX_FUN_FACT,
+  MAX_NAME,
+  MIN_AGE,
+  ORIENTATIONS,
+  RELATIONSHIP_STATUSES,
+  SPOKEN_LANGUAGES,
+  normalizeInstagram,
+  todayInRio,
+} from '../../src/data/communityOptions';
+
+const IMAGE_BASE_URL = 'https://images.cariocacoastalclub.com';
+const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
+const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+// Columns that are safe for anyone to see.
+const PUBLIC_COLUMNS =
+  'id, name, age, relationship_status, languages, fun_fact, photo_key, rio_status, visit_start, visit_end';
+
+/** An error whose code is safe to show; the client translates it. */
+class ApiError extends Error {
+  constructor(public statusCode: number, public code: string) {
+    super(code);
+  }
+}
+
+const respond = (statusCode: number, body: unknown) => ({
+  statusCode,
+  headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  body: JSON.stringify(body),
+});
+
+const getDb = (): SupabaseClient => {
+  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY.');
+  return createClient(url, key, { auth: { persistSession: false } });
+};
+
+const getBucket = () => ({
+  bucket: process.env.VITE_CLOUDFLARE_R2_BUCKET_NAME || '',
+  s3: new S3Client({
+    region: 'auto',
+    endpoint: process.env.VITE_CLOUDFLARE_R2_ENDPOINT || '',
+    credentials: {
+      accessKeyId: process.env.VITE_CLOUDFLARE_ACCESS_KEY_ID || '',
+      secretAccessKey: process.env.VITE_CLOUDFLARE_SECRET_ACCESS_KEY || '',
+    },
+  }),
+});
+
+const uploadPhoto = async (base64: string): Promise<string> => {
+  const bytes = Buffer.from(base64, 'base64');
+  const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (!isJpeg || bytes.length > MAX_PHOTO_BYTES) throw new ApiError(400, 'photo');
+  const key = `community/${randomUUID()}.jpg`;
+  const { s3, bucket } = getBucket();
+  await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: bytes, ContentType: 'image/jpeg' }));
+  return key;
+};
+
+const deletePhoto = async (key: string | null) => {
+  if (!key) return;
+  const { s3, bucket } = getBucket();
+  await s3.send(new DeleteObjectCommand({ Bucket: bucket, Key: key }));
+};
+
+const withPhotoUrl = <T extends { photo_key: string | null }>({ photo_key, ...rest }: T) => ({
+  ...rest,
+  photo_url: photo_key ? `${IMAGE_BASE_URL}/${photo_key}` : null,
+});
+
+const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
+
+interface Me {
+  id: string;
+  name: string;
+  status: 'pending' | 'approved';
+  dating_opt_in: boolean;
+  photo_key: string | null;
+}
+
+const getMe = async (db: SupabaseClient, event: HandlerEvent): Promise<Me | null> => {
+  const token = (event.headers.authorization || '').replace(/^Bearer /, '');
+  if (!token) return null;
+  const { data, error } = await db
+    .from('community_members')
+    .select('id, name, status, dating_opt_in, photo_key')
+    .eq('token_hash', hashToken(token))
+    .in('status', ['pending', 'approved'])
+    .maybeSingle();
+  if (error) throw error;
+  return data as Me | null;
+};
+
+const requireDater = async (db: SupabaseClient, event: HandlerEvent): Promise<Me> => {
+  const me = await getMe(db, event);
+  if (!me) throw new ApiError(401, 'no_intro');
+  if (me.status !== 'approved') throw new ApiError(403, 'pending');
+  if (!me.dating_opt_in) throw new ApiError(403, 'not_dating');
+  return me;
+};
+
+const isDate = (value: unknown): value is string => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value);
+};
+
+const includes = (options: readonly string[], value: unknown) =>
+  typeof value === 'string' && options.includes(value);
+
+const validateIntro = (body: Record<string, unknown>) => {
+  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  if (!name || name.length > MAX_NAME) throw new ApiError(400, 'name');
+
+  const age = body.age;
+  if (typeof age !== 'number' || !Number.isInteger(age) || age < MIN_AGE || age > MAX_AGE) {
+    throw new ApiError(400, 'age');
+  }
+
+  if (!includes(RELATIONSHIP_STATUSES, body.relationshipStatus)) throw new ApiError(400, 'relationship');
+  if (!includes(ORIENTATIONS, body.orientation)) throw new ApiError(400, 'orientation');
+
+  const known: string[] = SPOKEN_LANGUAGES.map((l) => l.code);
+  const languages = Array.isArray(body.languages) ? [...new Set(body.languages)] : [];
+  if (!languages.length || !languages.every((l) => includes(known, l))) throw new ApiError(400, 'languages');
+
+  const funFact = typeof body.funFact === 'string' ? body.funFact.trim() : '';
+  if (!funFact || funFact.length > MAX_FUN_FACT) throw new ApiError(400, 'fun_fact');
+
+  const instagram = typeof body.instagram === 'string' ? normalizeInstagram(body.instagram) : null;
+  if (!instagram) throw new ApiError(400, 'instagram');
+
+  const { rioStatus, visitStart, visitEnd } = body;
+  if (rioStatus !== 'lives' && rioStatus !== 'visiting') throw new ApiError(400, 'rio');
+  const visiting = rioStatus === 'visiting';
+  if (visiting && (!isDate(visitStart) || !isDate(visitEnd) || visitStart > visitEnd || visitEnd < todayInRio())) {
+    throw new ApiError(400, 'dates');
+  }
+
+  if (body.consent !== true) throw new ApiError(400, 'consent');
+
+  return {
+    name,
+    age,
+    relationship_status: body.relationshipStatus,
+    sexual_orientation: body.orientation,
+    languages,
+    fun_fact: funFact,
+    instagram,
+    rio_status: rioStatus,
+    visit_start: visiting ? visitStart : null,
+    visit_end: visiting ? visitEnd : null,
+    dating_opt_in: body.datingOptIn === true,
+  };
+};
+
+/** Best-effort: drop retired intros and their photos so we don't keep data nobody uses. */
+const purgeRetired = async (db: SupabaseClient) => {
+  try {
+    const { data, error } = await db
+      .from('community_members')
+      .select('id, photo_key')
+      .in('status', ['rejected', 'replaced'])
+      .limit(20);
+    if (error) throw error;
+    for (const row of data ?? []) {
+      await deletePhoto(row.photo_key);
+      await db.from('community_members').delete().eq('id', row.id);
+    }
+  } catch (error) {
+    console.error('community-members purge failed:', error);
+  }
+};
+
+const submitIntro = async (db: SupabaseClient, body: Record<string, unknown>) => {
+  // Honeypot: real people never see this field. Pretend it worked.
+  if (body.website) return respond(201, { token: randomBytes(32).toString('hex') });
+
+  const intro = validateIntro(body);
+  const photoKey = typeof body.photo === 'string' && body.photo ? await uploadPhoto(body.photo) : null;
+  const token = randomBytes(32).toString('hex');
+
+  const { error } = await db
+    .from('community_members')
+    .insert({ ...intro, photo_key: photoKey, token_hash: hashToken(token) });
+  if (error) {
+    await deletePhoto(photoKey);
+    throw error;
+  }
+  await purgeRetired(db);
+  return respond(201, { token });
+};
+
+const swipe = async (db: SupabaseClient, event: HandlerEvent, body: Record<string, unknown>) => {
+  const me = await requireDater(db, event);
+  const { targetId, direction } = body;
+  if (typeof targetId !== 'string' || !UUID_RE.test(targetId) || (direction !== 'left' && direction !== 'right')) {
+    throw new ApiError(400, 'invalid');
+  }
+
+  const { data: target, error } = await db
+    .from('community_members')
+    .select('id, instagram')
+    .eq('id', targetId)
+    .neq('id', me.id)
+    .eq('status', 'approved')
+    .eq('dating_opt_in', true)
+    .maybeSingle();
+  if (error) throw error;
+  if (!target) throw new ApiError(404, 'gone');
+
+  const { error: swipeError } = await db
+    .from('community_swipes')
+    .upsert({ swiper_id: me.id, target_id: target.id, direction }, { onConflict: 'swiper_id,target_id' });
+  if (swipeError) throw swipeError;
+
+  return respond(200, direction === 'right' ? { instagram: target.instagram } : {});
+};
+
+const getDating = async (db: SupabaseClient, event: HandlerEvent) => {
+  const me = await requireDater(db, event);
+  const [people, swipes] = await Promise.all([
+    db
+      .from('community_members')
+      .select(`${PUBLIC_COLUMNS}, sexual_orientation, instagram`)
+      .eq('status', 'approved')
+      .eq('dating_opt_in', true)
+      .neq('id', me.id)
+      .order('created_at', { ascending: false }),
+    db.from('community_swipes').select('target_id, direction').eq('swiper_id', me.id),
+  ]);
+  if (people.error) throw people.error;
+  if (swipes.error) throw swipes.error;
+
+  const swiped = new Map(swipes.data.map((s) => [s.target_id, s.direction]));
+  const deck = [];
+  const unlocked = [];
+  for (const { instagram, ...person } of people.data) {
+    const direction = swiped.get(person.id);
+    // Instagram only ever leaves the server for people this member swiped right on.
+    if (!direction) deck.push(withPhotoUrl(person));
+    else if (direction === 'right') unlocked.push({ ...withPhotoUrl(person), instagram });
+  }
+  return respond(200, { deck, unlocked });
+};
+
+const getDirectory = async (db: SupabaseClient, event: HandlerEvent) => {
+  const [members, me] = await Promise.all([
+    db
+      .from('community_members')
+      .select(PUBLIC_COLUMNS)
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false }),
+    getMe(db, event),
+  ]);
+  if (members.error) throw members.error;
+  return respond(200, {
+    members: members.data.map(withPhotoUrl),
+    me: me && { name: me.name, status: me.status, dating_opt_in: me.dating_opt_in },
+  });
+};
+
+const parseBody = (event: HandlerEvent): Record<string, unknown> => {
+  try {
+    const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString() : event.body;
+    const body = JSON.parse(raw || '');
+    if (body && typeof body === 'object') return body;
+  } catch {
+    // fall through
+  }
+  throw new ApiError(400, 'invalid');
+};
+
+export const handler: Handler = async (event) => {
+  try {
+    if (event.httpMethod === 'GET') {
+      const db = getDb();
+      return event.queryStringParameters?.view === 'dating'
+        ? await getDating(db, event)
+        : await getDirectory(db, event);
+    }
+    if (event.httpMethod === 'POST') {
+      const body = parseBody(event);
+      if (body.action === 'submit') return await submitIntro(getDb(), body);
+      if (body.action === 'swipe') return await swipe(getDb(), event, body);
+      throw new ApiError(400, 'invalid');
+    }
+    if (event.httpMethod === 'DELETE') {
+      const db = getDb();
+      const me = await getMe(db, event);
+      if (!me) throw new ApiError(401, 'no_intro');
+      await deletePhoto(me.photo_key);
+      const { error } = await db.from('community_members').delete().eq('id', me.id);
+      if (error) throw error;
+      return respond(200, {});
+    }
+    return respond(405, { error: 'invalid' });
+  } catch (error) {
+    if (error instanceof ApiError) return respond(error.statusCode, { error: error.code });
+    console.error('community-members error:', error);
+    return respond(500, { error: 'server' });
+  }
+};
