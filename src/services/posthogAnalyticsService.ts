@@ -1,5 +1,17 @@
 import posthog from 'posthog-js';
 
+const cleanPath = (path: string) => path.replace(/(.)\/+$/, '$1');
+
+/** Page address without the query string or hash, which can carry checkout ids. UTM tags are captured separately. */
+const cleanUrl = (url: string) => {
+  try {
+    const { origin, pathname } = new URL(url);
+    return origin + cleanPath(pathname);
+  } catch {
+    return undefined;
+  }
+};
+
 // PostHog Analytics service
 class PostHogAnalyticsService {
   private isInitialized = false;
@@ -51,9 +63,9 @@ class PostHogAnalyticsService {
         secure_cookie: true,
         property_blacklist: ['$initial_referrer', '$initial_referring_domain'],
         sanitize_properties: (properties) => {
-          // Remove sensitive data
-          delete properties.$current_url;
-          delete properties.$pathname;
+          // Keep which page it was, drop anything after it
+          if (properties.$current_url) properties.$current_url = cleanUrl(properties.$current_url);
+          if (properties.$pathname) properties.$pathname = cleanPath(properties.$pathname);
           return properties;
         }
       });
@@ -89,7 +101,7 @@ class PostHogAnalyticsService {
       posthog.capture(eventName, {
         ...properties,
         timestamp: new Date().toISOString(),
-        url: window.location.href,
+        url: cleanUrl(window.location.href),
         user_agent: navigator.userAgent
       }, immediate ? { send_instantly: true, transport: 'sendBeacon' } : undefined);
       console.log(`📊 Event tracked: ${eventName}`, properties);

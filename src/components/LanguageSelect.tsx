@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';
 import type { SupportedLanguage } from '../i18n/landing';
+import { trackCTAClick } from '../services/posthogAnalyticsService';
 
 const NAMES: Record<SupportedLanguage, string> = { pt: 'Português', en: 'English', es: 'Español', fr: 'Français' };
 
@@ -16,7 +17,10 @@ const LanguageSelect: React.FC = () => {
       <select
         data-lang-switch
         value={i18n.resolvedLanguage}
-        onChange={(e) => i18n.changeLanguage(e.target.value)}
+        onChange={(e) => {
+          trackCTAClick('language_switch', e.target.value, window.location.pathname);
+          i18n.changeLanguage(e.target.value);
+        }}
         className="cursor-pointer bg-slate-950 py-2 text-base font-semibold text-white"
       >
         {Object.entries(NAMES).map(([code, name]) => (

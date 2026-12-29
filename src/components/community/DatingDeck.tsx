@@ -10,13 +10,19 @@ import {
   type UnlockedProfile,
 } from '../../services/communityService';
 import { openExternalLink } from '../../lib/alva';
+import { trackEvent } from '../../services/posthogAnalyticsService';
 import MemberDetails, { MemberPhoto } from './MemberDetails';
+
+// Never send who was swiped on or whose Instagram was opened.
+const track = (name: string, extra: Record<string, unknown>, immediate = false) =>
+  trackEvent(name, { ...extra, category: 'Community Members' }, immediate);
 
 const SWIPE_THRESHOLD = 90;
 const EXIT_MS = 220;
 
-const InstagramLink: React.FC<{ handle: string; className: string; children: React.ReactNode }> = ({
+const InstagramLink: React.FC<{ handle: string; source: 'reveal' | 'list'; className: string; children: React.ReactNode }> = ({
   handle,
+  source,
   className,
   children,
 }) => {
@@ -30,6 +36,7 @@ const InstagramLink: React.FC<{ handle: string; className: string; children: Rea
       onClick={(e) => {
         // Handles Instagram's in-app browser, where new tabs fail silently
         e.preventDefault();
+        track('community_instagram_opened', { source }, true);
         openExternalLink(url);
       }}
     >
@@ -140,6 +147,7 @@ const DatingDeck: React.FC<{ myNeighborhood: string | null }> = ({ myNeighborhoo
         if (!active) return;
         setDeck(data.deck);
         setUnlocked(data.unlocked);
+        track('community_deck_loaded', { cards: data.deck.length, unlocked: data.unlocked.length });
       })
       .catch((err) => active && setError(errorCode(err)));
     return () => {
@@ -151,6 +159,7 @@ const DatingDeck: React.FC<{ myNeighborhood: string | null }> = ({ myNeighborhoo
     setSaving(true);
     try {
       const { instagram, waiting } = await sendSwipe(profile.id, direction);
+      track('community_swiped', { direction, result: instagram ? 'unlocked' : waiting ? 'waiting' : 'passed' });
       setDeck((current) => current && current.filter((p) => p.id !== profile.id));
       if (instagram) {
         const match = { ...profile, instagram };
@@ -161,6 +170,7 @@ const DatingDeck: React.FC<{ myNeighborhood: string | null }> = ({ myNeighborhoo
       }
     } catch (err) {
       const code = errorCode(err);
+      track('community_swipe_failed', { reason: code });
       toast.error(t(`community.errors.${code}`));
       // Someone who left the community shouldn't block the deck; anything else can be retried.
       if (code === 'gone') setDeck((current) => current && current.filter((p) => p.id !== profile.id));
@@ -183,6 +193,7 @@ const DatingDeck: React.FC<{ myNeighborhood: string | null }> = ({ myNeighborhoo
           </div>
           <InstagramLink
             handle={revealed.instagram}
+            source="reveal"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-beach-600 px-5 py-4 font-semibold text-white hover:bg-beach-700"
           >
             <ExternalLink className="h-5 w-5" />
@@ -211,7 +222,7 @@ const DatingDeck: React.FC<{ myNeighborhood: string | null }> = ({ myNeighborhoo
           <ul className="space-y-2">
             {unlocked.map((p) => (
               <li key={p.id}>
-                <InstagramLink handle={p.instagram} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
+                <InstagramLink handle={p.instagram} source="list" className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
                   <MemberPhoto member={p} className="h-12 w-12 shrink-0 rounded-full !text-xl" />
                   <span className="min-w-0">
                     <span className="block truncate font-semibold text-gray-900">{p.name}</span>

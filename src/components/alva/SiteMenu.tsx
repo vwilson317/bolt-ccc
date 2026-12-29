@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Menu, X } from 'lucide-react';
 import { INSTAGRAM_URL, WHATSAPP_URL, handleCTAClick } from '../../lib/alva';
 import { EVENT_END, EVENT_PATH, FREE_TICKET_PATH, RAFFLE_END } from '../../lib/reveillon';
-import { trackCTAClick } from '../../services/posthogAnalyticsService';
+import { trackCTAClick, trackEvent } from '../../services/posthogAnalyticsService';
 
 const ITEM = 'block w-full rounded-xl px-4 py-3 text-left font-display text-xl font-bold transition-colors hover:bg-white/10';
 
@@ -20,6 +20,7 @@ const SiteMenu: React.FC = () => {
   const open = () => {
     setNow(Date.now());
     dialog.current?.showModal();
+    trackEvent('menu_opened', { page: pathname, category: 'Navigation' });
   };
 
   // The blog is left out while it still lists a placeholder post
