@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Camera, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -17,6 +17,11 @@ import {
   todayInRio,
 } from '../../data/communityOptions';
 import { errorCode, preparePhoto, submitIntro } from '../../services/communityService';
+import { trackEvent } from '../../services/posthogAnalyticsService';
+
+// Only ever send anonymous facts here: no names, handles, orientation or dating preferences.
+const track = (name: string, extra: Record<string, unknown> = {}) =>
+  trackEvent(name, { ...extra, category: 'Community Members' });
 
 const inputClass =
   'w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base text-gray-900 focus:border-beach-500 focus:outline-none focus:ring-2 focus:ring-beach-200';
@@ -30,6 +35,12 @@ const toggleClass = (selected: boolean) =>
 const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
   const { t } = useTranslation();
   const today = todayInRio();
+  const started = useRef(false);
+  const handleStart = () => {
+    if (started.current) return;
+    started.current = true;
+    track('community_intro_started');
+  };
   const [form, setForm] = useState({
     name: '',
     age: '',
@@ -78,17 +89,22 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
     }
   };
 
+  const fail = (code: string) => {
+    track('community_intro_failed', { reason: code });
+    setError(code);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     // Native validation covers the inputs; these are the custom controls.
-    if (!languages.length) return setError('languages');
-    if (!rioStatus) return setError('rio');
-    if (rioStatus === 'visiting' && (form.visitStart > form.visitEnd || form.visitEnd < today)) return setError('dates');
-    if (!normalizeInstagram(form.instagram)) return setError('instagram');
+    if (!languages.length) return fail('languages');
+    if (!rioStatus) return fail('rio');
+    if (rioStatus === 'visiting' && (form.visitStart > form.visitEnd || form.visitEnd < today)) return fail('dates');
+    if (!normalizeInstagram(form.instagram)) return fail('instagram');
     if (datingOptIn) {
-      if (!gender) return setError('gender');
-      if (!interestedIn.length) return setError('interested_in');
-      if (!instagramReveal) return setError('reveal');
+      if (!gender) return fail('gender');
+      if (!interestedIn.length) return fail('interested_in');
+      if (!instagramReveal) return fail('reveal');
     }
 
     setBusy(true);
@@ -106,9 +122,10 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
         instagramReveal,
         consent,
       });
+      track('community_intro_submitted', { joined_dating: datingOptIn, has_photo: !!photo, rio_status: rioStatus });
       onSubmitted();
     } catch (err) {
-      setError(errorCode(err));
+      fail(errorCode(err));
       setBusy(false);
     }
   };
@@ -116,7 +133,7 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
   const optional = <span className="font-normal text-gray-500"> ({t('community.form.optional')})</span>;
 
   return (
-    <form onSubmit={handleSubmit} className="ph-no-capture sentry-block mx-auto max-w-lg space-y-6">
+    <form onSubmit={handleSubmit} onFocus={handleStart} className="ph-no-capture sentry-block mx-auto max-w-lg space-y-6">
       <div className="grid grid-cols-[1fr_6rem] gap-3">
         <div>
           <label htmlFor="intro-name" className={labelClass}>{t('community.form.name')}</label>

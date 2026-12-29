@@ -13,7 +13,7 @@ import { getRioTime } from '../data/communityOptions';
 import { LOCALES, type SupportedLanguage } from '../i18n/landing';
 import '../i18n/community';
 import { deleteIntro, errorCode, fetchDirectory, type CommunityMember, type Me } from '../services/communityService';
-import { trackEvent } from '../services/posthogAnalyticsService';
+import { trackCTAClick, trackEvent } from '../services/posthogAnalyticsService';
 
 const RIO_ORDER = { lives: 0, here: 0, upcoming: 1, past: 2 };
 const buttonClass =
@@ -65,7 +65,6 @@ const CommunityMembers: React.FC = () => {
   const me = data?.me;
 
   const handleSubmitted = async () => {
-    trackEvent('community_intro_submitted', { category: 'Community Members' });
     toast.success(t('community.submitted'));
     navigate('/community');
     await load();
@@ -75,6 +74,7 @@ const CommunityMembers: React.FC = () => {
     if (!window.confirm(t('community.deleteConfirm'))) return;
     try {
       await deleteIntro();
+      trackEvent('community_intro_deleted', { category: 'Community Members' });
       toast.success(t('community.deleted'));
       navigate('/community');
       await load();
@@ -83,7 +83,11 @@ const CommunityMembers: React.FC = () => {
     }
   };
 
-  const joinButton = <Link to="/community/join" className={buttonClass}>{t('community.join')}</Link>;
+  const joinButton = <Link
+      to="/community/join"
+      onClick={() => trackCTAClick('community_join', 'Introduce yourself', window.location.pathname)}
+      className={buttonClass}
+    >{t('community.join')}</Link>;
 
   const renderDating = () => {
     if (!me) return <Notice action={joinButton}>{t('community.errors.no_intro')}</Notice>;
@@ -174,7 +178,7 @@ const CommunityMembers: React.FC = () => {
         {renderContent()}
 
         {me && view !== 'join' && (
-          <p className="mt-12 text-center text-sm text-gray-600">
+          <p className="ph-no-capture mt-12 text-center text-sm text-gray-600">
             {t('community.signedInAs', { name: me.name })}{' '}
             <button type="button" onClick={handleDelete} className="underline">{t('community.delete')}</button>
           </p>
