@@ -261,3 +261,35 @@ Create a dashboard named: **Thais Promo Funnel**.
 - Landing -> Follow click conversion: **>= 45%**
 - Landing -> New badge unlock conversion: **>= 25%**
 - Unlock blocked events / promo landings: **<= 10%**
+
+## Réveillon Singles Event (homepage until Dec 31, 2026)
+
+All events carry `event_name = reveillon_singles_2026`. Payment events also carry
+`payment_method` (`pix` | `card`), and most carry `ticket_tier` (`early_bird` | `event_day`) and `price`.
+
+| Event | When |
+| --- | --- |
+| `event_landing_page_viewed` | Page opened |
+| `payment_method_selected` | PIX or card tab tapped |
+| `pix_code_copied` | PIX code copied |
+| `whatsapp_receipt_clicked` | PIX buyer opens WhatsApp to send the receipt (closest signal to a PIX sale) |
+| `ticket_purchase_started` | Card buyer sent to Stripe |
+| `ticket_purchase_success` | Stripe confirmed the payment. Has `revenue` and `currency` |
+| `ticket_purchase_cancelled` / `ticket_checkout_failed` / `ticket_purchase_unverified` | Card problems |
+| `faq_opened` | FAQ answer opened, with `question` (no `event_name`) |
+| `event_shared` / `add_to_calendar_clicked` | Share and calendar buttons |
+
+Clicks on the hero ticket button, Instagram and WhatsApp group are `cta_clicked` with `cta_type`
+`ticket_scroll`, `community_instagram` and `community_whatsapp`.
+
+Suggested insights: funnel `event_landing_page_viewed` -> `ticket_purchase_started` -> `ticket_purchase_success`;
+funnel `event_landing_page_viewed` -> `pix_code_copied` -> `whatsapp_receipt_clicked`; sum of `revenue` on
+`ticket_purchase_success`. PIX payments are not confirmed automatically, so check them in the bank app.
+
+## Feedback button
+
+- `feedback_opened`: the form was opened. Properties: `page`.
+- `feedback_submitted`: feedback was saved. Properties: `type` (`bug` | `feature` | `other`), `page`.
+- `feedback_failed`: saving failed. Properties: `type`, `page`, `reason`.
+
+The message and contact details are never sent to PostHog. They are stored in Netlify Blobs and shown at `/feedback-inbox`.

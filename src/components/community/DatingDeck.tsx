@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Heart, Instagram, Loader2, X } from 'lucide-react';
+import { ExternalLink, Heart, Loader2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import {
@@ -9,6 +9,7 @@ import {
   type DatingProfile,
   type UnlockedProfile,
 } from '../../services/communityService';
+import { openExternalLink } from '../../lib/alva';
 import MemberDetails, { MemberPhoto } from './MemberDetails';
 
 const SWIPE_THRESHOLD = 90;
@@ -27,11 +28,9 @@ const InstagramLink: React.FC<{ handle: string; className: string; children: Rea
       rel="noopener noreferrer"
       className={className}
       onClick={(e) => {
-        // New tabs fail silently inside Instagram's in-app browser.
-        if (/Instagram/.test(navigator.userAgent)) {
-          e.preventDefault();
-          window.location.href = url;
-        }
+        // Handles Instagram's in-app browser, where new tabs fail silently
+        e.preventDefault();
+        openExternalLink(url);
       }}
     >
       {children}
@@ -186,7 +185,7 @@ const DatingDeck: React.FC<{ myNeighborhood: string | null }> = ({ myNeighborhoo
             handle={revealed.instagram}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-beach-600 px-5 py-4 font-semibold text-white hover:bg-beach-700"
           >
-            <Instagram className="h-5 w-5" />
+            <ExternalLink className="h-5 w-5" />
             {t('community.dating.open')}
           </InstagramLink>
           <button type="button" onClick={() => setRevealed(null)} className="w-full py-2 font-semibold text-gray-700">

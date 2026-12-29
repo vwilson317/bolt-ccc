@@ -117,11 +117,6 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
 
   return (
     <form onSubmit={handleSubmit} className="ph-no-capture sentry-block mx-auto max-w-lg space-y-6">
-      <div>
-        <h2 className="font-display text-2xl font-bold text-gray-900">{t('community.form.title')}</h2>
-        <p className="mt-1 text-gray-600">{t('community.form.subtitle')}</p>
-      </div>
-
       <div className="grid grid-cols-[1fr_6rem] gap-3">
         <div>
           <label htmlFor="intro-name" className={labelClass}>{t('community.form.name')}</label>

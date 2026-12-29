@@ -1,6 +1,6 @@
 import type { Orientation, RelationshipStatus } from '../data/communityOptions';
 
-const ENDPOINT = '/.netlify/functions/community-members';
+const ENDPOINT = '/api/community';
 const TOKEN_KEY = 'ccc_community_token';
 
 export interface CommunityMember {

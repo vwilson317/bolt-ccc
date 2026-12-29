@@ -1,19 +1,23 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import toast from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import LanguageSelect from '../components/LanguageSelect';
 import SEOHead from '../components/SEOHead';
+import SiteHeader from '../components/alva/SiteHeader';
 import DatingDeck from '../components/community/DatingDeck';
 import IntroForm from '../components/community/IntroForm';
 import MemberDetails, { MemberPhoto } from '../components/community/MemberDetails';
 import { getRioTime } from '../data/communityOptions';
+import { LOCALES, type SupportedLanguage } from '../i18n/landing';
+import '../i18n/community';
 import { deleteIntro, errorCode, fetchDirectory, type CommunityMember, type Me } from '../services/communityService';
 import { trackEvent } from '../services/posthogAnalyticsService';
 
 const RIO_ORDER = { lives: 0, here: 0, upcoming: 1, past: 2 };
 const buttonClass =
-  'inline-block rounded-xl bg-beach-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-beach-700';
+  'inline-block rounded-2xl bg-pink-600 px-6 py-3.5 font-bold text-white transition-colors hover:bg-pink-700';
 
 const Notice: React.FC<{ children: React.ReactNode; action?: React.ReactNode }> = ({ children, action }) => (
   <div className="mx-auto max-w-md space-y-5 rounded-3xl bg-white p-8 text-center shadow-sm">
@@ -23,26 +27,30 @@ const Notice: React.FC<{ children: React.ReactNode; action?: React.ReactNode }> 
 );
 
 const CommunityMembers: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = (i18n.resolvedLanguage ?? 'en') as SupportedLanguage;
   const { view } = useParams();
   const navigate = useNavigate();
   const [data, setData] = useState<{ members: CommunityMember[]; me: Me | null } | null>(null);
   const [failed, setFailed] = useState(false);
 
-  const load = useCallback(async () => {
-    setFailed(false);
-    try {
-      setData(await fetchDirectory());
-    } catch {
-      setFailed(true);
-    }
-  }, []);
+  const load = useCallback(
+    () =>
+      fetchDirectory()
+        .then((directory) => {
+          setData(directory);
+          setFailed(false);
+        })
+        .catch(() => setFailed(true)),
+    []
+  );
 
   useEffect(() => {
     load();
   }, [load]);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
     trackEvent('community_members_viewed', { view: view ?? 'members', category: 'Community Members' });
   }, [view]);
 
@@ -60,7 +68,6 @@ const CommunityMembers: React.FC = () => {
     trackEvent('community_intro_submitted', { category: 'Community Members' });
     toast.success(t('community.submitted'));
     navigate('/community');
-    window.scrollTo(0, 0);
     await load();
   };
 
@@ -117,7 +124,7 @@ const CommunityMembers: React.FC = () => {
       to={to}
       aria-current={active ? 'page' : undefined}
       className={`flex-1 rounded-full px-5 py-2.5 text-center text-sm font-semibold transition-colors ${
-        active ? 'bg-white text-beach-700 shadow-sm' : 'text-gray-600'
+        active ? 'bg-white text-slate-950' : 'text-white/80'
       }`}
     >
       {label}
@@ -125,40 +132,55 @@ const CommunityMembers: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-beach-50 px-4 pb-28 pt-24">
+    <div className="min-h-screen bg-gray-100 text-gray-900">
       <SEOHead
-        title={`${t('community.title')} – Carioca Coastal Club`}
+        title={`${t('community.title')} | Carioca Coastal Club`}
         description={t('community.subtitle')}
-        image="https://cariocacoastalclub.com/group-v-1-logo.jpg"
-        url="https://cariocacoastalclub.com/community"
+        url="https://cariocacoastalclub.com/community/"
+        locale={LOCALES[lang]}
       />
-      <div className="mx-auto max-w-5xl">
-        {view !== 'join' && (
-          <header className="mb-8 text-center">
-            <h1 className="font-display text-3xl font-bold text-gray-900 md:text-4xl">{t('community.title')}</h1>
-            <p className="mx-auto mt-2 max-w-xl text-gray-600">{t('community.subtitle')}</p>
-            {data && !me && view !== 'dating' && members.length > 0 && <div className="mt-5">{joinButton}</div>}
-            {me?.status === 'pending' && view !== 'dating' && (
-              <p className="mx-auto mt-5 max-w-md rounded-xl bg-sunset-100 px-4 py-3 text-sm text-sunset-900">
-                {t('community.errors.pending')}
-              </p>
-            )}
-            <nav className="mx-auto mt-6 flex max-w-xs rounded-full bg-beach-100 p-1">
-              {tab('/community', t('community.tabs.members'), !view)}
-              {tab('/community/dating', t('community.tabs.dating'), view === 'dating')}
-            </nav>
-          </header>
+
+      <div className="bg-slate-950 text-white">
+        <div className="relative mx-auto max-w-5xl">
+          <SiteHeader variant="minimal" />
+          <LanguageSelect />
+        </div>
+        <div className="mx-auto max-w-5xl px-4 pb-6">
+          {view === 'join' ? (
+            <div className="mx-auto max-w-lg">
+              <h1 className="mb-2 font-display text-4xl font-black">{t('community.form.title')}</h1>
+              <p className="text-lg text-white/80">{t('community.form.subtitle')}</p>
+            </div>
+          ) : (
+            <>
+              {/* Dating keeps the header short so the swipe card fits on a phone screen */}
+              <h1 className={view === 'dating' ? 'sr-only' : 'mb-2 font-display text-4xl font-black'}>{t('community.title')}</h1>
+              {view !== 'dating' && <p className="max-w-xl text-lg text-white/80">{t('community.subtitle')}</p>}
+              {data && !me && !view && members.length > 0 && <div className="mt-5">{joinButton}</div>}
+              <nav className={`flex max-w-xs rounded-full bg-white/10 p-1 ${view === 'dating' ? 'mx-auto' : 'mt-6'}`}>
+                {tab('/community', t('community.tabs.members'), !view)}
+                {tab('/community/dating', t('community.tabs.dating'), view === 'dating')}
+              </nav>
+            </>
+          )}
+        </div>
+      </div>
+
+      <main className="mx-auto max-w-5xl px-4 pb-28 pt-8">
+        {me?.status === 'pending' && !view && (
+          <p className="mb-6 rounded-2xl bg-yellow-100 px-4 py-3 text-sm text-yellow-900">{t('community.errors.pending')}</p>
         )}
 
         {renderContent()}
 
         {me && view !== 'join' && (
-          <p className="mt-12 text-center text-sm text-gray-500">
+          <p className="mt-12 text-center text-sm text-gray-600">
             {t('community.signedInAs', { name: me.name })}{' '}
             <button type="button" onClick={handleDelete} className="underline">{t('community.delete')}</button>
           </p>
         )}
-      </div>
+      </main>
+      <Toaster position="top-center" toastOptions={{ duration: 5000 }} />
     </div>
   );
 };

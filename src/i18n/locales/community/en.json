@@ -1,0 +1,135 @@
+{
+  "community": {
+    "title": "Community members",
+    "subtitle": "Meet the people of the club: who lives in Rio, who's in town, and who's on the way.",
+    "join": "Introduce yourself",
+    "tabs": {
+      "members": "Members",
+      "dating": "Dating"
+    },
+    "empty": "No intros yet. Be the first to say hi.",
+    "submitted": "Thanks! We'll review your intro before it goes live.",
+    "signedInAs": "You're here as {{name}}.",
+    "delete": "Delete my intro",
+    "deleteConfirm": "Delete your intro, photo and swipes? This can't be undone.",
+    "deleted": "Your intro was deleted.",
+    "retry": "Try again",
+    "rio": {
+      "lives": "Lives in Rio",
+      "here_one": "In Rio now · 1 day left",
+      "here_other": "In Rio now · {{count}} days left",
+      "lastDay": "In Rio now · last day",
+      "upcoming_one": "Arrives in 1 day",
+      "upcoming_other": "Arrives in {{count}} days",
+      "past": "Visited Rio"
+    },
+    "relationship": {
+      "single": "Single",
+      "relationship": "In a relationship",
+      "open": "Open relationship",
+      "married": "Married",
+      "complicated": "It's complicated",
+      "private": "Prefer not to say"
+    },
+    "orientation": {
+      "straight": "Straight",
+      "gay": "Gay",
+      "lesbian": "Lesbian",
+      "bisexual": "Bisexual",
+      "pansexual": "Pansexual",
+      "asexual": "Asexual",
+      "queer": "Queer",
+      "private": "Prefer not to say"
+    },
+    "form": {
+      "title": "Introduce yourself",
+      "subtitle": "Tell the community who you are.",
+      "optional": "optional",
+      "name": "Name",
+      "age": "Age",
+      "relationship": "Relationship status",
+      "orientation": "Sexual orientation",
+      "orientationHint": "Only shown in Dating.",
+      "choose": "Choose…",
+      "languages": "Languages you speak",
+      "rio": "Your time in Rio",
+      "lives": "I live here",
+      "visiting": "I'm visiting",
+      "start": "Arriving",
+      "end": "Leaving",
+      "funFact": "Fun fact",
+      "instagramHint": "Hidden from the member list. Only revealed in Dating, if you join it.",
+      "photo": "Photo",
+      "addPhoto": "Add a photo",
+      "changePhoto": "Change photo",
+      "removePhoto": "Remove",
+      "dating": "Join Dating",
+      "datingHint": "Other Dating members can see your profile, including your orientation. You choose who gets your Instagram.",
+      "consent": "I'm 18 or older, this is my own Instagram, and I agree to my intro being shown on this public page.",
+      "submit": "Send my intro",
+      "gender": "I am",
+      "interestedIn": "I'm interested in",
+      "interestedInHint": "Pick one or more. You'll only see people who are also looking for you.",
+      "reveal": "Who gets your Instagram?",
+      "neighborhood": "Neighborhood you're staying in",
+      "neighborhoodHint": "Our meetups are in Zona Sul, starting in Ipanema. We only show the neighborhood, never an address."
+    },
+    "dating": {
+      "pass": "Pass",
+      "like": "Like",
+      "unlocked": "You unlocked {{name}}'s Instagram",
+      "open": "Open Instagram",
+      "keepSwiping": "Keep swiping",
+      "empty": "That's everyone for now. Check back soon.",
+      "yourLikes": "Instagrams you unlocked",
+      "waiting": "Liked! You'll get {{name}}'s Instagram here if they like you back."
+    },
+    "errors": {
+      "server": "Something went wrong. Please try again.",
+      "invalid": "Something went wrong. Please try again.",
+      "name": "Please enter your name.",
+      "age": "You need to be 18 or older to join.",
+      "relationship": "Please choose a relationship status.",
+      "orientation": "Please choose an orientation, or “Prefer not to say”.",
+      "languages": "Pick at least one language.",
+      "fun_fact": "Please add a fun fact.",
+      "instagram": "That doesn't look like an Instagram username.",
+      "rio": "Tell us if you live in Rio or are visiting.",
+      "dates": "Check your dates: leaving must be after arriving, and not in the past.",
+      "photo": "We couldn't use that photo. Try a different one.",
+      "consent": "Please confirm the statement above the button.",
+      "no_intro": "Introduce yourself and join Dating to start swiping.",
+      "pending": "Your intro is waiting for review. You'll appear here once it's approved.",
+      "not_dating": "Your intro doesn't include Dating. Send a new one with Dating switched on to start swiping.",
+      "gone": "This person is no longer in Dating.",
+      "gender": "Please choose your gender.",
+      "interested_in": "Choose who you're interested in.",
+      "reveal": "Choose who gets your Instagram.",
+      "neighborhood": "Please choose a neighborhood, or “Not sure yet”."
+    },
+    "gender": {
+      "woman": "Woman",
+      "man": "Man",
+      "nonbinary": "Non-binary"
+    },
+    "interestedIn": {
+      "woman": "Women",
+      "man": "Men",
+      "nonbinary": "Non-binary people"
+    },
+    "reveal": {
+      "instant": "Anyone who swipes right on me",
+      "match": "Only people I like back"
+    },
+    "neighborhood": {
+      "other": "Somewhere else",
+      "undecided": "Not sure yet"
+    },
+    "distance": {
+      "fromMeetups": "~{{km}} km from {{place}} meetups",
+      "atMeetups": "right by our meetups",
+      "fromYou": "~{{km}} km from you",
+      "sameAsYou": "same neighborhood as you"
+    }
+  }
+}

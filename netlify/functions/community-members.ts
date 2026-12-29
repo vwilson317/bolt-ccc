@@ -1,5 +1,5 @@
 /**
- * community-members — intros, member directory and dating swipes
+ * /api/community — intros, member directory and dating swipes
  *
  *  GET                    Public directory (approved members). Never includes
  *                         Instagram, orientation or whether someone is dating.
@@ -17,7 +17,7 @@
  */
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import type { Handler, HandlerEvent } from '@netlify/functions';
+import type { Config } from '@netlify/functions';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
   GENDERS,
@@ -51,11 +51,8 @@ class ApiError extends Error {
   }
 }
 
-const respond = (statusCode: number, body: unknown) => ({
-  statusCode,
-  headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  body: JSON.stringify(body),
-});
+const respond = (status: number, body: unknown) =>
+  Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 const getDb = (): SupabaseClient => {
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
@@ -115,8 +112,8 @@ type Preferences = Pick<Me, 'gender' | 'interested_in'>;
 const fits = (a: Preferences, b: Preferences) =>
   !!a.gender && !!b.gender && !!a.interested_in?.includes(b.gender) && !!b.interested_in?.includes(a.gender);
 
-const getMe = async (db: SupabaseClient, event: HandlerEvent): Promise<Me | null> => {
-  const token = (event.headers.authorization || '').replace(/^Bearer /, '');
+const getMe = async (db: SupabaseClient, req: Request): Promise<Me | null> => {
+  const token = (req.headers.get('authorization') ?? '').replace(/^Bearer /, '');
   if (!token) return null;
   const { data, error } = await db
     .from('community_members')
@@ -128,8 +125,8 @@ const getMe = async (db: SupabaseClient, event: HandlerEvent): Promise<Me | null
   return data as Me | null;
 };
 
-const requireDater = async (db: SupabaseClient, event: HandlerEvent): Promise<Me> => {
-  const me = await getMe(db, event);
+const requireDater = async (db: SupabaseClient, req: Request): Promise<Me> => {
+  const me = await getMe(db, req);
   if (!me) throw new ApiError(401, 'no_intro');
   if (me.status !== 'approved') throw new ApiError(403, 'pending');
   if (!me.dating_opt_in) throw new ApiError(403, 'not_dating');
@@ -244,8 +241,8 @@ const submitIntro = async (db: SupabaseClient, body: Record<string, unknown>) =>
   return respond(201, { token });
 };
 
-const swipe = async (db: SupabaseClient, event: HandlerEvent, body: Record<string, unknown>) => {
-  const me = await requireDater(db, event);
+const swipe = async (db: SupabaseClient, req: Request, body: Record<string, unknown>) => {
+  const me = await requireDater(db, req);
   const { targetId, direction } = body;
   if (typeof targetId !== 'string' || !UUID_RE.test(targetId) || (direction !== 'left' && direction !== 'right')) {
     throw new ApiError(400, 'invalid');
@@ -282,8 +279,8 @@ const swipe = async (db: SupabaseClient, event: HandlerEvent, body: Record<strin
   return respond(200, likedBack ? { instagram: target.instagram } : { waiting: true });
 };
 
-const getDating = async (db: SupabaseClient, event: HandlerEvent) => {
-  const me = await requireDater(db, event);
+const getDating = async (db: SupabaseClient, req: Request) => {
+  const me = await requireDater(db, req);
   const [people, swipes, likes] = await Promise.all([
     db
       .from('community_members')
@@ -319,14 +316,14 @@ const getDating = async (db: SupabaseClient, event: HandlerEvent) => {
   return respond(200, { deck, unlocked });
 };
 
-const getDirectory = async (db: SupabaseClient, event: HandlerEvent) => {
+const getDirectory = async (db: SupabaseClient, req: Request) => {
   const [members, me] = await Promise.all([
     db
       .from('community_members')
       .select(PUBLIC_COLUMNS)
       .eq('status', 'approved')
       .order('created_at', { ascending: false }),
-    getMe(db, event),
+    getMe(db, req),
   ]);
   if (members.error) throw members.error;
   return respond(200, {
@@ -335,44 +332,39 @@ const getDirectory = async (db: SupabaseClient, event: HandlerEvent) => {
   });
 };
 
-const parseBody = (event: HandlerEvent): Record<string, unknown> => {
-  try {
-    const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString() : event.body;
-    const body = JSON.parse(raw || '');
-    if (body && typeof body === 'object') return body;
-  } catch {
-    // fall through
+const handle = async (req: Request) => {
+  if (req.method === 'GET') {
+    const db = getDb();
+    return new URL(req.url).searchParams.get('view') === 'dating' ? getDating(db, req) : getDirectory(db, req);
   }
+  if (req.method === 'DELETE') {
+    const db = getDb();
+    const me = await getMe(db, req);
+    if (!me) throw new ApiError(401, 'no_intro');
+    await deletePhoto(me.photo_key);
+    const { error } = await db.from('community_members').delete().eq('id', me.id);
+    if (error) throw error;
+    return respond(200, {});
+  }
+  const body = await req.json().catch(() => null);
+  if (body?.action === 'submit') return submitIntro(getDb(), body);
+  if (body?.action === 'swipe') return swipe(getDb(), req, body);
   throw new ApiError(400, 'invalid');
 };
 
-export const handler: Handler = async (event) => {
+export default async (req: Request) => {
   try {
-    if (event.httpMethod === 'GET') {
-      const db = getDb();
-      return event.queryStringParameters?.view === 'dating'
-        ? await getDating(db, event)
-        : await getDirectory(db, event);
-    }
-    if (event.httpMethod === 'POST') {
-      const body = parseBody(event);
-      if (body.action === 'submit') return await submitIntro(getDb(), body);
-      if (body.action === 'swipe') return await swipe(getDb(), event, body);
-      throw new ApiError(400, 'invalid');
-    }
-    if (event.httpMethod === 'DELETE') {
-      const db = getDb();
-      const me = await getMe(db, event);
-      if (!me) throw new ApiError(401, 'no_intro');
-      await deletePhoto(me.photo_key);
-      const { error } = await db.from('community_members').delete().eq('id', me.id);
-      if (error) throw error;
-      return respond(200, {});
-    }
-    return respond(405, { error: 'invalid' });
+    return await handle(req);
   } catch (error) {
     if (error instanceof ApiError) return respond(error.statusCode, { error: error.code });
     console.error('community-members error:', error);
     return respond(500, { error: 'server' });
   }
+};
+
+export const config: Config = {
+  path: '/api/community',
+  method: ['GET', 'POST', 'DELETE'],
+  // Per visitor: plenty for fast swiping, too few to flood or scrape
+  rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };
