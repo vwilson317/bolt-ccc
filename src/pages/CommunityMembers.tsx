@@ -32,16 +32,16 @@ const CommunityMembers: React.FC = () => {
   const { view } = useParams();
   const navigate = useNavigate();
   const [data, setData] = useState<{ members: CommunityMember[]; me: Me | null } | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(
     () =>
       fetchDirectory()
         .then((directory) => {
           setData(directory);
-          setFailed(false);
+          setError(null);
         })
-        .catch(() => setFailed(true)),
+        .catch((err) => setError(errorCode(err))),
     []
   );
 
@@ -112,10 +112,10 @@ const CommunityMembers: React.FC = () => {
 
   const renderContent = () => {
     if (view === 'join') return <IntroForm onSubmitted={handleSubmitted} />;
-    if (failed) {
+    if (error) {
       return (
         <Notice action={<button type="button" onClick={load} className={buttonClass}>{t('community.retry')}</button>}>
-          {t('community.errors.server')}
+          {t(`community.errors.${error}`)}
         </Notice>
       );
     }

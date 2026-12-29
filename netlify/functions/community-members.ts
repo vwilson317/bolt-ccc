@@ -12,13 +12,15 @@
  *
  * Members authenticate with `Authorization: Bearer <token>`; only a hash is stored.
  *
- * Env: SUPABASE_URL (or VITE_SUPABASE_URL), SUPABASE_SERVICE_ROLE_KEY, and the
- * VITE_CLOUDFLARE_* R2 variables that cloudflare-upload already uses (photos).
+ * Env: SUPABASE_SERVICE_ROLE_KEY, a Supabase URL (see netlify/lib/supabaseAdmin.ts for
+ * the accepted names), and the VITE_CLOUDFLARE_* R2 variables that cloudflare-upload
+ * already uses (photos).
  */
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import type { Config } from '@netlify/functions';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { createServiceClient, diagnose } from '../lib/supabaseAdmin';
 import {
   GENDERS,
   INSTAGRAM_REVEALS,
@@ -53,13 +55,6 @@ class ApiError extends Error {
 
 const respond = (status: number, body: unknown) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
-
-const getDb = (): SupabaseClient => {
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY.');
-  return createClient(url, key, { auth: { persistSession: false } });
-};
 
 const getBucket = () => ({
   bucket: process.env.VITE_CLOUDFLARE_R2_BUCKET_NAME || '',
@@ -218,7 +213,7 @@ const purgeRetired = async (db: SupabaseClient) => {
       await db.from('community_members').delete().eq('id', row.id);
     }
   } catch (error) {
-    console.error('community-members purge failed:', error);
+    console.error('community-members purge failed:', diagnose(error).log);
   }
 };
 
@@ -346,11 +341,11 @@ const getDirectory = async (db: SupabaseClient, req: Request) => {
 
 const handle = async (req: Request) => {
   if (req.method === 'GET') {
-    const db = getDb();
+    const db = createServiceClient();
     return new URL(req.url).searchParams.get('view') === 'dating' ? getDating(db, req) : getDirectory(db, req);
   }
   if (req.method === 'DELETE') {
-    const db = getDb();
+    const db = createServiceClient();
     const me = await getMe(db, req);
     if (!me) throw new ApiError(401, 'no_intro');
     await deletePhoto(me.photo_key);
@@ -359,8 +354,8 @@ const handle = async (req: Request) => {
     return respond(200, {});
   }
   const body = await req.json().catch(() => null);
-  if (body?.action === 'submit') return submitIntro(getDb(), body);
-  if (body?.action === 'swipe') return swipe(getDb(), req, body);
+  if (body?.action === 'submit') return submitIntro(createServiceClient(), body);
+  if (body?.action === 'swipe') return swipe(createServiceClient(), req, body);
   throw new ApiError(400, 'invalid');
 };
 
@@ -369,8 +364,10 @@ export default async (req: Request) => {
     return await handle(req);
   } catch (error) {
     if (error instanceof ApiError) return respond(error.statusCode, { error: error.code });
-    console.error('community-members error:', error);
-    return respond(500, { error: 'server' });
+    // The log says what to fix; visitors only learn that the page is unavailable.
+    const { isSetup, log } = diagnose(error);
+    console.error('community-members error:', log);
+    return isSetup ? respond(503, { error: 'unavailable' }) : respond(500, { error: 'server' });
   }
 };
 
