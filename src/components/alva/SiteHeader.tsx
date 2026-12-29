@@ -2,10 +2,11 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_URL, handleCTAClick } from '../../lib/alva';
+import SiteMenu from './SiteMenu';
 
 interface SiteHeaderProps {
-  /** 'minimal' — just the wordmark (used on the landing page hero).
-   *  'full' — wordmark + Home/Blog nav + WhatsApp CTA (used on blog pages). */
+  /** 'minimal' — wordmark + menu (used on the landing page hero).
+   *  'full' — wordmark + Home/Blog nav + WhatsApp CTA + menu (used on blog pages). */
   variant?: 'minimal' | 'full';
 }
 
@@ -36,16 +37,20 @@ const SiteHeader: React.FC<SiteHeaderProps> = ({ variant = 'minimal' }) => {
             </Link>
           </nav>
 
-          <button
-            type="button"
-            onClick={() => handleCTAClick('header_whatsapp', 'Join us on WhatsApp', location.pathname, WHATSAPP_URL)}
-            className="inline-flex flex-shrink-0 items-center gap-2 rounded-full bg-beach-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-beach-500/30 transition-transform active:scale-95 sm:hover:scale-105"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span className="hidden sm:inline">Join us on WhatsApp</span>
-          </button>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => handleCTAClick('header_whatsapp', 'Join us on WhatsApp', location.pathname, WHATSAPP_URL)}
+              className="inline-flex flex-shrink-0 items-center gap-2 rounded-full bg-beach-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-beach-500/30 transition-transform active:scale-95 sm:hover:scale-105"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span className="hidden sm:inline">Join us on WhatsApp</span>
+            </button>
+            <SiteMenu />
+          </div>
         </>
       )}
+      {variant === 'minimal' && <SiteMenu />}
     </header>
   );
 };

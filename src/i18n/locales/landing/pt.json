@@ -18,6 +18,17 @@
     "heading": "Acompanhe",
     "body": "Veja onde vamos montar a próxima estrutura, fotos do nascer do sol e atualizações de horário."
   },
+  "menu": {
+    "title": "Menu",
+    "open": "Abrir menu",
+    "close": "Fechar menu",
+    "home": "Início",
+    "tickets": "Ingressos do Réveillon",
+    "raffle": "Sorteio de ingressos",
+    "members": "Membros",
+    "dating": "Paquera",
+    "faq": "Perguntas frequentes"
+  },
   "footer": {
     "location": "Rio de Janeiro",
     "whatsapp": "WhatsApp",

@@ -18,6 +18,17 @@
     "heading": "Follow along",
     "body": "See where we set up next, sunrise photos, and schedule updates."
   },
+  "menu": {
+    "title": "Menu",
+    "open": "Open menu",
+    "close": "Close menu",
+    "home": "Home",
+    "tickets": "Réveillon tickets",
+    "raffle": "Win a ticket",
+    "members": "Members",
+    "dating": "Dating",
+    "faq": "FAQ"
+  },
   "footer": {
     "location": "Rio de Janeiro",
     "whatsapp": "WhatsApp",

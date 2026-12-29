@@ -18,6 +18,17 @@
     "heading": "Síguenos",
     "body": "Mira dónde montamos la próxima parada, fotos del amanecer y actualizaciones de horario."
   },
+  "menu": {
+    "title": "Menú",
+    "open": "Abrir menú",
+    "close": "Cerrar menú",
+    "home": "Inicio",
+    "tickets": "Entradas de Réveillon",
+    "raffle": "Sorteo de entradas",
+    "members": "Miembros",
+    "dating": "Citas",
+    "faq": "Preguntas frecuentes"
+  },
   "footer": {
     "location": "Río de Janeiro",
     "whatsapp": "WhatsApp",
