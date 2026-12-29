@@ -941,9 +941,13 @@
       "changePhoto": "Trocar foto",
       "removePhoto": "Remover",
       "dating": "Participar da Paquera",
-      "datingHint": "Quem participa da Paquera verá seu perfil, incluindo sua orientação. Quem deslizar para a direita em você recebe seu Instagram.",
+      "datingHint": "Quem participa da Paquera pode ver seu perfil, incluindo sua orientação. Você escolhe quem recebe seu Instagram.",
       "consent": "Tenho 18 anos ou mais, este Instagram é meu e aceito que minha apresentação apareça nesta página pública.",
-      "submit": "Enviar apresentação"
+      "submit": "Enviar apresentação",
+      "gender": "Eu sou",
+      "interestedIn": "Tenho interesse em",
+      "interestedInHint": "Escolha uma ou mais opções. Você só verá quem também procura alguém como você.",
+      "reveal": "Quem recebe seu Instagram?"
     },
     "dating": {
       "pass": "Passar",
@@ -952,7 +956,8 @@
       "open": "Abrir Instagram",
       "keepSwiping": "Continuar",
       "empty": "Por enquanto é só. Volte em breve.",
-      "yourLikes": "Instagrams desbloqueados"
+      "yourLikes": "Instagrams desbloqueados",
+      "waiting": "Curtida enviada! O Instagram de {{name}} aparece aqui se a curtida for recíproca."
     },
     "errors": {
       "server": "Algo deu errado. Tente de novo.",
@@ -971,7 +976,24 @@
       "no_intro": "Apresente-se e participe da Paquera para começar.",
       "pending": "Sua apresentação está em revisão. Ela aparecerá aqui quando for aprovada.",
       "not_dating": "Sua apresentação não inclui a Paquera. Envie uma nova com a Paquera ativada para começar.",
-      "gone": "Essa pessoa não está mais na Paquera."
+      "gone": "Essa pessoa não está mais na Paquera.",
+      "gender": "Escolha seu gênero.",
+      "interested_in": "Escolha por quem você tem interesse.",
+      "reveal": "Escolha quem recebe seu Instagram."
+    },
+    "gender": {
+      "woman": "Mulher",
+      "man": "Homem",
+      "nonbinary": "Pessoa não binária"
+    },
+    "interestedIn": {
+      "woman": "Mulheres",
+      "man": "Homens",
+      "nonbinary": "Pessoas não binárias"
+    },
+    "reveal": {
+      "instant": "Qualquer pessoa que me curtir",
+      "match": "Só quem eu curtir de volta"
     }
   }
 }

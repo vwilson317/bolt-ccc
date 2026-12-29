@@ -929,9 +929,13 @@
       "changePhoto": "Cambiar foto",
       "removePhoto": "Quitar",
       "dating": "Participar en Citas",
-      "datingHint": "Quienes participan en Citas verán tu perfil, incluida tu orientación. Quien deslice a la derecha en tu perfil recibe tu Instagram.",
+      "datingHint": "Quienes participan en Citas pueden ver tu perfil, incluida tu orientación. Tú eliges quién recibe tu Instagram.",
       "consent": "Tengo 18 años o más, este Instagram es mío y acepto que mi presentación aparezca en esta página pública.",
-      "submit": "Enviar presentación"
+      "submit": "Enviar presentación",
+      "gender": "Soy",
+      "interestedIn": "Me interesan",
+      "interestedInHint": "Elige una o más opciones. Solo verás a quienes también buscan a alguien como tú.",
+      "reveal": "¿Quién recibe tu Instagram?"
     },
     "dating": {
       "pass": "Pasar",
@@ -940,7 +944,8 @@
       "open": "Abrir Instagram",
       "keepSwiping": "Seguir",
       "empty": "Eso es todo por ahora. Vuelve pronto.",
-      "yourLikes": "Instagrams desbloqueados"
+      "yourLikes": "Instagrams desbloqueados",
+      "waiting": "¡Like enviado! El Instagram de {{name}} aparecerá aquí si el like es mutuo."
     },
     "errors": {
       "server": "Algo salió mal. Inténtalo de nuevo.",
@@ -959,7 +964,24 @@
       "no_intro": "Preséntate y participa en Citas para empezar.",
       "pending": "Tu presentación está en revisión. Aparecerá aquí cuando se apruebe.",
       "not_dating": "Tu presentación no incluye Citas. Envía una nueva con Citas activado para empezar.",
-      "gone": "Esta persona ya no está en Citas."
+      "gone": "Esta persona ya no está en Citas.",
+      "gender": "Elige tu género.",
+      "interested_in": "Elige quién te interesa.",
+      "reveal": "Elige quién recibe tu Instagram."
+    },
+    "gender": {
+      "woman": "Mujer",
+      "man": "Hombre",
+      "nonbinary": "Persona no binaria"
+    },
+    "interestedIn": {
+      "woman": "Mujeres",
+      "man": "Hombres",
+      "nonbinary": "Personas no binarias"
+    },
+    "reveal": {
+      "instant": "Cualquiera que me dé like",
+      "match": "Solo quien me guste también"
     }
   }
 }

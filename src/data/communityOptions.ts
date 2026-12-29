@@ -20,6 +20,11 @@ export const ORIENTATIONS = [
   'private',
 ] as const;
 
+export const GENDERS = ['woman', 'man', 'nonbinary'] as const;
+
+/** Who gets a dater's Instagram: anyone who swipes right on them, or only mutual likes. */
+export const INSTAGRAM_REVEALS = ['instant', 'match'] as const;
+
 export const SPOKEN_LANGUAGES = [
   { code: 'pt', flag: '🇧🇷', name: 'Português' },
   { code: 'en', flag: '🇺🇸', name: 'English' },

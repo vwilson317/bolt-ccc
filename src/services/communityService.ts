@@ -44,6 +44,9 @@ export interface IntroInput {
   visitStart: string;
   visitEnd: string;
   datingOptIn: boolean;
+  gender: string;
+  interestedIn: string[];
+  instagramReveal: string;
   consent: boolean;
   website: string;
 }
@@ -110,7 +113,7 @@ export const submitIntro = async (intro: IntroInput) => {
 };
 
 export const sendSwipe = (targetId: string, direction: 'left' | 'right') =>
-  request<{ instagram?: string }>('POST', '', { action: 'swipe', targetId, direction });
+  request<{ instagram?: string; waiting?: boolean }>('POST', '', { action: 'swipe', targetId, direction });
 
 export const deleteIntro = async () => {
   await request('DELETE');

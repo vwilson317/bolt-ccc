@@ -936,9 +936,13 @@
       "changePhoto": "Change photo",
       "removePhoto": "Remove",
       "dating": "Join Dating",
-      "datingHint": "Other Dating members will see your profile, including your orientation. Anyone who swipes right on you gets your Instagram.",
+      "datingHint": "Other Dating members can see your profile, including your orientation. You choose who gets your Instagram.",
       "consent": "I'm 18 or older, this is my own Instagram, and I agree to my intro being shown on this public page.",
-      "submit": "Send my intro"
+      "submit": "Send my intro",
+      "gender": "I am",
+      "interestedIn": "I'm interested in",
+      "interestedInHint": "Pick one or more. You'll only see people who are also looking for you.",
+      "reveal": "Who gets your Instagram?"
     },
     "dating": {
       "pass": "Pass",
@@ -947,7 +951,8 @@
       "open": "Open Instagram",
       "keepSwiping": "Keep swiping",
       "empty": "That's everyone for now. Check back soon.",
-      "yourLikes": "Instagrams you unlocked"
+      "yourLikes": "Instagrams you unlocked",
+      "waiting": "Liked! You'll get {{name}}'s Instagram here if they like you back."
     },
     "errors": {
       "server": "Something went wrong. Please try again.",
@@ -966,7 +971,24 @@
       "no_intro": "Introduce yourself and join Dating to start swiping.",
       "pending": "Your intro is waiting for review. You'll appear here once it's approved.",
       "not_dating": "Your intro doesn't include Dating. Send a new one with Dating switched on to start swiping.",
-      "gone": "This person is no longer in Dating."
+      "gone": "This person is no longer in Dating.",
+      "gender": "Please choose your gender.",
+      "interested_in": "Choose who you're interested in.",
+      "reveal": "Choose who gets your Instagram."
+    },
+    "gender": {
+      "woman": "Woman",
+      "man": "Man",
+      "nonbinary": "Non-binary"
+    },
+    "interestedIn": {
+      "woman": "Women",
+      "man": "Men",
+      "nonbinary": "Non-binary people"
+    },
+    "reveal": {
+      "instant": "Anyone who swipes right on me",
+      "match": "Only people I like back"
     }
   }
 }

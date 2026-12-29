@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Camera, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
+  GENDERS,
+  INSTAGRAM_REVEALS,
   MAX_AGE,
   MAX_FUN_FACT,
   MAX_NAME,
@@ -41,6 +43,9 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
   const [rioStatus, setRioStatus] = useState<'lives' | 'visiting' | null>(null);
   const [photo, setPhoto] = useState<string | null>(null);
   const [datingOptIn, setDatingOptIn] = useState(false);
+  const [gender, setGender] = useState('');
+  const [interestedIn, setInterestedIn] = useState<string[]>([]);
+  const [instagramReveal, setInstagramReveal] = useState('');
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,8 +57,8 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
       setForm((current) => ({ ...current, [key]: e.target.value })),
   });
 
-  const toggleLanguage = (code: string) =>
-    setLanguages((current) => (current.includes(code) ? current.filter((c) => c !== code) : [...current, code]));
+  const toggle = (value: string) => (current: string[]) =>
+    current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
 
   const handlePhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -77,11 +82,27 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
     if (!rioStatus) return setError('rio');
     if (rioStatus === 'visiting' && (form.visitStart > form.visitEnd || form.visitEnd < today)) return setError('dates');
     if (!normalizeInstagram(form.instagram)) return setError('instagram');
+    if (datingOptIn) {
+      if (!gender) return setError('gender');
+      if (!interestedIn.length) return setError('interested_in');
+      if (!instagramReveal) return setError('reveal');
+    }
 
     setBusy(true);
     setError(null);
     try {
-      await submitIntro({ ...form, age: Number(form.age), languages, photo, rioStatus, datingOptIn, consent });
+      await submitIntro({
+        ...form,
+        age: Number(form.age),
+        languages,
+        photo,
+        rioStatus,
+        datingOptIn,
+        gender,
+        interestedIn,
+        instagramReveal,
+        consent,
+      });
       onSubmitted();
     } catch (err) {
       setError(errorCode(err));
@@ -139,7 +160,7 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
               key={l.code}
               type="button"
               aria-pressed={languages.includes(l.code)}
-              onClick={() => toggleLanguage(l.code)}
+              onClick={() => setLanguages(toggle(l.code))}
               className={toggleClass(languages.includes(l.code))}
             >
               <span aria-hidden="true">{l.flag}</span> {l.name}
@@ -218,6 +239,41 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
             <span className="text-sm text-gray-700">{t('community.form.datingHint')}</span>
           </span>
         </label>
+        {datingOptIn && (
+          <div className="space-y-5 rounded-xl border border-beach-200 p-4">
+            <fieldset>
+              <legend className={labelClass}>{t('community.form.gender')}</legend>
+              <div className="flex flex-wrap gap-2">
+                {GENDERS.map((value) => (
+                  <button key={value} type="button" aria-pressed={gender === value} onClick={() => setGender(value)} className={toggleClass(gender === value)}>
+                    {t(`community.gender.${value}`)}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend className={labelClass}>{t('community.form.interestedIn')}</legend>
+              <div className="flex flex-wrap gap-2">
+                {GENDERS.map((value) => (
+                  <button key={value} type="button" aria-pressed={interestedIn.includes(value)} onClick={() => setInterestedIn(toggle(value))} className={toggleClass(interestedIn.includes(value))}>
+                    {t(`community.interestedIn.${value}`)}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-1 text-xs text-gray-500">{t('community.form.interestedInHint')}</p>
+            </fieldset>
+            <fieldset>
+              <legend className={labelClass}>{t('community.form.reveal')}</legend>
+              <div className="grid gap-2">
+                {INSTAGRAM_REVEALS.map((value) => (
+                  <button key={value} type="button" aria-pressed={instagramReveal === value} onClick={() => setInstagramReveal(value)} className={`text-left ${toggleClass(instagramReveal === value)}`}>
+                    {t(`community.reveal.${value}`)}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+        )}
         <label className="flex cursor-pointer gap-3 px-4 text-sm text-gray-700">
           <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-beach-600" />
           {t('community.form.consent')}

@@ -146,12 +146,14 @@ const DatingDeck: React.FC = () => {
   const handleSwipe = async (profile: DatingProfile, direction: 'left' | 'right') => {
     setSaving(true);
     try {
-      const { instagram } = await sendSwipe(profile.id, direction);
+      const { instagram, waiting } = await sendSwipe(profile.id, direction);
       setDeck((current) => current && current.filter((p) => p.id !== profile.id));
       if (instagram) {
         const match = { ...profile, instagram };
         setUnlocked((current) => [match, ...current]);
         setRevealed(match);
+      } else if (waiting) {
+        toast.success(t('community.dating.waiting', { name: profile.name }));
       }
     } catch (err) {
       const code = errorCode(err);

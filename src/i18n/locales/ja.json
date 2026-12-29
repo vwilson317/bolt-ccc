@@ -516,9 +516,13 @@
       "changePhoto": "写真を変更",
       "removePhoto": "削除",
       "dating": "デートに参加する",
-      "datingHint": "デート参加者に、性的指向を含むプロフィールが表示されます。あなたを右スワイプした人にInstagramが公開されます。",
+      "datingHint": "デート参加者は、性的指向を含むあなたのプロフィールを見られます。Instagramを公開する相手は自分で選べます。",
       "consent": "18歳以上で、このInstagramは自分のものであり、この公開ページに自己紹介が掲載されることに同意します。",
-      "submit": "送信する"
+      "submit": "送信する",
+      "gender": "性別",
+      "interestedIn": "興味のある相手",
+      "interestedInHint": "複数選択できます。お互いの希望が合う人だけが表示されます。",
+      "reveal": "Instagramを誰に公開しますか?"
     },
     "dating": {
       "pass": "スキップ",
@@ -527,7 +531,8 @@
       "open": "Instagramを開く",
       "keepSwiping": "続ける",
       "empty": "今のところ以上です。また見に来てください。",
-      "yourLikes": "公開されたInstagram"
+      "yourLikes": "公開されたInstagram",
+      "waiting": "いいねしました!{{name}}さんからもいいねが来ると、ここにInstagramが表示されます。"
     },
     "errors": {
       "server": "エラーが発生しました。もう一度お試しください。",
@@ -546,7 +551,24 @@
       "no_intro": "自己紹介をしてデートに参加すると、スワイプを始められます。",
       "pending": "自己紹介は確認待ちです。承認されるとここに表示されます。",
       "not_dating": "自己紹介でデートが選択されていません。デートをオンにして再送信してください。",
-      "gone": "この方はもうデートに参加していません。"
+      "gone": "この方はもうデートに参加していません。",
+      "gender": "性別を選択してください。",
+      "interested_in": "興味のある相手を選択してください。",
+      "reveal": "Instagramを公開する相手を選択してください。"
+    },
+    "gender": {
+      "woman": "女性",
+      "man": "男性",
+      "nonbinary": "ノンバイナリー"
+    },
+    "interestedIn": {
+      "woman": "女性",
+      "man": "男性",
+      "nonbinary": "ノンバイナリーの人"
+    },
+    "reveal": {
+      "instant": "自分を右スワイプした人全員",
+      "match": "お互いにいいねした人だけ"
     }
   }
 }

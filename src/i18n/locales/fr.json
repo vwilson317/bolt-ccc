@@ -940,9 +940,13 @@
       "changePhoto": "Changer la photo",
       "removePhoto": "Retirer",
       "dating": "Participer aux Rencontres",
-      "datingHint": "Les participants verront votre profil, y compris votre orientation. Toute personne qui vous swipe à droite obtient votre Instagram.",
+      "datingHint": "Les participants peuvent voir votre profil, y compris votre orientation. Vous choisissez qui reçoit votre Instagram.",
       "consent": "J'ai 18 ans ou plus, cet Instagram est le mien et j'accepte que ma présentation figure sur cette page publique.",
-      "submit": "Envoyer ma présentation"
+      "submit": "Envoyer ma présentation",
+      "gender": "Je suis",
+      "interestedIn": "Je m'intéresse à",
+      "interestedInHint": "Un ou plusieurs choix. Vous ne verrez que les personnes qui cherchent aussi quelqu'un comme vous.",
+      "reveal": "Qui reçoit votre Instagram ?"
     },
     "dating": {
       "pass": "Passer",
@@ -951,7 +955,8 @@
       "open": "Ouvrir Instagram",
       "keepSwiping": "Continuer",
       "empty": "C'est tout pour l'instant. Revenez bientôt.",
-      "yourLikes": "Instagrams débloqués"
+      "yourLikes": "Instagrams débloqués",
+      "waiting": "Like envoyé ! L'Instagram de {{name}} apparaîtra ici si le like est réciproque."
     },
     "errors": {
       "server": "Une erreur est survenue. Réessayez.",
@@ -970,7 +975,24 @@
       "no_intro": "Présentez-vous et participez aux Rencontres pour commencer.",
       "pending": "Votre présentation est en cours de relecture. Elle apparaîtra ici une fois approuvée.",
       "not_dating": "Votre présentation n'inclut pas les Rencontres. Envoyez-en une nouvelle avec cette option pour commencer.",
-      "gone": "Cette personne ne participe plus aux Rencontres."
+      "gone": "Cette personne ne participe plus aux Rencontres.",
+      "gender": "Choisissez votre genre.",
+      "interested_in": "Choisissez qui vous intéresse.",
+      "reveal": "Choisissez qui reçoit votre Instagram."
+    },
+    "gender": {
+      "woman": "Une femme",
+      "man": "Un homme",
+      "nonbinary": "Une personne non binaire"
+    },
+    "interestedIn": {
+      "woman": "Les femmes",
+      "man": "Les hommes",
+      "nonbinary": "Les personnes non binaires"
+    },
+    "reveal": {
+      "instant": "Toute personne qui me like",
+      "match": "Seulement si le like est réciproque"
     }
   }
 }
