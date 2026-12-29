@@ -18,6 +18,7 @@ import {
 } from '../../data/communityOptions';
 import { errorCode, preparePhoto, submitIntro } from '../../services/communityService';
 import { trackEvent } from '../../services/posthogAnalyticsService';
+import { introPrefill } from '../../utils/introPrefill';
 
 // Only ever send anonymous facts here: no names, handles, orientation or dating preferences.
 const track = (name: string, extra: Record<string, unknown> = {}) =>
@@ -42,18 +43,18 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
     track('community_intro_started');
   };
   const [form, setForm] = useState({
-    name: '',
-    age: '',
-    relationshipStatus: '',
+    name: introPrefill?.name ?? '',
+    age: introPrefill?.age ?? '',
+    relationshipStatus: introPrefill?.relationshipStatus ?? '',
     orientation: '',
-    funFact: '',
-    instagram: '',
+    funFact: introPrefill?.funFact ?? '',
+    instagram: introPrefill?.instagram ?? '',
     visitStart: '',
     visitEnd: '',
-    neighborhood: '',
+    neighborhood: introPrefill?.neighborhood ?? '',
     website: '',
   });
-  const [languages, setLanguages] = useState<string[]>([]);
+  const [languages, setLanguages] = useState<string[]>(introPrefill?.languages ?? []);
   const [rioStatus, setRioStatus] = useState<'lives' | 'visiting' | null>(null);
   const [photo, setPhoto] = useState<string | null>(null);
   const [datingOptIn, setDatingOptIn] = useState(false);
@@ -121,6 +122,7 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
         interestedIn,
         instagramReveal,
         consent,
+        importKey: introPrefill?.key,
       });
       track('community_intro_submitted', { joined_dating: datingOptIn, has_photo: !!photo, rio_status: rioStatus });
       onSubmitted();
@@ -134,6 +136,9 @@ const IntroForm: React.FC<{ onSubmitted: () => void }> = ({ onSubmitted }) => {
 
   return (
     <form onSubmit={handleSubmit} onFocus={handleStart} className="ph-no-capture sentry-block mx-auto max-w-lg space-y-6">
+      {introPrefill && (
+        <p className="rounded-2xl bg-white p-4 text-sm">{t('community.form.prefilled')}</p>
+      )}
       <div className="grid grid-cols-[1fr_6rem] gap-3">
         <div>
           <label htmlFor="intro-name" className={labelClass}>{t('community.form.name')}</label>

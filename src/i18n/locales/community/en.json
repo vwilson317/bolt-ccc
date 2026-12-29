@@ -72,7 +72,8 @@
       "interestedInHint": "Pick one or more. You'll only see people who are also looking for you.",
       "reveal": "Who gets your Instagram?",
       "neighborhood": "Neighborhood you're staying in",
-      "neighborhoodHint": "Our meetups are in Zona Sul, starting in Ipanema. We only show the neighborhood, never an address."
+      "neighborhoodHint": "Our meetups are in Zona Sul, starting in Ipanema. We only show the neighborhood, never an address.",
+      "prefilled": "We started this with what you shared in the group. Check it, change anything you like and fill in the rest. Once we approve it, it replaces your current profile."
     },
     "dating": {
       "pass": "Pass",

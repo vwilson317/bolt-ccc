@@ -74,7 +74,8 @@
       "interestedInHint": "Elige una o más opciones. Solo verás a quienes también buscan a alguien como tú.",
       "reveal": "¿Quién recibe tu Instagram?",
       "neighborhood": "Barrio donde te quedas",
-      "neighborhoodHint": "Nuestros encuentros son en la Zona Sul, empezando por Ipanema. Solo mostramos el barrio, nunca la dirección."
+      "neighborhoodHint": "Nuestros encuentros son en la Zona Sul, empezando por Ipanema. Solo mostramos el barrio, nunca la dirección.",
+      "prefilled": "Empezamos con lo que compartiste en el grupo. Revísalo, cambia lo que quieras y completa el resto. Cuando lo aprobemos, reemplazará tu perfil actual."
     },
     "dating": {
       "pass": "Pasar",

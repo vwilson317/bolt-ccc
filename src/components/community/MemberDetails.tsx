@@ -32,6 +32,7 @@ const RIO_STYLES = {
 const RioBadge: React.FC<{ member: CommunityMember }> = ({ member }) => {
   const { t, i18n } = useTranslation();
   const rio = getRioTime(member);
+  if (rio.kind === 'unknown') return null;
   const formatDate = (date: string | null) =>
     date
       ? new Date(`${date}T00:00:00Z`).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
@@ -92,19 +93,21 @@ const MemberDetails: React.FC<{ member: CommunityMember; orientation?: string; d
   return (
     <div className="space-y-2.5 p-4">
       <h3 className="break-words font-display text-xl font-bold text-gray-900">
-        {member.name}, {member.age}
+        {[member.name, member.age].filter(Boolean).join(', ')}
       </h3>
       <RioBadge member={member} />
       <Neighborhood member={member} from={distanceFrom} />
       {facts.length > 0 && <p className="text-sm text-gray-600">{facts.join(' · ')}</p>}
-      <ul className="flex flex-wrap gap-1.5">
+      {member.languages.length > 0 && <ul className="flex flex-wrap gap-1.5">
         {SPOKEN_LANGUAGES.filter((l) => member.languages.includes(l.code)).map((l) => (
           <li key={l.code} title={l.name} aria-label={l.name} className="text-xl leading-none">
             {l.flag}
           </li>
         ))}
-      </ul>
-      <p className="break-words text-sm leading-relaxed text-gray-700">{member.fun_fact}</p>
+      </ul>}
+      {member.fun_fact && (
+        <p className="break-words text-sm leading-relaxed text-gray-700">{member.fun_fact}</p>
+      )}
     </div>
   );
 };

@@ -127,15 +127,17 @@ export type RioTime =
   | { kind: 'lives' }
   | { kind: 'here'; days: number }
   | { kind: 'upcoming'; days: number }
-  | { kind: 'past' };
+  | { kind: 'past' }
+  | { kind: 'unknown' };
 
 const DAY_MS = 86_400_000;
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
 
 export const getRioTime = (
-  member: { rio_status: 'lives' | 'visiting'; visit_start: string | null; visit_end: string | null },
+  member: { rio_status: 'lives' | 'visiting' | null; visit_start: string | null; visit_end: string | null },
   today = todayInRio()
 ): RioTime => {
+  if (!member.rio_status) return { kind: 'unknown' };
   if (member.rio_status === 'lives' || !member.visit_start || !member.visit_end) return { kind: 'lives' };
   if (today < member.visit_start) return { kind: 'upcoming', days: daysBetween(today, member.visit_start) };
   if (today > member.visit_end) return { kind: 'past' };

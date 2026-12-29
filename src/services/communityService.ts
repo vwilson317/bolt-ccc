@@ -6,12 +6,13 @@ const TOKEN_KEY = 'ccc_community_token';
 export interface CommunityMember {
   id: string;
   name: string;
-  age: number;
+  /** Null details were missing from an imported intro */
+  age: number | null;
   relationship_status: RelationshipStatus;
   languages: string[];
-  fun_fact: string;
+  fun_fact: string | null;
   photo_url: string | null;
-  rio_status: 'lives' | 'visiting';
+  rio_status: 'lives' | 'visiting' | null;
   visit_start: string | null;
   visit_end: string | null;
   neighborhood: string | null;
@@ -51,6 +52,8 @@ export interface IntroInput {
   interestedIn: string[];
   instagramReveal: string;
   consent: boolean;
+  /** Token of the imported intro this one updates, from a personal link */
+  importKey?: string;
   website: string;
 }
 
@@ -82,6 +85,11 @@ const setToken = (token: string | null) => {
   } catch {
     // memoryToken covers this visit
   }
+};
+
+/** Signs in from a personal link, unless this device already belongs to a member. */
+export const adoptToken = (token: string) => {
+  if (!getToken()) setToken(token);
 };
 
 const request = async <T>(method: string, query = '', body?: unknown): Promise<T> => {

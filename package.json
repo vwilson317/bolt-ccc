@@ -78,6 +78,7 @@
     "gray-matter": "^4.0.3",
     "marked": "^18.0.5",
     "postcss": "^8.5.16",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.3.2",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",

@@ -15,7 +15,7 @@ import '../i18n/community';
 import { deleteIntro, errorCode, fetchDirectory, type CommunityMember, type Me } from '../services/communityService';
 import { trackCTAClick, trackEvent } from '../services/posthogAnalyticsService';
 
-const RIO_ORDER = { lives: 0, here: 0, upcoming: 1, past: 2 };
+const RIO_ORDER = { lives: 0, here: 0, upcoming: 1, unknown: 2, past: 3 };
 const buttonClass =
   'inline-block rounded-2xl bg-pink-600 px-6 py-3.5 font-bold text-white transition-colors hover:bg-pink-700';
 

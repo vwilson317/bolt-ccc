@@ -52,3 +52,6 @@ stitch_flow_global_community/events_calendar_desktop_updated/code.html
 stitch_flow_global_community/events_calendar_desktop_updated/screen.png
 stitch_flow_global_community/events_calendar_mobile/code.html
 stitch_flow_global_community/events_calendar_mobile/screen.png
+
+# Personal data from scripts/import-community-intros.ts (this repo is public)
+community-import/
