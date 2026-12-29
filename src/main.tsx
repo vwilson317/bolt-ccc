@@ -1,3 +1,4 @@
+import './utils/introPrefill'; // first: takes personal details out of the address
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';

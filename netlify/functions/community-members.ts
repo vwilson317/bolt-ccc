@@ -230,9 +230,21 @@ const submitIntro = async (db: SupabaseClient, body: Record<string, unknown>) =>
   const photoKey = typeof body.photo === 'string' && body.photo ? await uploadPhoto(body.photo) : null;
   const token = randomBytes(32).toString('hex');
 
+  // From a personal link: once approved, this intro takes the place of the imported one.
+  let replaces: string | null = null;
+  if (typeof body.importKey === 'string' && body.importKey) {
+    const { data } = await db
+      .from('community_members')
+      .select('id')
+      .eq('token_hash', hashToken(body.importKey))
+      .not('import_key', 'is', null)
+      .maybeSingle();
+    replaces = data?.id ?? null;
+  }
+
   const { error } = await db
     .from('community_members')
-    .insert({ ...intro, photo_key: photoKey, token_hash: hashToken(token) });
+    .insert({ ...intro, replaces, photo_key: photoKey, token_hash: hashToken(token) });
   if (error) {
     await deletePhoto(photoKey);
     throw error;
