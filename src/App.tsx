@@ -12,6 +12,7 @@ const FreeTicket = lazy(() => import('./pages/FreeTicket'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
+const CommunityMembers = lazy(() => import('./pages/CommunityMembers'));
 const Faq = lazy(() => import('./pages/Faq'));
 const FeedbackInbox = lazy(() => import('./pages/FeedbackInbox'));
 const ReveillonSingles = lazy(() => import('./pages/ReveillonSingles'));
@@ -65,6 +66,7 @@ function AppContent() {
             <Route path="/" element={isEventLive ? <ReveillonSingles /> : <LandingPage />} />
             <Route path="/blog" element={<BlogIndex />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/community/:view?" element={<CommunityMembers />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/reveillon-solteiros" element={<ReveillonSingles />} />
             {/* Ticket raffle, linked from the event page until it closes */}

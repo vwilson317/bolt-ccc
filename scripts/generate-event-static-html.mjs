@@ -101,6 +101,12 @@ writeHtml(
   'Perguntas frequentes: Réveillon e comunidade | Carioca Coastal Club',
   'Tudo sobre o Réveillon Encontro de Solteiros em Ipanema e a comunidade Carioca Coastal Club.'
 );
+writeHtml(
+  `${siteOrigin}/community/`,
+  path.join(distDir, 'community', 'index.html'),
+  'Membros da comunidade | Carioca Coastal Club',
+  'Conheça a galera do clube: quem mora no Rio, quem está na cidade e quem está chegando.'
+);
 // Short-lived raffle page: it has a link preview but stays out of search
 writeHtml(
   `${siteOrigin}/ingresso-gratis/`,
@@ -109,4 +115,4 @@ writeHtml(
   'Siga, compartilhe nosso post no story e convide uma pessoa para o grupo para participar do sorteio. Resultado na quarta, 30/12, às 17h55.',
   '<meta name="robots" content="noindex" />\n'
 );
-console.log('✅ Generated static SEO HTML for /, /reveillon-solteiros, /faq and /ingresso-gratis');
+console.log('✅ Generated static SEO HTML for /, /reveillon-solteiros, /faq, /community and /ingresso-gratis');

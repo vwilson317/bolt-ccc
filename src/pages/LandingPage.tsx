@@ -134,6 +134,10 @@ const LandingPage: React.FC = () => {
               {t('footer.blog')}
             </Link>
             <span className="text-sand-300">·</span>
+            <Link to="/community" className="px-2 hover:text-beach-600">
+              {t('footer.members')}
+            </Link>
+            <span className="text-sand-300">·</span>
             <span className="px-2">
               {t('footer.language')}:{' '}
               {SUPPORTED_LANGUAGES.map((lang, i) => (

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MapPin, Calendar, Clock, Gift, Ticket, Copy, CheckCircle2, MessageCircle, Users, Umbrella, ExternalLink } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
@@ -286,9 +286,11 @@ export default function ReveillonSingles() {
   }, []);
 
   // Links such as /#faq and /reveillon-solteiros#ingresso: the browser can't scroll before this page has loaded
+  // (location.key also covers choosing the same link again from the menu)
+  const location = useLocation();
   useEffect(() => {
-    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-  }, []);
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [location.hash, location.key]);
 
   useEffect(() => {
     const current = getTicketTier(Date.now());

@@ -55,6 +55,11 @@
   status = 200
 
 [[redirects]]
+  from = "/community"
+  to = "/community/index.html"
+  status = 200
+
+[[redirects]]
   from = "/faq"
   to = "/faq/index.html"
   status = 200

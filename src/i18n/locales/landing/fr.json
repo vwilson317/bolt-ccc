@@ -18,11 +18,23 @@
     "heading": "Suivez-nous",
     "body": "Découvrez notre prochain emplacement, des photos du lever du soleil et les mises à jour d'horaires."
   },
+  "menu": {
+    "title": "Menu",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "home": "Accueil",
+    "tickets": "Billets du Réveillon",
+    "raffle": "Gagner un billet",
+    "members": "Membres",
+    "dating": "Rencontres",
+    "faq": "Questions fréquentes"
+  },
   "footer": {
     "location": "Rio de Janeiro",
     "whatsapp": "WhatsApp",
     "instagram": "Instagram",
     "blog": "Blog",
+    "members": "Membres",
     "language": "Langue"
   }
 }

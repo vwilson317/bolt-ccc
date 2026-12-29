@@ -152,7 +152,7 @@ const FeedbackButton: React.FC = () => {
       <button
         type="button"
         onClick={open}
-        className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex items-center gap-2 rounded-full border border-white/20 bg-slate-950 px-4 py-3 text-sm font-bold text-white shadow-lg transition-colors hover:bg-slate-800"
+        className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex items-center gap-2 rounded-full border border-white/20 bg-pink-600 px-4 py-3 text-sm font-bold text-white shadow-lg transition-colors hover:bg-pink-700"
       >
         <MessageSquarePlus className="w-5 h-5" aria-hidden="true" />
         {t.button}
