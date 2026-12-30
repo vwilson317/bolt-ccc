@@ -87,6 +87,7 @@
     },
     "errors": {
       "server": "Something went wrong. Please try again.",
+      "unavailable": "The community page is taking a short break. Please check back soon.",
       "invalid": "Something went wrong. Please try again.",
       "name": "Please enter your name.",
       "age": "You need to be 18 or older to join.",

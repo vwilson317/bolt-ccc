@@ -30,6 +30,7 @@
     "netlify:build": "netlify build",
     "netlify:functions:build": "netlify functions:build",
     "test:function": "tsx src/scripts/testNetlifyFunction.ts",
+    "test:unit": "tsx --test netlify/tests/*.test.ts",
     "test:smoke": "playwright test"
   },
   "dependencies": {

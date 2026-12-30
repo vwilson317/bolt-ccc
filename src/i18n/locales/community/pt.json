@@ -89,6 +89,7 @@
     },
     "errors": {
       "server": "Algo deu errado. Tente de novo.",
+      "unavailable": "A página da comunidade está em uma breve pausa. Volte em breve.",
       "invalid": "Algo deu errado. Tente de novo.",
       "name": "Digite seu nome.",
       "age": "É preciso ter 18 anos ou mais para participar.",

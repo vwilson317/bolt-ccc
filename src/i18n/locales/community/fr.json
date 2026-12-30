@@ -89,6 +89,7 @@
     },
     "errors": {
       "server": "Une erreur est survenue. Réessayez.",
+      "unavailable": "La page de la communauté fait une petite pause. Revenez bientôt.",
       "invalid": "Une erreur est survenue. Réessayez.",
       "name": "Indiquez votre prénom.",
       "age": "Il faut avoir 18 ans ou plus pour participer.",
