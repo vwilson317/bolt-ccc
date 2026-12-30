@@ -15,7 +15,7 @@ export const EVENT_START = new Date('2026-12-31T09:00:00-03:00').getTime();
 export const EVENT_END = new Date('2027-01-01T00:00:00-03:00').getTime();
 
 /** Number that receives PIX receipts and questions. */
-export const CONTACT_WHATSAPP = '5521990532728';
+export const CONTACT_WHATSAPP = '16789826137';
 
 /** Early bird runs through December 30, Rio time. */
 export const EARLY_BIRD_END = new Date('2026-12-31T00:00:00-03:00').getTime();
